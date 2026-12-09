@@ -12,7 +12,8 @@ info:
      
     ## Changes
     ### Changes in v2.0.0
-    This version introduces access control. Every request now needs to have the `cid=x` parameter in the URI.  
+    This version introduces case access control. For operations that list `cid`, it is the case ID passed as a query parameter (for example, `?cid=42`). Check the operation's query parameters to see whether `cid` is required.
+
     Deletion endpoints have been migrated from `GET` to `POST`. Deletion GET endpoints have been marqued as `deprecated` and are not available anymore.  
 
     ### Changes in v1.4.5
