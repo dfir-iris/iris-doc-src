@@ -12,6 +12,7 @@ If you want to add your own resources, please open a pull request or [contact us
 - [IRIS and Wazuh](https://wazuh.com/blog/enhancing-incident-response-with-wazuh-and-dfir-iris-integration/) 
 - [Enhancing incident response with Wazuh and DFIR-IRIS integration](https://wazuh.com/blog/enhancing-incident-response-with-wazuh-and-dfir-iris-integration/)
 - [Open Source SOC](https://tguard.org/)
+- [Isolating untrusted IOC URLs from DFIR-IRIS cases with BrowserBox](https://dosaygo.com/blog/browserbox-dfir-iris.html) by [DOSAYGO](https://dosaygo.com/)
 
 
 ## IRIS Modules 
