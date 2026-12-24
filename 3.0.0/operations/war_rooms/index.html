@@ -1,0 +1,5295 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="DFIR-IRIS Documentation - An incident response collaborative platform">
+      
+      
+        <meta name="author" content="DFIR-IRIS Team">
+      
+      
+        <link rel="canonical" href="https://dfir-iris.org/3.0.0/operations/war_rooms/">
+      
+      
+        <link rel="prev" href="../cases/tasks/">
+      
+      
+        <link rel="next" href="getting_started/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../_static/ico_white.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Overview - Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script defer data-domain="docs.dfir-iris.org" src="https://analytics.dfir-iris.org/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#war-rooms" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../access_control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access control
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_control/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_control/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_control/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alert_clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alert clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../investigation_flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigation flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/collaborative_editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaborative editing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_transfer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export & import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/iocs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    War rooms
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    War rooms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stream & slash commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trackers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tracker_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tracker_timeline_sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker timeline sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sitreps_summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SitReps & summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ai_workflows/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI workflows
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodes reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/templating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/keystore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keystore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/runs_suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runs & suggestions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/import_export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import & export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IRIS Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vulnerabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerabilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset_flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../banners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom attributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../error_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_28" id="__nav_3_28_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/mod_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_28_3" id="__nav_3_28_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Natives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_28_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Natives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisMISP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS MISP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisSeika/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Seika.io
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisVT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS VT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisWebHooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../server_settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user_preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_33" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../upgrades/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrades
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_33" id="__nav_3_33_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_33_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_33">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Upgrades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrades/migrate_to_v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating to IRIS v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api_reference/reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api_reference/legacy_endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy endpoint migration map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../python_client/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python client
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../development/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structure overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/code-tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/db-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../development/modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7_2" id="__nav_6_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quick start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/modules/quick_start/processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processor modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/db_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zqa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security-advisories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Advisories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support_us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supporting us
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Permissions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#permissions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#war-room-access-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        War-room access levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attached-cases-keep-their-own-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attached cases keep their own access
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-war-rooms-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The war rooms list
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The war rooms list">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groups-and-sorting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groups and sorting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cards-and-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cards and rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empty-and-loading-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empty and loading states
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creating-a-war-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a war room
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criticality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criticality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archiving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archiving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deleting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deleting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Categories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inside-a-war-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inside a war room
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inside a war room">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#people" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        People
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attaching-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attaching cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live updates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-menu-and-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run menu and hooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vulnerabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vulnerabilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="war-rooms">War rooms</h1>
+<p>A <strong>war room</strong> is a coordination workspace that sits above cases. Use it
+when an incident spreads over several cases (a ransomware outbreak hitting
+several customers, a campaign touching many hosts) and the people working
+on it need one place to talk, decide, plan and follow progress.</p>
+<p>A war room does not copy the cases. It <strong>attaches</strong> them: the board, the
+scope, the timelines and the stream read the attached cases live, and every
+change made from the war room on a case object is made in the case itself.
+A case can be attached to several war rooms, and a war room can hold any
+number of cases.</p>
+<p>The main parts of a war room are:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="board/">Board</a></td>
+<td>One-glance status of the whole incident: KPI tiles, asset flags, case cards, open decisions, "needs attention", tracker widgets</td>
+</tr>
+<tr>
+<td><a href="stream/">Stream</a></td>
+<td>The room's chat: topics, threads, polls, slash commands, plus the activity of the attached cases</td>
+</tr>
+<tr>
+<td><a href="scope/">Scope</a></td>
+<td>Assets, IOCs, customers and vulnerabilities of all the attached cases, with bulk actions</td>
+</tr>
+<tr>
+<td><a href="trackers/">Trackers</a></td>
+<td>Per-row progress tracking (for example "hosts to reimage") inside the scope</td>
+</tr>
+<tr>
+<td><a href="decisions/">Decisions</a></td>
+<td>The decision register (D-1, D-2, ...) with approvals and implementation</td>
+</tr>
+<tr>
+<td><a href="sitreps_summary/">SitReps and Summary</a></td>
+<td>Situation reports and the room summary</td>
+</tr>
+<tr>
+<td><a href="timelines/">Timelines</a></td>
+<td>War-room timelines, alongside the timelines of the attached cases</td>
+</tr>
+<tr>
+<td><a href="tasks/">Tasks</a></td>
+<td>War-room tasks, assignable to people and teams</td>
+</tr>
+<tr>
+<td><a href="notes/">Notes</a></td>
+<td>War-room notes, shareable into the attached cases</td>
+</tr>
+<tr>
+<td><a href="datastore/">Datastore</a></td>
+<td>Files of the war room (side panel)</td>
+</tr>
+</tbody>
+</table>
+<p>For a step-by-step walkthrough of a whole incident, see
+<a href="getting_started/">getting started</a>.</p>
+<h2 id="permissions">Permissions</h2>
+<p>War rooms are gated at two levels: a <strong>permission</strong> on your groups, then an
+<strong>access level</strong> on the war room itself.</p>
+<h3 id="permissions_1">Permissions</h3>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Grants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>war_rooms_read</code></td>
+<td>See the war rooms list and open the rooms you have access to</td>
+</tr>
+<tr>
+<td><code>war_rooms_write</code></td>
+<td>Change the rooms you have full access to (chat, tasks, notes, board, members, ...)</td>
+</tr>
+<tr>
+<td><code>war_rooms_create</code></td>
+<td>Create war rooms, and delete the ones you have full access to</td>
+</tr>
+</tbody>
+</table>
+<p><code>server_administrator</code> satisfies all three, and administrators always have
+full access to every war room, whatever its access list says.</p>
+<p>Some features also need other permissions, for example
+<code>vulnerabilities_read</code> / <code>vulnerabilities_create</code> for the vulnerability
+widgets and the <code>/vuln</code> command, or <code>asset_manager_read</code> for registry
+assets. These are mentioned on the relevant pages. See
+<a href="../access_control/">access control</a> for how permissions are given
+to groups.</p>
+<h3 id="war-room-access-levels">War-room access levels</h3>
+<p>Each war room has its own access list, like cases do. The levels are:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deny all</td>
+<td>The room is invisible to the user</td>
+</tr>
+<tr>
+<td>Read only</td>
+<td>The user can open the room and read everything in it</td>
+</tr>
+<tr>
+<td>Full access</td>
+<td>The user can also change it (requires <code>war_rooms_write</code> too)</td>
+</tr>
+</tbody>
+</table>
+<p>An action that reads the room requires <code>war_rooms_read</code> <strong>and</strong> read-only or
+full access to the room. An action that changes it requires
+<code>war_rooms_write</code> <strong>and</strong> full access. A room that does not exist returns
+404 before any access check.</p>
+<p>Without any grant, a user has no access (deny all). Access can come from a
+user grant or a group grant; when both exist, the <strong>user grant wins</strong>.
+Removing a user grant falls back to the group grant, or to no access.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the interface, access is given by adding someone as a
+<a href="#members">member</a>. There is no screen (and no API endpoint) to grant
+war-room access to a group.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Read-only users still see the buttons</p>
+<p>Most buttons inside a room (attach a case, add a member, new team,
+header menus, ...) are not hidden from read-only members. The server
+refuses the change and the page shows an error toast.</p>
+</div>
+<h3 id="attached-cases-keep-their-own-access">Attached cases keep their own access</h3>
+<p>Attaching a case to a war room does <strong>not</strong> give the room's members access
+to the case. Every view of the room (board, scope, stream activity,
+timelines) only shows data of the attached cases <strong>you</strong> can read. Cases you
+cannot read appear, at most, as a locked card with their ID.</p>
+<p>This is also why attaching a case requires <strong>full access to that case</strong>:
+war-room write access alone is not enough.</p>
+<h2 id="the-war-rooms-list">The war rooms list</h2>
+<p><strong>War rooms</strong> in the main menu opens the list of the rooms you can see
+(title "War Rooms", "Multi-case crisis-coordination workspaces."). Without
+<code>war_rooms_read</code> the page is refused. Administrators see every room;
+other users see the rooms where their access is read only or full access.</p>
+<p>The page loads every room (live and archived) once, then filters in the
+browser.</p>
+<h3 id="filters">Filters</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search box ("Search by name or description")</td>
+<td>Case-insensitive match on the name or the description</td>
+</tr>
+<tr>
+<td>State chips</td>
+<td><strong>All</strong> (number of live rooms), <strong>Active</strong>, <strong>Open</strong>, <strong>Standby</strong>, <strong>Closed</strong>, each with its count. Counts follow the search and the category, not the selected chip. A chip with no room is dimmed. Click the selected chip again to clear it</td>
+</tr>
+<tr>
+<td>Category sidebar</td>
+<td><strong>All</strong>, <strong>Uncategorised</strong> and one entry per <a href="#categories">category</a>, each with its count. Only shown once at least one room exists</td>
+</tr>
+<tr>
+<td><strong>Cards</strong> / <strong>List</strong></td>
+<td>Card grid or compact table</td>
+</tr>
+</tbody>
+</table>
+<p>The view (cards or list) and the selected category are remembered by your
+browser (<code>localStorage</code>), not in your user preferences.</p>
+<h3 id="groups-and-sorting">Groups and sorting</h3>
+<p>Live rooms are grouped by state, in operational order: <strong>Active</strong>,
+<strong>Open</strong>, <strong>Standby</strong>, <strong>Closed</strong>. Inside a group, the newest room comes
+first. Each group can be collapsed; the <strong>Closed</strong> group is collapsed by
+default. When a state chip is selected, its group is forced open.</p>
+<p><strong>Archived</strong> rooms are in a separate section at the bottom, collapsed by
+default. The state chip filters this section too. After you archive a
+room, the list reloads and the Archived section opens.</p>
+<h3 id="cards-and-rows">Cards and rows</h3>
+<p>A card shows the accent color bar, the name, the first 220 characters of
+the description (as plain text) and the room ID (<code>WR#12</code>), then "Created
+&lt;date&gt;" (or "Archived &lt;date&gt;" and a state badge for archived rooms).
+The category name is shown on the card only when the sidebar is on
+<strong>All</strong>.</p>
+<p>The list view has the columns: color dot (dashed when the room has no
+color), name with ID and category, description, state, date and actions.</p>
+<p>Hovering a card or row shows its actions:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shown when</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move to category</td>
+<td><code>war_rooms_write</code></td>
+<td>Menu with <strong>No category</strong> and every category; the current one is checked</td>
+</tr>
+<tr>
+<td><strong>Archive</strong> ("File this room away — state is preserved")</td>
+<td>Live room</td>
+<td>Archives the room. Toast <code>Archived "&lt;name&gt;"</code></td>
+</tr>
+<tr>
+<td><strong>Restore</strong> ("Move back to the live list")</td>
+<td>Archived room</td>
+<td>Unarchives the room. Toast <code>Restored "&lt;name&gt;"</code></td>
+</tr>
+</tbody>
+</table>
+<p>With <code>war_rooms_write</code> you can also drag a card or row onto a category of
+the sidebar. A move shows <code>Moved "&lt;name&gt;" to &lt;category&gt;</code> or <code>"&lt;name&gt;"
+uncategorised</code>.</p>
+<p>The server still checks full access to the room. A refused change shows
+"Could not archive war room", "Could not unarchive war room" or "Could
+not move war room".</p>
+<h3 id="empty-and-loading-states">Empty and loading states</h3>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loading</td>
+<td>Four placeholder cards</td>
+</tr>
+<tr>
+<td>No room at all</td>
+<td>"No war rooms yet.", plus <strong>Create your first war room</strong> if you can create rooms</td>
+</tr>
+<tr>
+<td>Rooms exist but none match</td>
+<td>"No live war rooms match the current filters."</td>
+</tr>
+</tbody>
+</table>
+<h2 id="creating-a-war-room">Creating a war room</h2>
+<p>With <code>war_rooms_create</code>, click <strong>New war room</strong> (or <strong>Create your first war
+room</strong> on an empty list). The button is hidden without the permission.</p>
+<p>The dialog <strong>Create a war room</strong> ("Spin up a coordination workspace for a
+multi-case crisis. You can attach cases and invite members from inside
+the war room.") asks for:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Required (placeholder "e.g. Ransomware sweep 2026-06"). <strong>Create</strong> stays disabled while the name is blank. At most 256 characters, trimmed by the server</td>
+</tr>
+<tr>
+<td>Description (optional)</td>
+<td>Short context for responders</td>
+</tr>
+<tr>
+<td>Accent color</td>
+<td><code>#RRGGBB</code>, default red (<code>#dc2626</code>). Ten preset swatches or a custom color. Shown as a bar on the card and a dot in the room header. "You can change it later from the room's header."</td>
+</tr>
+<tr>
+<td>Category (optional)</td>
+<td>Only shown when categories exist. <strong>No category</strong> or a category; defaults to the category selected in the sidebar</td>
+</tr>
+</tbody>
+</table>
+<p>On success the toast <code>War room "&lt;name&gt;" created</code> appears and you land in
+the new room. On failure: "Could not create war room".</p>
+<p>The room is created in the <strong>Open</strong> state. On creation:</p>
+<ul>
+<li>you become a member with the <strong>lead</strong> role and full access;</li>
+<li>a default timeline named <strong>Main</strong> ("Default war-room timeline") is
+  created;</li>
+<li>the <code>on_postload_war_room_create</code> hook is called.</li>
+</ul>
+<p>Cases, members and teams are added from inside the room.</p>
+<p>The API also accepts <code>state</code>, <code>severity_id</code> (must be an existing severity)
+and <code>custom_attributes</code> at creation. A color must match <code>#RRGGBB</code>; an
+empty string means no color.</p>
+<h2 id="states">States</h2>
+<p>The state tells everyone how the room is being used. It is set from the
+state chip in the room header ("Change war-room state": <strong>Open</strong>,
+<strong>Active</strong>, <strong>Standby</strong>, <strong>Closed</strong>; the current state is checked and
+disabled) or with <code>/state</code> in the <a href="stream/">stream</a>.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td>Newly created, scope being gathered</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>The crisis is being actively run</td>
+</tr>
+<tr>
+<td>Standby</td>
+<td>Monitored, but quiet</td>
+</tr>
+<tr>
+<td>Closed</td>
+<td>Done. The header turns red with a <strong>Closed</strong> badge (lock icon)</td>
+</tr>
+</tbody>
+</table>
+<p>Every state change posts a line in the stream ("War room state changed to
+active") and an activity entry ("changed war room "X" state from open to
+active"). Moving to <strong>Closed</strong> records who closed the room and when;
+moving out of <strong>Closed</strong> clears both. A refused change shows "Could not
+change state".</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Closing a war room is a label, not a lock. The room stays writable for
+anyone with full access. Use <a href="#archiving">archiving</a> to file a room
+away, and access levels to restrict who can change it.</p>
+</div>
+<h2 id="criticality">Criticality</h2>
+<p>The <strong>Criticality</strong> chip in the header ("Change criticality") sets the
+room severity, from the severities defined on the server. The menu shows
+"Loading severities…", "No severities defined", or the severities with a
+colored dot (critical red, high orange, medium amber, low and
+informational green). Without a severity, the chip shows a dashed
+"Criticality" placeholder. Setting it adds an activity entry ("set war
+room "X" severity to High"). A refused change shows "Could not change
+criticality".</p>
+<div class="admonition warning">
+<p class="admonition-title">Clear criticality has no effect</p>
+<p>The menu offers <strong>Clear criticality</strong> once a severity is set, but the
+server ignores an empty severity on update: the room keeps its
+severity. Pick another severity instead.</p>
+</div>
+<p>The <code>/priority</code> command of the <a href="stream/">stream</a> is different: it posts
+a priority banner in the stream (and <code>high</code> / <code>critical</code> also set the room
+to Active).</p>
+<h2 id="archiving">Archiving</h2>
+<p>Archiving files a room away without touching its state.</p>
+<ul>
+<li><strong>Archive</strong> (header, or the list card) moves the room to the
+  <strong>Archived</strong> section of the list. <strong>Restore</strong> brings it back.</li>
+<li>The state is preserved: an Active room archived and restored is still
+  Active.</li>
+<li>Both actions are idempotent and require full access to the room.</li>
+<li>They post "War room archived" / "War room unarchived" in the stream and
+  call the <code>on_postload_war_room_archive</code> / <code>on_postload_war_room_unarchive</code>
+  hooks.</li>
+<li>The header of an archived room shows an <strong>Archived</strong> badge. An archived
+  room stays fully usable for people with full access.</li>
+<li>A refused change shows "Could not update archive state" (header) or
+  "Could not archive war room" / "Could not unarchive war room" (list).</li>
+</ul>
+<h2 id="deleting">Deleting</h2>
+<p>Deleting a war room is only available through the API. It requires full
+access to the room <strong>and</strong> <code>war_rooms_create</code>. Everything that belongs to
+the room (chat, notes, tasks, timelines, decisions, files, ...) is deleted
+with it. The attached cases are not affected.</p>
+<h2 id="categories">Categories</h2>
+<p>Categories are folders for the war rooms list. They are shared by
+everyone and have no effect on access.</p>
+<ul>
+<li>Anyone with <code>war_rooms_read</code> or <code>war_rooms_write</code> can see them.</li>
+<li>Creating, renaming and deleting categories requires <code>war_rooms_write</code>.</li>
+<li>Moving a room to a category requires full access to that room.</li>
+</ul>
+<p>The <strong>Categories</strong> sidebar lists them alphabetically. With
+<code>war_rooms_write</code>:</p>
+<ul>
+<li><strong>+</strong> (New category) opens an inline field. Names are at most 128
+  characters; <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels.</li>
+<li>Hovering a category shows <strong>Rename</strong> (pencil) and <strong>Delete</strong> (trash).</li>
+<li><strong>Delete</strong> asks "Delete this category?" — <code>"X" is deleted for everyone.
+  Its war rooms are kept and become uncategorised.</code> — then shows
+  <code>Category "X" deleted</code>.</li>
+</ul>
+<p>With no category yet, the sidebar shows "Create categories to file war
+rooms, then drag them here or use their Move menu." Errors show "Could
+not create the category", "Could not rename the category" or "Could not
+delete the category".</p>
+<h2 id="inside-a-war-room">Inside a war room</h2>
+<p>Opening a room (<code>/war-rooms/&lt;id&gt;</code>) lands on the <strong>Board</strong>. The browser tab
+title is the room name. If the room cannot be loaded, the toast "Could not
+load war room" appears.</p>
+<h3 id="header">Header</h3>
+<p>The header of a room shows, from left to right:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Back arrow</td>
+<td>"Back to war rooms"</td>
+</tr>
+<tr>
+<td>Room ID and color dot</td>
+<td><code>WR#12</code>. Click the dot to open <strong>Accent color</strong>: ten presets, a custom color, or <strong>No color</strong>. Error: "Could not change color"</td>
+</tr>
+<tr>
+<td>Room name</td>
+<td>Click to rename. <kbd>Enter</kbd> or <strong>Save</strong> saves, <kbd>Esc</kbd> or <strong>Cancel</strong> cancels; an empty or unchanged name cancels. Error: "Could not rename war room"</td>
+</tr>
+<tr>
+<td>Badges</td>
+<td><strong>Closed</strong> (lock) and <strong>Archived</strong> when they apply</td>
+</tr>
+<tr>
+<td>Second line (medium and larger screens)</td>
+<td>"Created &lt;date&gt;", the <a href="#people">people strip</a> and the description (truncated)</td>
+</tr>
+<tr>
+<td>State chip</td>
+<td>See <a href="#states">states</a></td>
+</tr>
+<tr>
+<td>Criticality chip</td>
+<td>See <a href="#criticality">criticality</a></td>
+</tr>
+<tr>
+<td><strong>Run</strong> menu</td>
+<td>See <a href="#run-menu-and-hooks">Run menu and hooks</a>. Hidden when nothing is registered</td>
+</tr>
+<tr>
+<td><strong>Archive</strong> / <strong>Restore</strong></td>
+<td>See <a href="#archiving">archiving</a></td>
+</tr>
+<tr>
+<td>Datastore button</td>
+<td>Opens the <a href="datastore/">datastore</a> panel on the right. The panel stays open when you switch tabs</td>
+</tr>
+</tbody>
+</table>
+<p>A rename also renames the folders that mirror the room's shared notes in
+the attached cases ("War room · &lt;name&gt;", see <a href="notes/">notes</a>).</p>
+<p>Changes made from the header require full access to the room. The server
+refuses them otherwise.</p>
+<h3 id="tabs">Tabs</h3>
+<p>The default tab order is: <strong>Board</strong>, <strong>Stream</strong>, <strong>Scope</strong>, <strong>Decisions</strong>,
+<strong>Summary</strong>, <strong>Timelines</strong>, <strong>Tasks</strong>, <strong>Notes</strong>, <strong>SitReps</strong>, <strong>Cases</strong>,
+<strong>Members</strong>, <strong>Teams</strong>.</p>
+<p>You can reorder the tabs (tooltip "Drag (or Alt+Shift+←/→) to reorder"):</p>
+<ul>
+<li>drag a tab to its new place, or</li>
+<li>focus a tab and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>→</kbd>.</li>
+</ul>
+<p>The order is saved in your user preferences (<code>war_room_tab_order</code>), so it
+applies to every war room and follows you to other browsers. A <strong>Reset tab
+order</strong> button appears once the order differs from the default. See
+<a href="../user_preferences/">user preferences</a>.</p>
+<h3 id="people">People</h3>
+<p>The people strip in the header shows up to five avatars, then <code>+N</code>. Leads
+wear a crown. On large screens it also shows the counts ("2 leads",
+"5 members", "3 owners", "8 access"). An empty room shows "No people yet".</p>
+<p>Clicking it (hovering does not) opens a popover "N on this war room" with
+a search field ("Search name, login, email") and the people grouped as:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Who</th>
+<th>Row detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Leads</strong></td>
+<td>Members with the lead role</td>
+<td>Role</td>
+</tr>
+<tr>
+<td><strong>Members</strong></td>
+<td>Responders and observers</td>
+<td>Role</td>
+</tr>
+<tr>
+<td><strong>Case owners</strong></td>
+<td>Owners of the attached cases</td>
+<td><code>@login · N cases</code></td>
+</tr>
+<tr>
+<td><strong>Case access</strong></td>
+<td>Active users with access to an attached case (deny-all excluded)</td>
+<td><code>@login · N cases</code></td>
+</tr>
+</tbody>
+</table>
+<p>A search with no result shows "No matches.". The popover closes with the
+X button, <kbd>Esc</kbd> or a click outside. The strip updates live when
+members, cases or teams change.</p>
+<h2 id="cases">Cases</h2>
+<p>The <strong>Cases</strong> tab ("Attached cases") lists the attached cases. An empty
+tab shows "No cases attached yet. Attach cases to start coordinating them
+from this war room."</p>
+<h3 id="filtering">Filtering</h3>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text ("Filter by name, customer, owner, id…")</td>
+<td>Matches the case name, customer, owner name or login, state name, or <code>#id</code></td>
+</tr>
+<tr>
+<td>State</td>
+<td><strong>Any</strong>, <strong>Open</strong> or <strong>Closed</strong> (by close date)</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td><strong>Any</strong>, <strong>Has open</strong> or <strong>None</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>Clear</strong> link and an <code>x / y</code> counter appear when a filter is set. If
+nothing matches: "No cases match the current filters." with <strong>Clear
+filters</strong>.</p>
+<h3 id="case-rows">Case rows</h3>
+<p>Each row shows the case name, a state chip with the case state name
+(green while the case is open), <code>#id</code>, the customer, the owner, "Opened
+&lt;date&gt;", the case tasks as "open / total open" and the attachment note
+("Note: …"). Case tasks count as open unless their status is done,
+closed or cancelled.</p>
+<ul>
+<li>Click a row to open the case details in a dialog.</li>
+<li>The external-link icon opens the case in a new tab.</li>
+<li>The trash icon detaches the case after "Detach this case from the war
+  room?". Toasts: "Case detached" / "Could not detach".</li>
+</ul>
+<h3 id="attaching-cases">Attaching cases</h3>
+<p><strong>Attach cases</strong> opens a picker ("Only cases you have full access to are
+listed."):</p>
+<ol>
+<li>Search by case name, customer or ID (results refresh 250 ms after you
+   stop typing; up to 50 results; cases already attached are left out).</li>
+<li>Tick one or more cases. The selection is kept across searches and
+   listed under <strong>Selected (N)</strong>, where a click removes a case and
+   <strong>Clear</strong> empties the list.</li>
+<li>Optionally fill <strong>Note (optional, applied to every attachment)</strong> ("Why
+   are these cases in the war room?").</li>
+<li>Click <strong>Attach case</strong> / <strong>Attach N cases</strong>.</li>
+</ol>
+<p>Cases are attached one after the other. The result is "1 case attached" /
+"N cases attached" (with "N could not be attached." when some failed), or
+"Could not attach any case".</p>
+<p>For each case:</p>
+<ul>
+<li>you need full access to the room <strong>and</strong> full access to the case;</li>
+<li>attaching an already attached case only updates its note (a new
+  "Attached case" line is still posted);</li>
+<li>a "Attached case #12 — reason" line is posted in the stream;</li>
+<li>note shares of the room set to include future cases are extended to the
+  new case (see <a href="notes/">notes</a>);</li>
+<li>open <a href="../assistant/">assistant</a> conversations of the room are archived
+  when the new case tightens the AI provider policy that applies to the
+  room;</li>
+<li>the <code>on_postload_war_room_case_attach</code> hook is called.</li>
+</ul>
+<p>Detaching a case requires full access to the room only. It posts "Detached
+case #12" in the stream, removes the note mirrors of the room from that
+case and calls <code>on_postload_war_room_case_detach</code>.</p>
+<p>Cases can also be attached and detached with <code>/attach</code> and <code>/detach</code> in the
+<a href="stream/">stream</a>.</p>
+<h2 id="members">Members</h2>
+<p>The <strong>Members</strong> tab ("People with access to this war room. Leads
+coordinate, responders execute, observers watch.") lists who has been
+added to the room: a crown for leads, the name, <code>@login</code>, the role badge
+and a remove button. The access level is not shown. An empty list shows
+"No members yet."</p>
+<p><strong>Add member</strong> ("Adding a member grants them ACL access to the war room.")
+asks for:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>Search by login or name. Up to 40 users are listed; existing members are left out</td>
+</tr>
+<tr>
+<td>Role</td>
+<td><strong>Lead</strong>, <strong>Responder</strong> (default), <strong>Observer</strong></td>
+</tr>
+<tr>
+<td>Access</td>
+<td><strong>Full access</strong> (default) or <strong>Read only</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Toasts: "Member added" / "Could not add member". Removing asks <code>Remove
+&lt;name&gt; from the war room?</code>; a failure shows "Could not remove member".</p>
+<ul>
+<li>Roles describe how people take part: leads coordinate, responders
+  execute, observers watch. They are labels; what a member can do is
+  decided by the access level (and their permissions). Leads wear a crown
+  in the people strip and are the default approvers of
+  <a href="decisions/">decisions</a>.</li>
+<li>Adding someone who is already a member updates their role and access
+  ("changed the war room role of X from responder to lead"). The dialog
+  leaves existing members out, so this is only possible through the API;
+  in the interface, remove and re-add the member.</li>
+<li>Removing a member removes their user grant. If a group grant exists, it
+  applies again; otherwise they lose access.</li>
+<li>Adding and removing members requires full access to the room. Nothing
+  prevents you from removing yourself or the last lead.</li>
+<li>Members still need <code>war_rooms_read</code> (and <code>war_rooms_write</code> to change
+  anything) to use the room.</li>
+</ul>
+<p>Member changes appear in the stream ("added X to the war room as lead")
+and call the <code>on_postload_war_room_member_add</code> /
+<code>on_postload_war_room_member_remove</code> hooks.</p>
+<h2 id="teams">Teams</h2>
+<p>Teams are named groups of people <strong>scoped to one war room</strong>, for example
+<code>@blue-team</code> or <code>@ir-leads</code>. They are used to:</p>
+<ul>
+<li><strong>mention</strong> several people at once in the stream, notes and tasks: every
+  member of a mentioned team is notified;</li>
+<li><strong>assign</strong> war-room <a href="tasks/">tasks</a> (with <code>/task</code> and <code>/assign</code> in the
+  stream);</li>
+<li>filter the tasks widget of the <a href="board/">board</a>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Required, at most 80 characters, unique in the room. It is what people type after <code>@</code> (placeholder "e.g. ir-leads")</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Optional ("who's in this team, what they own"). Emptying it on edit clears it</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Optional, default blue (<code>#3b82f6</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Handles are matched loosely: case is ignored and <code>-</code> / <code>_</code> match a space,
+so <code>@blue-team</code> finds a team named "Blue Team".</p>
+<p>The <strong>Teams</strong> tab lists each team with its color, <code>@name</code>, member count
+and description. An empty tab shows "No teams yet. Create one, or import
+an IRIS group, to start grouping people for @-mentions."</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New team</strong></td>
+<td>"Teams are per-war-room. Their name is what people type after @." Creates an empty team. Toasts "Team created" / "Could not create team"</td>
+</tr>
+<tr>
+<td><strong>Import from group</strong></td>
+<td>Pick an IRIS group, then adjust <strong>Team name</strong> (at most 80 characters) and <strong>Color</strong>. Creates a team with the group's <strong>active</strong> members. If some are not room members yet, the dialog warns "N members aren't in this war room yet and will be added to it as responder." Toasts "Team imported" / "Could not import the group"</td>
+</tr>
+<tr>
+<td><strong>Show</strong> / <strong>Hide members</strong></td>
+<td>Expands the member chips ("No members. Add someone with the Add button above." when empty)</td>
+</tr>
+<tr>
+<td><strong>+ Add</strong></td>
+<td>"Add member to @team". Users who are not room members are marked <strong>Not in war room</strong> and are added to the room as responder ("Also joined the war room as responder.")</td>
+</tr>
+<tr>
+<td>Edit (pencil)</td>
+<td>"Edit @name" — "Changes apply to this war room only." Toasts "Team updated" / "Could not update team"</td>
+</tr>
+<tr>
+<td>Delete (trash)</td>
+<td>Asks <code>Delete team "X"?</code></td>
+</tr>
+<tr>
+<td>Remove a member (chip X)</td>
+<td>Asks <code>Remove X from team "Y"?</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>An imported team is a copy: later changes to the group do not reach it,
+  and editing the team does not change the group.</li>
+<li>Adding a user to a team (directly or by import) who is not yet a member
+  of the room adds them to the room as <strong>responder</strong> with full access.</li>
+<li>Deleting a team removes it from the board widgets that referenced it.</li>
+</ul>
+<p>Every member of the room can see and mention any team. Creating, editing,
+deleting teams and changing their members requires full access to the
+room.</p>
+<h2 id="live-updates">Live updates</h2>
+<p>A war room updates itself while you look at it. When someone changes
+something (posts in the stream, edits a task, attaches a case, ...), the
+server tells every open browser of that room <strong>what kind of thing</strong>
+changed (a topic), and each view reloads its data <strong>with your own
+access</strong>. The notification carries no data and does not say who made the
+change, so nobody receives content they cannot read.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Reloads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>room</code></td>
+<td>Header (name, state, color, severity, archive), and the board</td>
+</tr>
+<tr>
+<td><code>members</code>, <code>cases</code>, <code>teams</code></td>
+<td>Header, people strip, Cases, Members and Teams tabs, and the board</td>
+</tr>
+<tr>
+<td><code>chat</code></td>
+<td>Stream, threads and topics</td>
+</tr>
+<tr>
+<td><code>tasks</code>, <code>scope</code>, <code>vulnerabilities</code>, <code>timelines</code>, <code>decisions</code>, <code>sitreps</code>, <code>trackers</code></td>
+<td>The matching tab, and the board</td>
+</tr>
+<tr>
+<td><code>datastore</code>, <code>notes</code></td>
+<td>The matching tab only (the board does not reload)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Changes made inside an attached case (assets, IOCs, tasks, events, ...)
+  also reach the room.</li>
+<li>Bursts are merged: a view reloads at most once per 400 ms, and never
+  while its previous reload is still running.</li>
+<li>Updates are held while the browser tab is hidden and applied when you
+  come back.</li>
+<li>After a connection loss, the views reload everything on reconnection.</li>
+<li>The stream also polls every 4 seconds, and the board every minute, as a
+  fallback when the live connection is down.</li>
+</ul>
+<h2 id="run-menu-and-hooks">Run menu and hooks</h2>
+<p>The <strong>Run</strong> menu of the header ("Run on this war room") lists the manual
+actions available on war rooms: module hooks and webhooks registered for
+<code>on_manual_trigger_war_room</code>, and <a href="../ai_workflows/">AI workflows</a>
+with a manual war-room trigger. The menu is hidden when nothing is
+registered. Running one requires full access to the room. AI workflows run
+as you.</p>
+<p>War rooms also call many automatic hooks, named
+<code>on_postload_war_room_&lt;event&gt;</code>, for example <code>create</code>, <code>update</code>, <code>delete</code>,
+<code>archive</code>, <code>unarchive</code>, <code>member_add</code>, <code>member_remove</code>, <code>case_attach</code>,
+<code>case_detach</code>, <code>message_create</code>, <code>message_update</code>, <code>message_delete</code>,
+<code>reply_create</code>, <code>reaction_toggle</code>, <code>message_pin</code>, <code>poll_create</code>,
+<code>poll_vote</code>, <code>poll_close</code>, task, note, timeline, SitRep, datastore,
+decision, team, scope and vulnerability events. They can be used by
+<a href="../modules/">modules</a>, <a href="../webhooks/">webhooks</a> and
+<a href="../ai_workflows/triggers/">AI workflow triggers</a>. See
+<a href="../../development/hooks/">hooks</a> for the hook mechanism.</p>
+<h2 id="vulnerabilities">Vulnerabilities</h2>
+<p>A war room can <strong>track vulnerabilities</strong> at room level, independently of
+the vulnerability findings of its cases' assets: for example a CVE the
+whole incident revolves around. Tracked vulnerabilities appear in the
+<strong>Vulnerabilities</strong> tab of the <a href="scope/">scope</a>, next to the findings of
+the attached cases, and can be tracked from the stream with <code>/vuln</code>.</p>
+<ul>
+<li>Listing them requires <code>vulnerabilities_read</code> and read access to the
+  room.</li>
+<li>Tracking, updating and untracking require <code>vulnerabilities_create</code> and
+  full access to the room.</li>
+</ul>
+<p>See <a href="../vulnerabilities/">vulnerabilities</a> for the vulnerability catalog
+and findings.</p>
+<h2 id="api">API</h2>
+<p>All paths are under <code>/api/v2/war-rooms</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>``</td>
+<td>List rooms (<code>state</code>, <code>search</code>, <code>archived</code> = <code>false</code> (default), <code>true</code> or <code>any</code>)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>``</td>
+<td>Create a room (<code>name</code>, <code>description</code>, <code>state</code>, <code>severity_id</code>, <code>color</code>, <code>custom_attributes</code>, <code>category_id</code>)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/&lt;war_room_id&gt;</code></td>
+<td>Get a room</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/&lt;war_room_id&gt;</code></td>
+<td>Update <code>name</code>, <code>description</code>, <code>state</code>, <code>severity_id</code>, <code>color</code> (<code>""</code> clears it), <code>custom_attributes</code>. A <code>null</code> <code>severity_id</code> is ignored</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/&lt;war_room_id&gt;</code></td>
+<td>Delete a room</td>
+</tr>
+<tr>
+<td>POST / DELETE</td>
+<td><code>/&lt;war_room_id&gt;/archive</code></td>
+<td>Archive / unarchive</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/&lt;war_room_id&gt;/category</code></td>
+<td>Set the category (<code>category_id</code>, or <code>null</code>)</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>/categories</code></td>
+<td>List / create categories</td>
+</tr>
+<tr>
+<td>PATCH / DELETE</td>
+<td><code>/categories/&lt;category_id&gt;</code></td>
+<td>Rename / delete a category</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>/&lt;war_room_id&gt;/members</code></td>
+<td>List / add members (<code>user_id</code>, <code>role</code>, <code>access_level</code>: 2 read only, 4 full access)</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/&lt;war_room_id&gt;/members/&lt;user_id&gt;</code></td>
+<td>Remove a member</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/&lt;war_room_id&gt;/people</code></td>
+<td>Members, case owners and users with case access</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>/&lt;war_room_id&gt;/cases</code></td>
+<td>List / attach cases (<code>case_id</code>, <code>note</code>)</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/&lt;war_room_id&gt;/cases/&lt;case_id&gt;</code></td>
+<td>Detach a case</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>/&lt;war_room_id&gt;/teams</code></td>
+<td>List / create teams</td>
+</tr>
+<tr>
+<td>GET / PATCH / DELETE</td>
+<td><code>/&lt;war_room_id&gt;/teams/&lt;team_id&gt;</code></td>
+<td>Get / update / delete a team</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/&lt;war_room_id&gt;/teams/groups</code></td>
+<td>IRIS groups a team can be imported from</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/&lt;war_room_id&gt;/teams/import</code></td>
+<td>Import a group as a team (<code>group_id</code>, <code>name</code>, <code>color</code>)</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>/&lt;war_room_id&gt;/teams/&lt;team_id&gt;/members</code></td>
+<td>List / add team members (<code>user_id</code>)</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/&lt;war_room_id&gt;/teams/&lt;team_id&gt;/members/&lt;user_id&gt;</code></td>
+<td>Remove a team member</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>/&lt;war_room_id&gt;/vulnerabilities</code></td>
+<td>List / track vulnerabilities</td>
+</tr>
+<tr>
+<td>PATCH / DELETE</td>
+<td><code>/&lt;war_room_id&gt;/vulnerabilities/&lt;vulnerability_id&gt;</code></td>
+<td>Update / untrack</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/&lt;war_room_id&gt;/dim-hooks/invoke</code></td>
+<td>Run a manual hook (<code>hook_name</code> = <code>on_manual_trigger_war_room</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Live updates use the <code>/notifications</code> Socket.IO namespace: emit
+<code>war_room_watch</code> with <code>{war_room_id}</code> to receive <code>war_room_changed</code>
+events (<code>{war_room_id, topic}</code>), and <code>war_room_unwatch</code> to stop. Joining
+checks the same access as reading the room.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    2026-10-23
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2021-2026 - DFIR-IRIS Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/dfir_iris" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/dfir-iris" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:<contact@dfir-iris.org>" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.gg/76tM6QUJza" target="_blank" rel="noopener" title="discord.gg" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.indexes", "navigation.instant", "navigation.tracking", "content.code.annotate", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

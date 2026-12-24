@@ -1,0 +1,5795 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="DFIR-IRIS Documentation - An incident response collaborative platform">
+      
+      
+        <meta name="author" content="DFIR-IRIS Team">
+      
+      
+        <link rel="canonical" href="https://dfir-iris.org/3.0.0/operations/cases/case_transfer/">
+      
+      
+        <link rel="prev" href="../collaborative_editing/">
+      
+      
+        <link rel="next" href="../iocs/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../_static/ico_white.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Export & import - Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script defer data-domain="docs.dfir-iris.org" src="https://analytics.dfir-iris.org/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#case-transfer-export-and-import" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Export & import
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../access_control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access control
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../alert_clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alert clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cluster_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigation_flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigation flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collaborative_editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaborative editing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export & import
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export & import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-a-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export a case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Export a case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permissions-for-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions for export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-during-an-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens during an export
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archive format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Archive format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manifest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encrypted-archives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted archives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-transferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is transferred
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What is transferred">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The case
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-transferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not transferred
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-a-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import a case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Import a case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-ui_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the UI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="From the UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-confirm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Confirm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permissions-for-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions for import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-import-resolves-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the import resolves the archive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the import resolves the archive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#id-remapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID remapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-case-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The case row
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Users
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reference-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Customer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datastore-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datastore files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-to-the-imported-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access to the imported case
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-and-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits and configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors-and-edge-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors and edge cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iocs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../war_rooms/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    War rooms
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    War rooms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stream & slash commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trackers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/tracker_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/tracker_timeline_sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker timeline sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/sitreps_summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SitReps & summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai_workflows/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI workflows
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodes reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/templating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/keystore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keystore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/runs_suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runs & suggestions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/import_export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import & export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IRIS Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assets_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vulnerabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerabilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../asset_flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case_objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../custom_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom attributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../error_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_28" id="__nav_3_28_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/mod_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_28_3" id="__nav_3_28_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Natives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_28_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Natives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisMISP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS MISP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisSeika/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Seika.io
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisVT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS VT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisWebHooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server_settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_33" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../upgrades/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrades
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_33" id="__nav_3_33_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_33_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_33">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Upgrades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrades/migrate_to_v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating to IRIS v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../api_reference/reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api_reference/legacy_endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy endpoint migration map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../python_client/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python client
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../development/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structure overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/code-tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/db-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../development/modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7_2" id="__nav_6_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quick start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/modules/quick_start/processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processor modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/db_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../resources" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../zqa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-advisories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Advisories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support_us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supporting us
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-a-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export a case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Export a case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permissions-for-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions for export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-during-an-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens during an export
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archive format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Archive format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manifest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encrypted-archives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted archives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-transferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is transferred
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What is transferred">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The case
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-not-transferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not transferred
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-a-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import a case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Import a case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-ui_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the UI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="From the UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-confirm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Confirm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permissions-for-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissions for import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-import-resolves-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the import resolves the archive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the import resolves the archive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#id-remapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID remapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-case-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The case row
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Users
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reference-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Customer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datastore-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datastore files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-to-the-imported-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access to the imported case
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-and-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits and configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors-and-edge-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors and edge cases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="case-transfer-export-and-import">Case transfer (export and import)</h1>
+<p>Case transfer moves a whole case from one IRIS instance to another, or makes a copy of it on the same instance. The source instance packs the case into a single archive file. The target instance reads the archive and builds a new, separate case from it.</p>
+<p>Two IRIS instances do not share users, customers or reference data (IOC types, tags, statuses, and so on). So an import is not a simple copy. IRIS first shows you what the archive contains and how it will be matched on the target. Nothing is written until you confirm.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The archive is a transfer format, not a backup. Some parts of a case stay on the source instance (see <a href="#what-is-not-transferred">What is not transferred</a>). Every import creates a <strong>new</strong> case with a new ID and a new UUID. Importing the same archive twice gives you two cases.</p>
+</div>
+<h2 id="overview">Overview</h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as Source instance
+    participant O as Operator
+    participant T as Target instance
+    O-&gt;&gt;S: Export case (optional passphrase, optional Datastore files)
+    S--&gt;&gt;O: case-&lt;uuid&gt;.iris or case-&lt;uuid&gt;.iris.enc
+    O-&gt;&gt;T: Upload archive (inspect)
+    T--&gt;&gt;O: Staging token and report (users, reference data, counts, warnings)
+    O-&gt;&gt;T: Apply with decisions (user mapping, reference data, customer, group grants)
+    T--&gt;&gt;O: New case and import report</code></pre>
+<p>An import is done in two requests:</p>
+<ol>
+<li><strong>Inspect.</strong> The archive is uploaded, decrypted if needed, checked and staged on the server. IRIS reports what it found and how it would resolve each user and each piece of reference data. Nothing is written to the database.</li>
+<li><strong>Apply.</strong> IRIS builds the case from the staged archive, using the decisions you made after the inspection. This step runs in a single database transaction.</li>
+</ol>
+<p>Both export and import run synchronously, inside the HTTP request. There is no background job. For a large case, the request lasts as long as it takes to build or read the archive.</p>
+<h2 id="export-a-case">Export a case</h2>
+<h3 id="from-the-ui">From the UI</h3>
+<ol>
+<li>Open the case.</li>
+<li>Open the case management menu in the case top bar (the <code>Manage Case</code> menu).</li>
+<li>Click <code>Export Case</code>.</li>
+</ol>
+<p>The <code>Export case</code> dialog offers two options:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Include Datastore files</strong></td>
+<td>On</td>
+<td>Puts the content of the case's Datastore files in the archive. When off, the Datastore entries (folders, file names, descriptions, hashes and so on) are still exported, but without their content. Use this to get a much smaller archive.</td>
+</tr>
+<tr>
+<td><strong>Encrypt with a passphrase</strong></td>
+<td>Off</td>
+<td>Encrypts the archive with AES-256-GCM. You must type the passphrase twice. The <code>Export</code> button stays disabled until both entries match.</td>
+</tr>
+</tbody>
+</table>
+<p>Click <code>Export</code>. IRIS builds the archive and your browser downloads it. The file is named:</p>
+<ul>
+<li><code>case-&lt;case uuid&gt;.iris</code> for a plain archive.</li>
+<li><code>case-&lt;case uuid&gt;.iris.enc</code> for an encrypted archive.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>IRIS does not store the passphrase, neither on the instance nor in the archive. If you lose it, the archive cannot be read. The passphrase is sent in the request body (export is a <code>POST</code>, not a <code>GET</code>), so it does not end up in URLs, access logs or browser history.</p>
+</div>
+<h3 id="permissions-for-export">Permissions for export</h3>
+<ul>
+<li>You must be logged in. No global permission is needed.</li>
+<li>You need <code>Read only</code> or <code>Full access</code> on the case. Export is a read operation, so the <code>Export Case</code> menu entry is shown even to users who cannot edit the case.</li>
+<li>Vulnerability findings are only exported if you can read vulnerabilities, that is if you have the <code>vulnerabilities_read</code> permission or the <code>server_administrator</code> permission. Without it, the findings, their links to events and IOCs, and the vulnerability catalogue entries they refer to are left out of the archive.</li>
+</ul>
+<p>Each export is recorded in the case activity log as <code>exported case &lt;id&gt;</code>, with <code>(encrypted)</code> added when a passphrase was used.</p>
+<h3 id="what-happens-during-an-export">What happens during an export</h3>
+<ul>
+<li><strong>Live editor content is saved first.</strong> Note bodies and the case summary are edited collaboratively (see <a href="../collaborative_editing/">Collaborative editing</a>). Before reading the case, IRIS writes the current editor state of every note and of the case summary back to the database. This way, the archive holds the latest text and not the text as it was the last time someone closed the editor. If one document cannot be saved, the export continues with the last saved content for that document.</li>
+<li><strong>The archive is built in a temporary folder</strong> on the server, under <code>UPLOADED_PATH/case_transfer_staging/</code>. It is deleted as soon as the response has been sent, whether the download completes or not. If the build fails, the partial archive is deleted.</li>
+<li><strong>Datastore files are checked.</strong> A Datastore file whose content is missing on disk is exported as metadata only, and a warning is written to the server log. A Datastore file whose stored path points outside the Datastore folder is never read; it is also exported as metadata only.</li>
+</ul>
+<h2 id="archive-format">Archive format</h2>
+<p>An archive is a standard ZIP file (ZIP64 is allowed, so archives larger than 4 GB work). It holds a fixed set of entries. The importer refuses any other entry.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest.json</code></td>
+<td>Format version, source information, row counts per entity, and the index of Datastore files (size and SHA-256 of each file).</td>
+</tr>
+<tr>
+<td><code>case.json</code></td>
+<td>The case itself and every exported row. All database IDs are replaced by references internal to the archive (for example <code>ioc:42</code>).</td>
+</tr>
+<tr>
+<td><code>principals.json</code></td>
+<td>Every user referred to by the case: UUID, login, name, email and external ID.</td>
+</tr>
+<tr>
+<td><code>lookups.json</code></td>
+<td>Every piece of reference data referred to by the case, by name (customer, IOC types, tags, statuses, and so on).</td>
+</tr>
+<tr>
+<td><code>datastore/&lt;uuid&gt;</code></td>
+<td>The raw content of each Datastore file, one entry per file, named after the file's UUID. Only present when Datastore files were included.</td>
+</tr>
+</tbody>
+</table>
+<p>JSON entries are compressed. Datastore file content is stored without compression, because it is often already compressed.</p>
+<h3 id="manifest">Manifest</h3>
+<p><code>manifest.json</code> contains:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format_version</code></td>
+<td>Version of the archive format. The current version is <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>source_organisation</code></td>
+<td>The <code>ORGANISATION_NAME</code> of the source instance, for information only.</td>
+</tr>
+<tr>
+<td><code>source_iris_version</code></td>
+<td>IRIS version of the source instance.</td>
+</tr>
+<tr>
+<td><code>source_case_uuid</code></td>
+<td>UUID of the exported case.</td>
+</tr>
+<tr>
+<td><code>exported_at</code></td>
+<td>Export date and time (UTC).</td>
+</tr>
+<tr>
+<td><code>exported_by</code></td>
+<td>Login of the user who exported the case.</td>
+</tr>
+<tr>
+<td><code>include_blobs</code></td>
+<td>Whether Datastore file content was included.</td>
+</tr>
+<tr>
+<td><code>counts</code></td>
+<td>Number of rows per entity.</td>
+</tr>
+<tr>
+<td><code>blobs</code></td>
+<td>Index of Datastore file content: <code>{uuid: {size, sha256}}</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An instance only reads archives whose <code>format_version</code> is the one it supports. An archive with another version is rejected with the message <code>Unsupported bundle format version &lt;found&gt; — this instance reads version 1</code>. Within a supported version, entity types that the target does not know (for example from a newer IRIS) are ignored rather than rejected. If the source and target IRIS versions differ, the inspection shows a warning.</p>
+</div>
+<h3 id="encrypted-archives">Encrypted archives</h3>
+<p>When a passphrase is given, the finished ZIP file is wrapped in an encrypted container:</p>
+<ul>
+<li>The key is derived from the passphrase with scrypt (N = 2^15, r = 8, p = 1, 16-byte random salt).</li>
+<li>The content is encrypted with AES-256-GCM, in 1 MiB frames, each frame authenticated separately.</li>
+<li>The header (including the scrypt parameters) is authenticated with every frame, so it cannot be altered. The last frame is marked as final, so a truncated file is detected.</li>
+<li>The file starts with the bytes <code>IRISENC1</code>.</li>
+</ul>
+<p>On import, IRIS detects encryption from the file content, not from the file extension. An encrypted archive renamed to <code>.iris</code> is still recognised as encrypted, and a plain archive named <code>.enc</code> still opens.</p>
+<h2 id="what-is-transferred">What is transferred</h2>
+<p>Every field is listed explicitly in the transfer specification. A field that is not listed does not travel.</p>
+<h3 id="the-case">The case</h3>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case details</td>
+<td>SOC ID, name, description (case summary), open date, close date, initial date, closing note, status, custom attributes and modification history.</td>
+</tr>
+<tr>
+<td>Customer</td>
+<td>Transferred by name. See <a href="#customer">Customer</a>.</td>
+</tr>
+<tr>
+<td>State, classification, severity, review status</td>
+<td>Transferred by name. See <a href="#reference-data">Reference data</a>.</td>
+</tr>
+<tr>
+<td>Reviewer</td>
+<td>Mapped like any other user. See <a href="#users">Users</a>.</td>
+</tr>
+<tr>
+<td>Case tags</td>
+<td>Transferred by name.</td>
+</tr>
+<tr>
+<td>Protagonists</td>
+<td>Name, contact, role and linked user.</td>
+</tr>
+<tr>
+<td>Kanban board data</td>
+<td>The case's task board layout.</td>
+</tr>
+</tbody>
+</table>
+<p>The case creator and the case owner are <strong>not</strong> taken from the archive: both are set to the user who runs the import.</p>
+<h3 id="case-content">Case content</h3>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>What travels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timelines</td>
+<td>Name, description, color, default flag, creation date and creator. See <a href="../case_timelines/">Case timelines</a>.</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>Title, source, content, raw content, dates and time zone, graph and summary flags, color, tags, flagged state, custom attributes, modification history, parent event. Also the links between events and timelines, event categories, assets and IOCs.</td>
+</tr>
+<tr>
+<td>Assets</td>
+<td>Name, description, domain, IP, info, compromise status, tags, dates, custom attributes, enrichment, modification history, asset type and analysis status.</td>
+</tr>
+<tr>
+<td>Asset flags</td>
+<td>The flag (by name), its reason, the date it was set, who set it and the linked "Asset status" event. A flag that does not exist on the target is dropped.</td>
+</tr>
+<tr>
+<td>IOCs</td>
+<td>Value, description, tags, MISP field, custom attributes, enrichment, modification history, IOC type and TLP. See <a href="../iocs/">IOCs</a>.</td>
+</tr>
+<tr>
+<td>IOC to asset links</td>
+<td>All links between the case's IOCs and assets.</td>
+</tr>
+<tr>
+<td>Vulnerability findings</td>
+<td>Findings on the case assets, with their status, dates, versions, notes, users and their links to events and IOCs. Only findings on <strong>public</strong> catalogue entries, and only if the exporter can read vulnerabilities. See <a href="../../vulnerabilities/">Vulnerabilities</a>.</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>Title, description, tags, dates, custom attributes, modification history, status and assignees. See <a href="../tasks/">Tasks</a>.</td>
+</tr>
+<tr>
+<td>Evidences</td>
+<td>File name, dates, hash, description, size, start and end dates, custom attributes, chain of custody, modification history and evidence type. Evidences are metadata records only.</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Note directories (with their hierarchy), notes (title, content, dates, custom attributes, modification history, author), note revisions, and legacy note groups. See <a href="../notes/">Notes</a>.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Comments on events, tasks, IOCs, assets, evidences and notes, with their author and dates.</td>
+</tr>
+<tr>
+<td>Datastore</td>
+<td>The folder tree and every file record (original name, description, date, tags, size, IOC and evidence flags, file password, SHA-256, modification history, uploader). File content is included only when <code>Include Datastore files</code> was on. See <a href="../../datastore/">Datastore</a>.</td>
+</tr>
+<tr>
+<td>Object states</td>
+<td>Internal per-object update counters of the case.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The Datastore file password (used for password-protected files) is part of the file record and travels in the archive. Archives also contain the full case data. Use a passphrase when the archive leaves a trusted channel.</p>
+</div>
+<h3 id="what-is-not-transferred">What is not transferred</h3>
+<table>
+<thead>
+<tr>
+<th>Not transferred</th>
+<th>Reason or behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case access rules</td>
+<td>The source instance's user and group access lists are never exported. Access is set again on the target (see <a href="#access-to-the-imported-case">Access to the imported case</a>).</td>
+</tr>
+<tr>
+<td>War rooms and links to war rooms</td>
+<td>Notes mirrored from a war room are imported as plain notes, without their link to the war room. The decision linked to an asset flag or to a vulnerability finding is dropped.</td>
+</tr>
+<tr>
+<td>Alerts and alert clusters</td>
+<td>Not part of the archive.</td>
+</tr>
+<tr>
+<td>Case chat</td>
+<td>Not part of the archive. See <a href="../case_chat/">Case chat</a>.</td>
+</tr>
+<tr>
+<td>Case activity log</td>
+<td>The user activity entries of the case are not exported. The case's own modification history is.</td>
+</tr>
+<tr>
+<td>Asset flag history and vulnerability finding history</td>
+<td>Only the current flag and the current finding are exported.</td>
+</tr>
+<tr>
+<td>Findings on private vulnerability catalogue entries</td>
+<td>Never leave the instance.</td>
+</tr>
+<tr>
+<td>Collaborative editing state</td>
+<td>Only the rendered text is exported, after the save described above.</td>
+</tr>
+<tr>
+<td>Datastore file paths and UUIDs</td>
+<td>The target computes its own storage path and generates a new UUID for each file.</td>
+</tr>
+<tr>
+<td>Database IDs</td>
+<td>No ID survives a transfer. All rows get new IDs on the target.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="import-a-case">Import a case</h2>
+<h3 id="from-the-ui_1">From the UI</h3>
+<p>The import wizard is at <code>/cases/import</code>. You can reach it in two ways:</p>
+<ul>
+<li>From the cases list, click <code>Import</code> next to <code>Open a case</code>.</li>
+<li>From the <code>Open a case</code> dialog, click <code>Import from IRIS export</code>.</li>
+</ul>
+<p>The wizard has three steps: <strong>Upload</strong>, <strong>Resolve</strong> and <strong>Confirm</strong>. Nothing is written until you click <code>Import case</code> on the last step.</p>
+<h4 id="step-1-upload">Step 1: Upload</h4>
+<p>Drop the archive on the upload area, or click it to browse. The file picker accepts <code>.iris</code> and <code>.enc</code> files. Click <code>Inspect archive</code>.</p>
+<p>If the archive is encrypted, IRIS asks for the passphrase and you can try again. A wrong passphrase and a damaged file give the same error: <code>Could not decrypt archive — wrong passphrase or corrupted file</code>. IRIS does not tell them apart on purpose.</p>
+<p>Once inspected, the wizard shows a summary of the archive:</p>
+<ul>
+<li>Case name, source organisation, source IRIS version, who exported it and when.</li>
+<li>The number of rows per entity, and the number of Datastore files with content.</li>
+<li>Warnings, for example:<ul>
+<li><code>&lt;n&gt; Datastore file(s) were exported as metadata only — their content is not in this archive</code></li>
+<li><code>&lt;n&gt; Datastore file(s) have no content in this archive and will be imported as metadata only</code></li>
+<li><code>Exported from IRIS &lt;version&gt;, importing into &lt;version&gt;</code></li>
+</ul>
+</li>
+</ul>
+<p>After the inspection, the passphrase is cleared from the page. The staged copy on the server is already decrypted.</p>
+<h4 id="step-2-resolve">Step 2: Resolve</h4>
+<p>This step has two parts: users and reference data.</p>
+<p><strong>Users.</strong> Users that IRIS matched automatically are listed under <code>&lt;n&gt; users matched automatically</code>, with the field used for the match. Each user that could not be matched needs a decision. The wizard shows the user's name, login, email and the number of rows that refer to them, so you can tell the case owner from someone who left a single comment. The choices are:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Map to an existing user</strong></td>
+<td>Rows by this user are attributed to the user you pick on this instance.</td>
+</tr>
+<tr>
+<td><strong>Create a placeholder</strong></td>
+<td>Creates an inactive account that cannot log in, so the case keeps its original attribution. Only offered to users with <code>server_administrator</code>.</td>
+</tr>
+<tr>
+<td><strong>Attribute to me</strong> (default)</td>
+<td>Rows by this user are attributed to you. Their original login is recorded in the case history.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="#users">Users</a> for the details.</p>
+<p><strong>Reference data.</strong> IRIS lists the reference data that does not exist on this instance and will be created. Some reference data drives workflows and is never created by an import: case states, review statuses, analysis statuses and task statuses. If the archive uses one that does not exist on this instance, you must choose a replacement. The wizard offers a list for case states and analysis statuses. For review statuses and task statuses it cannot list the options: create a status with the same name on this instance, then import again (or set the mapping through the API).</p>
+<p><code>Continue</code> stays disabled until every <code>Map to an existing user</code> choice has a target user and every required reference data has a replacement.</p>
+<h4 id="step-3-confirm">Step 3: Confirm</h4>
+<p><strong>Customer.</strong> By default, the customer named in the archive is used. It is matched by name and created if it does not exist. You can pick another customer from this instance instead.</p>
+<p><strong>Access.</strong> Users with <code>server_administrator</code> can give groups <code>Read only</code> or <code>Full access</code> to the imported case. Other users cannot list groups, so the wizard tells them to share the case from its access panel after the import (see <a href="../case_access/">Case access</a>).</p>
+<p>Click <code>Import case</code>. When the import succeeds, IRIS shows a message with the number of Datastore files restored, placeholder users created and reference data created, and opens the new case.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you leave the wizard before the end (<code>Cancel</code>, <code>Choose another archive</code>, browser back, or any navigation), the staged archive is deleted from the server. Otherwise it would remain, decrypted, until it expires.</p>
+</div>
+<h3 id="permissions-for-import">Permissions for import</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspect, apply and discard an import</td>
+<td><code>standard_user</code></td>
+</tr>
+<tr>
+<td>Create placeholder users</td>
+<td><code>server_administrator</code>. A request that asks for a placeholder without this permission is refused with an access denied error.</td>
+</tr>
+<tr>
+<td>Create a vulnerability catalogue entry that does not exist on the target</td>
+<td><code>server_administrator</code>, or both <code>vulnerabilities_read</code> and <code>vulnerabilities_create</code>. Without them, the import fails with a message asking you to map the vulnerability to an existing entry.</td>
+</tr>
+<tr>
+<td>List groups to grant access in the wizard</td>
+<td><code>server_administrator</code> (needed by the group list, not by the import itself).</td>
+</tr>
+</tbody>
+</table>
+<p>A staging token can only be used by the user who uploaded the archive. For anyone else, it behaves as if it did not exist (<code>404</code>), so tokens cannot be probed.</p>
+<h3 id="how-the-import-resolves-the-archive">How the import resolves the archive</h3>
+<pre class="mermaid"><code>flowchart TD
+    A[Upload] --&gt; B{Size within limit?}
+    B -- No --&gt; X[Rejected]
+    B -- Yes --&gt; C{Encrypted?}
+    C -- Yes, no passphrase --&gt; P[Ask for passphrase]
+    C -- Yes --&gt; D[Decrypt]
+    C -- No --&gt; E
+    D --&gt; E[Check ZIP layout, size, manifest version]
+    E --&gt; F[Match users and reference data, report]
+    F --&gt; G[Operator decisions]
+    G --&gt; H[Resolve reference data and customer]
+    H --&gt; I[Resolve users, create placeholders]
+    I --&gt; J[Create case and all rows with new IDs]
+    J --&gt; K[Restore Datastore files, verify SHA-256]
+    K --&gt; L{All good?}
+    L -- No --&gt; R[Roll back everything]
+    L -- Yes --&gt; M[Commit, grant access, run module hooks]</code></pre>
+<h4 id="id-remapping">ID remapping</h4>
+<p>No ID from the archive is ever used on the target. On export, every ID is replaced by an archive reference such as <code>note:12</code> or <code>user:3</code>. On import, IRIS inserts the rows in dependency order, gets a new ID for each row, and rewrites every reference to point at the new rows. Self-references (a note directory's parent, a Datastore folder's parent, an event's parent event) are restored in a second pass.</p>
+<h4 id="the-case-row">The case row</h4>
+<ul>
+<li>The case gets a new ID and a new UUID.</li>
+<li>The case name is rebuilt with the new ID. A name like <code>#42 - Ransomware</code> on the source becomes <code>#&lt;new id&gt; - Ransomware</code> on the target. A missing name becomes <code>Imported case</code>. The name is cut at 256 characters.</li>
+<li>The creator and the owner are the importing user.</li>
+<li>All other case fields (SOC ID, description, dates, closing note, custom attributes, state) are kept. A case that was closed on the source is imported closed.</li>
+<li>If the case has no status, it is set to <code>0</code>.</li>
+<li>An entry is added to the case's modification history with the action <code>imported from another IRIS instance</code>. It records the source case UUID, source organisation, source IRIS version, export date, exporter login, the logins attributed to the importer and the logins for which placeholder users were created. This is the only place where this information remains once the import is done.</li>
+</ul>
+<h4 id="users">Users</h4>
+<p>Each user in the archive is matched against the users of the target instance, in this order. The first match wins:</p>
+<ol>
+<li>UUID (the same user, for example when re-importing on the same instance).</li>
+<li>External ID.</li>
+<li>Email.</li>
+<li>Login.</li>
+<li>A placeholder created by an earlier import from the same source (matched by source user UUID).</li>
+</ol>
+<p>Then the operator's decision applies:</p>
+<table>
+<thead>
+<tr>
+<th>Action (<code>principal_mapping</code>)</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No decision</td>
+<td>If a match was found, the matched user is used. Otherwise the importing user is used.</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>Uses <code>target_user_id</code>. If it is omitted, the automatic match is used. The target user must exist, otherwise the import fails (<code>Unknown target user for principal &lt;ref&gt;</code>).</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td>Creates a placeholder user (requires <code>server_administrator</code>).</td>
+</tr>
+<tr>
+<td><code>importer</code></td>
+<td>Uses the importing user.</td>
+</tr>
+</tbody>
+</table>
+<p>Every user reference in the case ends up pointing at an existing user. An import never leaves an empty owner or author.</p>
+<p><strong>Placeholder users</strong> are created as follows:</p>
+<ul>
+<li>Inactive (<code>active</code> is false), with a random password nobody knows. They cannot log in.</li>
+<li>Login: the source login. If it is taken on the target, a suffix is added (<code>-2</code>, <code>-3</code>, and so on, up to 199 attempts). The login is limited to 64 characters.</li>
+<li>Email: the source email if it is free on the target. Otherwise <code>&lt;login&gt;@iris-import.invalid</code> (or a variant with a random suffix). The <code>.invalid</code> domain can never receive mail.</li>
+<li>External ID: <code>iris-import:&lt;source user uuid&gt;</code>. This lets a later import from the same source reuse the same placeholder instead of creating a duplicate.</li>
+</ul>
+<p>Placeholder users are created inside the import transaction. If the import fails, they are removed with everything else.</p>
+<h4 id="reference-data">Reference data</h4>
+<p>Reference data is matched by name on the target. By default, data that is missing is created, if its type allows it.</p>
+<table>
+<thead>
+<tr>
+<th>Reference data</th>
+<th>Matched on</th>
+<th>If missing on the target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer</td>
+<td>Name</td>
+<td>Created (with description and SLA). Can be overridden, see <a href="#customer">Customer</a>.</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Name</td>
+<td>Created</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>Name</td>
+<td>Created</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>Title</td>
+<td>Created</td>
+</tr>
+<tr>
+<td>IOC type</td>
+<td>Name</td>
+<td>Created (with description, taxonomy and validation regex)</td>
+</tr>
+<tr>
+<td>TLP</td>
+<td>Name</td>
+<td>Created</td>
+</tr>
+<tr>
+<td>Asset type</td>
+<td>Name</td>
+<td>Created</td>
+</tr>
+<tr>
+<td>Evidence type</td>
+<td>Name</td>
+<td>Created</td>
+</tr>
+<tr>
+<td>Event category</td>
+<td>Name</td>
+<td>Created</td>
+</tr>
+<tr>
+<td>Vulnerability (public catalogue entry)</td>
+<td>Identifier or alias</td>
+<td>Created, if the importer may create vulnerabilities. Otherwise the import fails unless it is mapped.</td>
+</tr>
+<tr>
+<td>Case state</td>
+<td>Name</td>
+<td>Never created. Must be mapped.</td>
+</tr>
+<tr>
+<td>Review status</td>
+<td>Name</td>
+<td>Never created. Must be mapped.</td>
+</tr>
+<tr>
+<td>Analysis status</td>
+<td>Name</td>
+<td>Never created. Must be mapped.</td>
+</tr>
+<tr>
+<td>Task status</td>
+<td>Name</td>
+<td>Never created. Must be mapped.</td>
+</tr>
+<tr>
+<td>Asset flag</td>
+<td>Name</td>
+<td>Never created. The flag is dropped.</td>
+</tr>
+</tbody>
+</table>
+<p>Through <code>lookup_decisions</code>, any single entry can be forced:</p>
+<ul>
+<li><code>{"action": "map", "target_id": &lt;id&gt;}</code> uses an existing row. The row must exist, otherwise the import fails (<code>Unknown target for reference data &lt;ref&gt;</code>).</li>
+<li><code>{"action": "create"}</code> uses the default behavior. It is refused for types that cannot be created (<code>Reference data &lt;type&gt; cannot be created on import — map &lt;ref&gt; instead</code>).</li>
+</ul>
+<p>If a type that must be mapped has no match and no decision, the import fails with <code>No &lt;type&gt; named "&lt;name&gt;" on this instance — choose an existing one for &lt;ref&gt;</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Custom attributes travel as stored values. The import does not check them against the custom attribute definitions of the target instance. See <a href="../../custom_attributes/">Custom attributes</a>.</p>
+</div>
+<h4 id="customer">Customer</h4>
+<p>When <code>customer_id</code> is given, every customer reference in the archive is mapped to that customer on the target, and no customer is created. Otherwise, the customer is matched by name and created if missing. The import fails with <code>Could not resolve the customer for this case</code> if the case's customer cannot be resolved.</p>
+<h4 id="datastore-files">Datastore files</h4>
+<ul>
+<li>The Datastore folder tree is recreated. The root folder is renamed <code>Case &lt;new id&gt;</code>.</li>
+<li>Every file record gets a new UUID and a new storage path on the target. File paths from the archive are never used.</li>
+<li>For files whose content is in the archive, the content is written to the new path and its SHA-256 is checked against the manifest. A mismatch aborts the whole import: the database transaction is rolled back and the files already written are deleted.</li>
+<li>Files without content in the archive (metadata-only export, or content missing at export time) are imported as records without content. The Datastore shows them as files that are not available on disk.</li>
+</ul>
+<h4 id="access-to-the-imported-case">Access to the imported case</h4>
+<p>The access rules of the source are never imported. On the target, access is set the same way as for a newly created case:</p>
+<ul>
+<li>The importing user gets <code>Full access</code>.</li>
+<li>Members of groups set to auto-follow cases get the access of their group.</li>
+<li>Users with access to the case's customer get their customer access level.</li>
+<li>Everyone else gets no access.</li>
+</ul>
+<p>In addition, each group listed in <code>acl_grants</code> is given the requested access level (<code>2</code> for <code>Read only</code>, <code>4</code> for <code>Full access</code>). An unknown group stops the grants with <code>Unknown group &lt;id&gt;</code>. At that point the case is already created and committed.</p>
+<p>After the import, the <code>on_postload_case_create</code> module hook runs, exactly as for a case created by hand, and the activity <code>case "&lt;name&gt;" imported from an archive</code> is logged in the new case.</p>
+<h2 id="limits-and-configuration">Limits and configuration</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IRIS_CASE_TRANSFER_MAX_ARCHIVE_BYTES</code></td>
+<td><code>5368709120</code> (5 GiB)</td>
+<td>Maximum size of an uploaded archive. The same limit applies to the total uncompressed size of the archive and to each Datastore file inside it, which blocks ZIP bombs. Does not apply to exports.</td>
+</tr>
+<tr>
+<td><code>IRIS_CASE_TRANSFER_STAGING_TTL_MINUTES</code></td>
+<td><code>120</code></td>
+<td>How long a staged archive is kept between inspect and apply. Expired staging folders are deleted at the start of the next inspection, not on a timer.</td>
+</tr>
+<tr>
+<td><code>IRIS_UPLOADED_PATH</code></td>
+<td><code>/home/iris/downloads</code></td>
+<td>Staged archives and temporary export files are stored under <code>&lt;UPLOADED_PATH&gt;/case_transfer_staging/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>These settings can also be set in the <code>[IRIS]</code> section of the configuration file (as <code>CASE_TRANSFER_MAX_ARCHIVE_BYTES</code>, and so on). See <a href="../../configuration/">Configuration</a>.</p>
+<p>Other limits:</p>
+<ul>
+<li>An archive can hold at most 100,000 entries.</li>
+<li>The upload size is checked while the file is written to disk, not from the request headers.</li>
+<li>On a demo instance, uploads are limited to 10 KB.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The reverse proxy in front of IRIS may set a lower limit. The bundled nginx configuration sets <code>client_max_body_size 100M</code>, so uploads larger than 100 MB are rejected by nginx before they reach IRIS. Raise it if you need to import larger archives, and plan for disk space: the archive is staged on disk, an encrypted archive is decrypted to a second file, and Datastore content is then written to the Datastore.</p>
+</div>
+<h2 id="errors-and-edge-cases">Errors and edge cases</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No file in the upload</td>
+<td><code>No archive supplied</code> error (the request has no <code>archive</code> form field)</td>
+</tr>
+<tr>
+<td>Empty file</td>
+<td><code>Uploaded archive is empty</code></td>
+</tr>
+<tr>
+<td>File too large</td>
+<td><code>Uploaded archive exceeds the configured size limit</code>, or <code>Bundle expands beyond the configured size limit</code> for the uncompressed size</td>
+</tr>
+<tr>
+<td>Not a ZIP file</td>
+<td><code>Archive is not a readable zip bundle</code></td>
+</tr>
+<tr>
+<td>Unexpected entry in the ZIP (other names, folders, <code>../</code> paths)</td>
+<td><code>Unexpected entry in bundle: &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>Missing <code>manifest.json</code>, <code>case.json</code>, <code>principals.json</code> or <code>lookups.json</code></td>
+<td><code>Bundle is missing &lt;entry&gt;</code></td>
+</tr>
+<tr>
+<td>Encrypted, no passphrase</td>
+<td>Error with <code>data.encrypted</code> set to <code>true</code>. The UI then asks for the passphrase.</td>
+</tr>
+<tr>
+<td>Wrong passphrase, tampered or truncated encrypted file</td>
+<td><code>Could not decrypt archive — wrong passphrase or corrupted file</code></td>
+</tr>
+<tr>
+<td>Unsupported format version</td>
+<td><code>Unsupported bundle format version &lt;n&gt; — this instance reads version 1</code></td>
+</tr>
+<tr>
+<td>Datastore file checksum mismatch</td>
+<td><code>Checksum mismatch for datastore blob &lt;uuid&gt;</code>. The whole import is rolled back.</td>
+</tr>
+<tr>
+<td>Staging token expired, already used or not yours</td>
+<td><code>404</code></td>
+</tr>
+<tr>
+<td>Any error while applying</td>
+<td>The database transaction is rolled back, including placeholder users and created reference data, and Datastore files already written are deleted. The staged archive is kept, so you can try again with other decisions until it expires.</td>
+</tr>
+</tbody>
+</table>
+<p>Other edge cases:</p>
+<ul>
+<li><strong>Same instance.</strong> Exporting and importing on the same instance creates a copy of the case. All users match by UUID, and all reference data matches by name.</li>
+<li><strong>Several cases from the same source.</strong> Placeholder users created for the first case are reused for the next ones.</li>
+<li><strong>Asset flags.</strong> A flag whose name does not exist on the target is dropped, and the target's flag list is never extended.</li>
+<li><strong>Legacy JSON export.</strong> The legacy endpoint <code>GET /case/export?cid=&lt;id&gt;</code> still returns a JSON dump of the case for reading. It is superseded by the export described here and cannot be imported.</li>
+</ul>
+<h2 id="api">API</h2>
+<p>All endpoints are under <code>/api/v2/cases</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/v2/cases/{case_identifier}/export</code></td>
+<td>Download the case as an archive</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/v2/cases/import/inspect</code></td>
+<td>Upload and stage an archive, and get a report</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/v2/cases/import</code></td>
+<td>Create the case from a staged archive</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/v2/cases/import/{token}</code></td>
+<td>Discard a staged archive</td>
+</tr>
+</tbody>
+</table>
+<h3 id="export">Export</h3>
+<p><code>POST /api/v2/cases/{case_identifier}/export</code></p>
+<p>JSON body, all fields optional:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include_blobs</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Include Datastore file content.</td>
+</tr>
+<tr>
+<td><code>passphrase</code></td>
+<td>string</td>
+<td>none</td>
+<td>Encrypt the archive with this passphrase.</td>
+</tr>
+</tbody>
+</table>
+<p>The response is the archive file (<code>application/octet-stream</code>), sent as an attachment named <code>case-&lt;uuid&gt;.iris</code> or <code>case-&lt;uuid&gt;.iris.enc</code>. Errors are returned as JSON. A missing case returns <code>404</code>, missing case access returns <code>403</code>.</p>
+<h3 id="inspect">Inspect</h3>
+<p><code>POST /api/v2/cases/import/inspect</code></p>
+<p>Multipart form:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>archive</code></td>
+<td>file</td>
+<td>The archive.</td>
+</tr>
+<tr>
+<td><code>passphrase</code></td>
+<td>string</td>
+<td>Only needed if the archive is encrypted.</td>
+</tr>
+</tbody>
+</table>
+<p>The response contains:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>staging_token</code></td>
+<td>Token to pass to the apply or discard request.</td>
+</tr>
+<tr>
+<td><code>manifest</code></td>
+<td><code>format_version</code>, <code>source_organisation</code>, <code>source_iris_version</code>, <code>source_case_uuid</code>, <code>exported_at</code>, <code>exported_by</code>, <code>include_blobs</code>.</td>
+</tr>
+<tr>
+<td><code>case</code></td>
+<td><code>name</code>, <code>soc_id</code>, <code>description</code>.</td>
+</tr>
+<tr>
+<td><code>counts</code></td>
+<td>Rows per entity.</td>
+</tr>
+<tr>
+<td><code>datastore_blobs</code></td>
+<td>Number of Datastore files with content.</td>
+</tr>
+<tr>
+<td><code>principals</code></td>
+<td>One entry per user: <code>ref</code>, <code>source</code> (<code>uuid</code>, <code>login</code>, <code>name</code>, <code>email</code>, <code>external_id</code>), <code>matched_user_id</code>, <code>matched_by</code> (<code>uuid</code>, <code>external_id</code>, <code>email</code>, <code>login</code>, <code>placeholder</code> or null), <code>reference_count</code>. Sorted by reference count, highest first.</td>
+</tr>
+<tr>
+<td><code>lookups</code></td>
+<td>Per reference data type, one entry per row: <code>ref</code>, <code>name</code>, <code>matched_id</code>, <code>will_create</code>, <code>requires_decision</code>, <code>will_drop</code>.</td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td>List of warning messages.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="apply">Apply</h3>
+<p><code>POST /api/v2/cases/import</code></p>
+<p>JSON body:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>staging_token</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Token from the inspect request.</td>
+</tr>
+<tr>
+<td><code>principal_mapping</code></td>
+<td>object</td>
+<td>No</td>
+<td>Per user reference: <code>{"user:12": {"action": "map", "target_user_id": 5}}</code>. Actions: <code>map</code>, <code>placeholder</code>, <code>importer</code>.</td>
+</tr>
+<tr>
+<td><code>lookup_decisions</code></td>
+<td>object</td>
+<td>No</td>
+<td>Per reference data reference: <code>{"case_state:3": {"action": "map", "target_id": 7}}</code>. Actions: <code>map</code>, <code>create</code>.</td>
+</tr>
+<tr>
+<td><code>customer_id</code></td>
+<td>integer</td>
+<td>No</td>
+<td>Use this customer for the imported case.</td>
+</tr>
+<tr>
+<td><code>acl_grants</code></td>
+<td>list</td>
+<td>No</td>
+<td>Group grants: <code>[{"group_id": 2, "access_level": 4}]</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">&quot;staging_token&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3f2a9c...&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">&quot;principal_mapping&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">&quot;user:12&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;map&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;target_user_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">},</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">&quot;user:14&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;importer&quot;</span><span class="p">}</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">&quot;lookup_decisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nt">&quot;task_status:2&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;map&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;target_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">&quot;customer_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="nt">&quot;acl_grants&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;group_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;access_level&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">}]</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">}</span>
+</code></pre></div>
+<p>On success, the response is <code>201</code> with the details of the new case, plus an <code>import_report</code> object:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>created_lookups</code></td>
+<td>Reference data created: <code>{lookup, name, id}</code>.</td>
+</tr>
+<tr>
+<td><code>principals</code></td>
+<td>One entry per user: <code>ref</code>, <code>action</code>, <code>target_user_id</code>, <code>created</code> (true if a placeholder was created), <code>source_login</code>, <code>source_uuid</code>.</td>
+</tr>
+<tr>
+<td><code>blobs_restored</code></td>
+<td>Number of Datastore files whose content was restored.</td>
+</tr>
+</tbody>
+</table>
+<p>A successful apply deletes the staged archive. The token cannot be reused.</p>
+<h3 id="discard">Discard</h3>
+<p><code>DELETE /api/v2/cases/import/{token}</code></p>
+<p>Deletes the staged archive. Returns <code>204</code>. Returns <code>404</code> if the token does not exist, has expired, or belongs to another user.</p>
+<p>See <a href="../../api/">API</a> for authentication and general conventions.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    2026-10-23
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2021-2026 - DFIR-IRIS Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/dfir_iris" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/dfir-iris" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:<contact@dfir-iris.org>" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.gg/76tM6QUJza" target="_blank" rel="noopener" title="discord.gg" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.indexes", "navigation.instant", "navigation.tracking", "content.code.annotate", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

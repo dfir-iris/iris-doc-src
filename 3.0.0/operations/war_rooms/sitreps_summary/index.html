@@ -1,0 +1,6042 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="DFIR-IRIS Documentation - An incident response collaborative platform">
+      
+      
+        <meta name="author" content="DFIR-IRIS Team">
+      
+      
+        <link rel="canonical" href="https://dfir-iris.org/3.0.0/operations/war_rooms/sitreps_summary/">
+      
+      
+        <link rel="prev" href="../decisions/">
+      
+      
+        <link rel="next" href="../timelines/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../_static/ico_white.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>SitReps & summary - Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script defer data-domain="docs.dfir-iris.org" src="https://analytics.dfir-iris.org/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sitreps-and-summary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SitReps & summary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../access_control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access control
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../alert_clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alert clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cluster_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigation_flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigation flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/collaborative_editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaborative editing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_transfer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export & import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/iocs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    War rooms
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    War rooms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stream & slash commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trackers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracker_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracker_timeline_sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker timeline sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SitReps & summary
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SitReps & summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-can-do-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can do what
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who can do what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-ui-hides-and-what-it-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the UI hides and what it does not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sitreps-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SitReps tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SitReps tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sitrep-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SitRep fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a draft
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publishing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Publishing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#copying-into-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copying into cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deleting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cadence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cadence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cadence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-due-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next due time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cadence-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cadence card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-banner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due banner
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-draft
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auto-draft">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chat commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#html" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live updates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages-and-toasts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Messages and toasts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-and-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity and hooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai_workflows/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI workflows
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodes reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/templating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/keystore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keystore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/runs_suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runs & suggestions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai_workflows/import_export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import & export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IRIS Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assets_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vulnerabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerabilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../asset_flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case_objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../custom_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom attributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../error_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_28" id="__nav_3_28_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/mod_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_28_3" id="__nav_3_28_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Natives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_28_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Natives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisMISP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS MISP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisSeika/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Seika.io
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisVT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS VT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisWebHooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server_settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_33" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../upgrades/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrades
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_33" id="__nav_3_33_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_33_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_33">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Upgrades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrades/migrate_to_v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating to IRIS v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../api_reference/reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api_reference/legacy_endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy endpoint migration map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../python_client/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python client
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../development/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structure overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/code-tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/db-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../development/modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7_2" id="__nav_6_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quick start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/modules/quick_start/processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processor modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/db_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../resources" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../zqa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-advisories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Advisories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support_us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supporting us
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-can-do-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can do what
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Who can do what">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-ui-hides-and-what-it-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the UI hides and what it does not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sitreps-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SitReps tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SitReps tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sitrep-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SitRep fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating a draft
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publishing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Publishing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#copying-into-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copying into cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deleting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cadence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cadence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cadence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-due-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next due time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cadence-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cadence card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-banner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due banner
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Auto-draft
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auto-draft">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chat commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#html" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live updates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages-and-toasts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Messages and toasts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-and-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity and hooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sitreps-and-summary">SitReps and summary</h1>
+<p>A war room has two places for written status:</p>
+<ul>
+<li>the <strong>Summary</strong> tab: one living markdown document that describes the
+  war room (what is happening, what matters now). Everyone in the room
+  edits the same document.</li>
+<li>the <strong>SitReps</strong> tab: a series of numbered situation reports. Each
+  SitRep starts as a <strong>draft</strong>, then is <strong>published</strong> at a point in time
+  with a frozen <strong>snapshot</strong> of a few war room figures. SitReps can follow
+  a <strong>cadence</strong>, be generated from the war room state (<strong>auto-draft</strong>),
+  be copied into the attached cases when published, and be exported as
+  Markdown, HTML or PDF.</li>
+</ul>
+<p>Both tabs are in the war room tab bar (<strong>Summary</strong> and <strong>SitReps</strong>; the
+order of the tabs can be customised per user). See
+<a href="../">war rooms</a> for the war room itself.</p>
+<h2 id="who-can-do-what">Who can do what</h2>
+<p>Two separate checks apply to every SitRep and summary API call:</p>
+<ol>
+<li>the user's <strong>permission</strong>: <code>war_rooms_read</code> for reading,
+   <code>war_rooms_write</code> for writing (<code>server_administrator</code> satisfies both);</li>
+<li>the user's <strong>access level on the war room</strong>: read-only or full access
+   for reading, full access for writing. Server administrators always
+   have full access to every war room.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Permission</th>
+<th>War room access</th>
+<th>Extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open the Summary tab, follow the document live</td>
+<td><code>war_rooms_read</code></td>
+<td>read-only or full</td>
+<td></td>
+</tr>
+<tr>
+<td>Edit the summary in the editor</td>
+<td>see warning below</td>
+<td>full</td>
+<td></td>
+</tr>
+<tr>
+<td>Save the summary with <strong>Save</strong></td>
+<td><code>war_rooms_write</code></td>
+<td>full</td>
+<td></td>
+</tr>
+<tr>
+<td>List and open SitReps, read the cadence</td>
+<td><code>war_rooms_read</code></td>
+<td>read-only or full</td>
+<td></td>
+</tr>
+<tr>
+<td>Export a SitRep (MD / HTML / PDF)</td>
+<td><code>war_rooms_read</code></td>
+<td>read-only or full</td>
+<td></td>
+</tr>
+<tr>
+<td>Generate an auto-draft (API only, not saved)</td>
+<td><code>war_rooms_read</code></td>
+<td>read-only or full</td>
+<td>Only cases you can read are used</td>
+</tr>
+<tr>
+<td>Create, edit, publish, delete SitReps</td>
+<td><code>war_rooms_write</code></td>
+<td>full</td>
+<td></td>
+</tr>
+<tr>
+<td>Set or clear the cadence</td>
+<td><code>war_rooms_write</code></td>
+<td>full</td>
+<td></td>
+</tr>
+<tr>
+<td>Copy a published SitRep into a case</td>
+<td><code>war_rooms_write</code></td>
+<td>full</td>
+<td>Full access to that case, case attached to the room</td>
+</tr>
+<tr>
+<td><code>/sitrep</code> and <code>/summary</code> chat commands</td>
+<td><code>war_rooms_write</code></td>
+<td>full</td>
+<td>(posting in the stream needs write)</td>
+</tr>
+</tbody>
+</table>
+<p>A missing war room returns <em>not found</em>; a missing permission or access
+level returns <em>permission denied</em>. See
+<a href="../../access_control/">access control</a> for permissions and
+<a href="../../cases/case_access/">case access</a> for case access levels.</p>
+<h3 id="what-the-ui-hides-and-what-it-does-not">What the UI hides and what it does not</h3>
+<p>The SitReps page only checks the <code>war_rooms_write</code> <strong>permission</strong> (not
+your access level on the room) and only for some controls:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Shown to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto-draft from the war room</strong> (sparkles icon, due banner button, empty-pane button)</td>
+<td>users with <code>war_rooms_write</code></td>
+</tr>
+<tr>
+<td>Cadence <strong>Publish</strong> / <strong>Remind</strong> selects</td>
+<td>everyone, but disabled without <code>war_rooms_write</code></td>
+</tr>
+<tr>
+<td><strong>New SitRep draft</strong> (plus icon), <strong>Edit</strong>, <strong>Save</strong>, <strong>Publish</strong>, delete icons, export links</td>
+<td>everyone</td>
+</tr>
+</tbody>
+</table>
+<p>The server re-checks everything, so a read-only user who clicks a write
+control simply gets an error (see <a href="#messages-and-toasts">Messages</a>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Collaborative editors only check the war room access level</p>
+<p>The collaborative editors of the summary and of SitRep bodies decide
+who may type based only on the <strong>war room access level</strong> (full access
+= can edit, read-only = can read). They do not check the
+<code>war_rooms_read</code> / <code>war_rooms_write</code> permissions. A user with full
+access to the room but without <code>war_rooms_write</code> can therefore edit
+the summary or a draft body live (the server writes it back when the
+last editor leaves), while <strong>Save</strong> and every REST write is refused
+to them. Conversely, the SitReps page shows <strong>Auto-draft</strong> and enables
+the cadence controls for a user with <code>war_rooms_write</code> but only
+read-only access to the room, and the request then fails. Treat the
+permission and the room access level as two things to grant together.</p>
+</div>
+<h2 id="summary-tab">Summary tab</h2>
+<p>The Summary tab holds one markdown document per war room. It is stored
+as the war room <strong>description</strong> (the same field returned by
+<code>GET /api/v2/war-rooms/&lt;id&gt;</code>).</p>
+<h3 id="layout">Layout</h3>
+<ul>
+<li><strong>Header</strong>: a document icon, the war room name and the subtitle
+  <em>War room summary</em>.</li>
+<li>
+<p><strong>Status pill</strong> (one of, in this priority order):</p>
+<table>
+<thead>
+<tr>
+<th>Pill</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Error</strong> (red)</td>
+<td>The last refresh or save failed.</td>
+</tr>
+<tr>
+<td><strong>Saving…</strong> (blue, spinning)</td>
+<td>A save is in progress.</td>
+</tr>
+<tr>
+<td><strong>Unsaved changes</strong> (amber)</td>
+<td>The editor content differs from the last saved description. This also turns on when <em>another</em> user types, since the document is shared.</td>
+</tr>
+<tr>
+<td><strong>All changes saved</strong> (green)</td>
+<td>Editor content equals the saved description.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Synced …</strong>: time since the war room was last loaded, refreshed or
+  saved: <em>just now</em> (under 5 s), <em>Ns ago</em>, <em>Nm ago</em>, <em>Nh ago</em>, then the
+  date. Hovering shows <em>Last synced at &lt;time&gt;</em>. It updates every
+  15 seconds and is hidden on narrow screens. It does not reflect the live
+  collaborative sync.</p>
+</li>
+<li><strong>Refresh</strong>: reloads the war room from the server (updates the saved
+  baseline and the <em>Synced</em> time). It does not replace what the
+  collaborative editor shows, which is always live.</li>
+<li><strong>Save</strong> (disabled while saving or when there are no unsaved changes):
+  writes the current editor content to the description
+  (<code>PATCH /api/v2/war-rooms/&lt;id&gt;</code> with <code>description</code>). <code>Ctrl/Cmd+S</code> and
+  <code>Ctrl/Cmd+Enter</code> in the editor do the same.</li>
+<li>An <strong>error banner</strong> under the header repeats the last error message.</li>
+<li>While the war room is loading, the page shows <em>Loading…</em>.</li>
+</ul>
+<h3 id="editing">Editing</h3>
+<p>The editor is collaborative: several users can type at the same time and
+see each other's cursors and changes live (see
+<a href="../../cases/collaborative_editing/">collaborative editing</a>). It opens in
+the rendered view; double-click the text or use the toolbar to switch to
+edit mode. Users without full access to the room see the banner <em>You
+don't have permission to edit this document. Changes are read-only.</em></p>
+<p>How the content reaches the database:</p>
+<ul>
+<li>Typed changes are kept by the server in the shared document. They are
+  written to the war room description when the <strong>last</strong> editor leaves
+  the document.</li>
+<li><strong>Save</strong> writes the description immediately.</li>
+<li>Either write is recorded in the war room activity as
+  <code>updated war room summary</code> (only when the text actually changed).</li>
+</ul>
+<p>Leaving the page asks for confirmation when:</p>
+<ul>
+<li>some edits have not reached the server yet: <em>Some of your latest edits
+  have not reached the server yet and will be lost.</em></li>
+<li>you typed since the last Save: <em>You have unsaved changes. They are kept
+  in the document, but only Save records them as a revision.</em></li>
+</ul>
+<p>Closing or reloading the browser tab shows the browser's own prompt
+instead.</p>
+<div class="admonition warning">
+<p class="admonition-title">Writing the summary through the REST API</p>
+<p><code>PATCH /api/v2/war-rooms/&lt;id&gt;</code> with a <code>description</code> only updates the
+database column. Once the summary has been opened in the editor, the
+shared document is authoritative: it does not pick up the API change,
+and the next time the last editor leaves, the shared document is
+written back over the description, reverting the API change. The MCP
+tool that updates a war room does update the shared document too.</p>
+</div>
+<h2 id="sitreps-tab">SitReps tab</h2>
+<h3 id="layout_1">Layout</h3>
+<p>The page has two columns.</p>
+<p><strong>Left column (280 px)</strong></p>
+<ul>
+<li>Header <em>SitReps</em> with two icon buttons:<ul>
+<li>sparkles: <strong>Auto-draft from the war room</strong> (write permission only);</li>
+<li>plus: <strong>New blank draft</strong>.</li>
+</ul>
+</li>
+<li>The SitRep list, newest version first. Each row shows:<ul>
+<li>an icon: an amber lock for a published SitRep, a plain document for
+  a draft;</li>
+<li>the title (truncated);</li>
+<li><code>v&lt;version&gt; · Published|Draft · &lt;date&gt;</code> (date of <em>authored at</em>);</li>
+<li>a delete (trash) icon, shown on hover.</li>
+</ul>
+</li>
+<li>While loading: three skeleton rows. When empty: <em>No SitReps yet.</em></li>
+<li>The <strong>Cadence</strong> card at the bottom (see <a href="#cadence">Cadence</a>).</li>
+</ul>
+<p>There is no filter, search or sort control: the list is always ordered by
+version, highest first, and shows every SitRep of the room.</p>
+<p><strong>Right column</strong></p>
+<ul>
+<li>The <strong>due banner</strong> when a cadence is set (see <a href="#cadence">Cadence</a>).</li>
+<li>When no SitRep is selected: <em>Select a SitRep or create a new draft.</em>,
+  plus an <strong>Auto-draft from the war room</strong> button for write users.</li>
+<li>
+<p>Otherwise the selected SitRep:</p>
+<ul>
+<li>header: title (an input in edit mode), then
+  <code>v&lt;version&gt; · Published|Draft · &lt;date and time&gt;</code>;</li>
+<li>
+<p>action buttons: <strong>MD</strong>, <strong>HTML</strong>, <strong>PDF</strong> downloads, then:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Buttons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viewing a draft</td>
+<td><strong>Edit</strong>, <strong>Publish</strong>, delete icon</td>
+</tr>
+<tr>
+<td>Viewing a published SitRep</td>
+<td><strong>Edit</strong>, delete icon</td>
+</tr>
+<tr>
+<td>Editing a draft</td>
+<td><strong>Cancel</strong>, <strong>Save</strong> (<em>Saving…</em>), <strong>Publish</strong></td>
+</tr>
+<tr>
+<td>Editing a published SitRep</td>
+<td><strong>Cancel</strong>, <strong>Save</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>body: the rendered markdown, or the collaborative editor in edit
+  mode.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>On first load, the newest SitRep is selected. A link of the form
+<code>/war-rooms/&lt;id&gt;/sitreps?sitrep=&lt;sitrep_id&gt;</code> selects that SitRep instead
+(and <code>&amp;edit=1</code> opens it in edit mode); an unknown id falls back to the
+newest. Links from the stream use this form.</p>
+<h3 id="sitrep-fields">SitRep fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>Allocated per war room when the SitRep is created: highest existing version + 1 (v1, v2, ...). Unique per war room.</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Required (<code>SitRep title is required</code> otherwise), trimmed, cut to 512 characters.</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Markdown report (<code>body_md</code>).</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>Figures captured at publication (see <a href="#publishing">Publishing</a>); empty for a draft.</td>
+</tr>
+<tr>
+<td>Author</td>
+<td>The user who created the SitRep (<code>authored_by_id</code>). Not displayed in the UI.</td>
+</tr>
+<tr>
+<td>Authored at</td>
+<td>Creation time for a draft; replaced by the publication time when published.</td>
+</tr>
+<tr>
+<td>Published</td>
+<td><code>true</code> once published.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Version numbers</p>
+<p>Because the next version is <em>highest + 1</em>, deleting the newest SitRep
+frees its number for the next draft, and deleting an older one leaves
+a gap. Two SitReps created at exactly the same moment in the same room
+can collide on the version number; the second creation then fails.</p>
+</div>
+<h3 id="lifecycle">Lifecycle</h3>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Draft: New SitRep / auto-draft / /sitrep / /summary
+    Draft --&gt; Draft: Edit and Save, live editing
+    Draft --&gt; Published: Publish (snapshot captured, stream entry, optional copy to cases)
+    Published --&gt; Published: Edit title (and body via Save / API)
+    Draft --&gt; [*]: Delete
+    Published --&gt; [*]: Delete</code></pre>
+<h3 id="creating-a-draft">Creating a draft</h3>
+<p>There are four ways to create a draft. All need <code>war_rooms_write</code> and full
+access to the room.</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Title</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New blank draft</strong> (plus icon)</td>
+<td>Typed in the dialog</td>
+<td>The template below</td>
+</tr>
+<tr>
+<td><strong>Auto-draft from the war room</strong></td>
+<td><code>SitRep — &lt;war room&gt; — &lt;YYYY-MM-DD HH:MM&gt; UTC</code></td>
+<td>Generated, see <a href="#auto-draft">Auto-draft</a></td>
+</tr>
+<tr>
+<td><code>/sitrep [title]</code> in the stream</td>
+<td>Your text, or <code>SitRep &lt;YYYY-MM-DD HH:MM&gt; UTC</code></td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>/summary [text]</code> in the stream</td>
+<td>See <a href="#chat-commands">Chat commands</a></td>
+<td>Snapshot template</td>
+</tr>
+</tbody>
+</table>
+<p><strong>New SitRep draft</strong> dialog:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Placeholder <em>e.g. Day 1 Situation Report</em>. Required: <strong>Create draft</strong> stays disabled while it is blank.</td>
+</tr>
+</tbody>
+</table>
+<p>Buttons: <strong>Cancel</strong> and <strong>Create draft</strong> (<em>Creating…</em> while saving). The
+draft is created with this body:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gu">## Situation</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gu">## Actions taken</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gu">## Next steps</span>
+</code></pre></div>
+<p>A freshly created draft (from the dialog or the auto-draft) is added at
+the top of the list, selected, and opened in edit mode. Drafts created
+from the stream open the SitReps page on the new draft in edit mode.</p>
+<p>Every creation is recorded in the war room activity as
+<code>drafted sitrep "&lt;title&gt;" (v&lt;n&gt;)</code>.</p>
+<h3 id="editing_1">Editing</h3>
+<p><strong>Edit</strong> switches to edit mode:</p>
+<ul>
+<li>the title becomes an input;</li>
+<li>the body becomes a collaborative editor (several users can edit the
+  same draft at once; see
+  <a href="../../cases/collaborative_editing/">collaborative editing</a>).</li>
+</ul>
+<p><strong>Save</strong> (or <code>Ctrl/Cmd+S</code> / <code>Ctrl/Cmd+Enter</code> in the editor) sends the
+trimmed title and the current body. <strong>Cancel</strong> restores the last loaded
+title and body and leaves edit mode. Leaving the page while editing asks
+for confirmation with the same messages as the summary.</p>
+<p>Body edits typed in the editor are also written to the SitRep by the
+server when the last editor leaves the document, as for the summary. Each
+written change is recorded as <code>updated sitrep "&lt;title&gt;" (v&lt;n&gt;)</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Published is a state, not a lock</p>
+<p>A published SitRep keeps its snapshot forever, but its text is not
+fully frozen:</p>
+<ul>
+<li>the collaborative editor of a published SitRep is read-only for
+  everyone (banner <em>You don't have permission to edit this document.
+  Changes are read-only.</em>), and the server never writes the shared
+  document back into a published SitRep;</li>
+<li>the <strong>title</strong> can still be changed with <strong>Edit</strong> / <strong>Save</strong>;</li>
+<li>the body can still be replaced through the API
+  (<code>PATCH .../sitreps/&lt;id&gt;</code>) or the MCP update tool.</li>
+</ul>
+<p>The publish dialog says so: <em>It stays editable — publishing just marks
+the state.</em></p>
+</div>
+<h3 id="publishing">Publishing</h3>
+<p><strong>Publish</strong> (on drafts only) opens the publish dialog.</p>
+<p><strong>Publish "&lt;title&gt;"</strong> dialog:</p>
+<ul>
+<li>Description: <em>Posts it to the war-room stream. It stays editable —
+  publishing just marks the state.</em></li>
+<li>
+<p><strong>Also share to cases</strong> (radio, default <strong>Don't share</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Don't share</strong></td>
+<td>Publish only.</td>
+</tr>
+<tr>
+<td><strong>All attached cases (N)</strong></td>
+<td>Copy into every case attached to the room (N = number of attached cases).</td>
+</tr>
+<tr>
+<td><strong>Selected cases</strong></td>
+<td>Shows a checklist of the attached cases (<code>#id</code>, name, <code>· customer</code>). At least one must be ticked, otherwise <strong>Publish</strong> is disabled. With no attached case: <em>No cases are attached to this war room.</em></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>When an option other than <em>Don't share</em> is chosen: <em>Each case gets a
+  plain note copy of this SitRep under "War room · …". You need full access
+  to a case to share into it.</em></p>
+</li>
+<li>When the targeted cases belong to more than one customer, an amber
+  warning: <em>These cases belong to N customers (A, B). Each copy carries
+  the full SitRep, so every case will see the others' content.</em></li>
+<li>Buttons: <strong>Cancel</strong> and <strong>Publish</strong> (<em>Publishing…</em>).</li>
+</ul>
+<p>When you confirm, the server:</p>
+<ol>
+<li>checks the share targets (see below) before anything is changed;</li>
+<li>refuses a SitRep that is already published (<code>SitRep is already
+   published</code>);</li>
+<li>captures the <strong>snapshot</strong>;</li>
+<li>marks the SitRep published and sets <em>authored at</em> to now (UTC);</li>
+<li>records <code>published sitrep "&lt;title&gt;" (v&lt;n&gt;)</code> in the activity;</li>
+<li>posts <code>Published SitRep v&lt;n&gt;: &lt;title&gt;</code> in the stream (Main topic), with
+   a link to the SitRep;</li>
+<li>copies the SitRep into the allowed cases.</li>
+</ol>
+<p>The toast reads <em>SitRep v&lt;n&gt; published</em>, with <em>Copied to X of Y
+cases.</em> when sharing was requested. Without sharing, the dialog closes;
+with sharing, it switches to a <strong>Shared to cases</strong> result list (one row
+per case: <code>#id</code>, case name, message if any and a status badge) and a
+<strong>Close</strong> button. With no result rows: <em>No case received a copy.</em></p>
+<p>The cadence clock restarts at the publication time (see
+<a href="#cadence">Cadence</a>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Publish from edit mode can lose the latest body edits</p>
+<p><strong>Publish</strong> does not save the draft first. Body edits typed in the
+collaborative editor are written to the SitRep only when the last
+editor leaves the document, and the server never writes into a
+published SitRep. If you type in a draft and click <strong>Publish</strong> without
+clicking <strong>Save</strong> first, the published SitRep (and its exports and
+case copies) can keep the body as it was before your edits. Click
+<strong>Save</strong> before <strong>Publish</strong>.</p>
+</div>
+<h4 id="snapshot">Snapshot</h4>
+<p>The snapshot is captured once, at publication, and never changes. It
+contains:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attached_case_ids</code></td>
+<td>Ids of all the cases attached to the war room (not filtered by your case access).</td>
+</tr>
+<tr>
+<td><code>tasks_open</code></td>
+<td>Number of open war room tasks.</td>
+</tr>
+<tr>
+<td><code>tasks_closed</code></td>
+<td>Number of closed war room tasks.</td>
+</tr>
+<tr>
+<td><code>captured_at</code></td>
+<td>Capture time, UTC.</td>
+</tr>
+</tbody>
+</table>
+<p>The snapshot is not shown on the SitReps page. It appears in the
+Markdown, HTML and PDF exports and in the case copies (<em>Snapshot at
+publish</em> section).</p>
+<h4 id="copying-into-cases">Copying into cases</h4>
+<p><code>share_to_case_ids</code> is either <code>"all"</code> or a list of positive case ids
+(duplicates removed, at most 200, otherwise <code>At most 200 cases can be
+shared to</code>; anything else: <code>share_to_case_ids must be a list of case ids or
+'all'</code>). For each target case:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Result status</th>
+<th>UI badge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case not attached to the room, or you lack <strong>full access</strong> to it</td>
+<td><code>denied</code></td>
+<td><strong>No access</strong></td>
+</tr>
+<tr>
+<td>Copy created</td>
+<td><code>copied</code></td>
+<td><strong>Copied</strong></td>
+</tr>
+<tr>
+<td>Copy failed</td>
+<td><code>error</code>, message <code>Unable to copy the SitRep into the case</code> or <code>Unable to copy the note into this case</code></td>
+<td><strong>Error</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The copy is an ordinary, editable case note:</p>
+<ul>
+<li>title <code>SitRep v&lt;n&gt; — &lt;title&gt;</code>, cut to 155 characters;</li>
+<li>content: the <a href="#markdown">Markdown export</a> of the SitRep (snapshot and
+  report);</li>
+<li>placed in the case's <code>War room · &lt;war room name&gt;</code> note directory,
+  created if needed;</li>
+<li>authored by you.</li>
+</ul>
+<p>The copy is made once. Later edits of the SitRep are not propagated, and
+the copies are not deleted with the SitRep. Content larger than 5 MiB
+cannot be copied (every target then reports an error). Publishing
+succeeds even if some or all copies fail. See
+<a href="../../cases/notes/">case notes</a>.</p>
+<h3 id="deleting">Deleting</h3>
+<p>Drafts and published SitReps can both be deleted, from the hover trash
+icon in the list or the trash icon in the header (not shown in edit
+mode). A confirmation is always asked:</p>
+<table>
+<thead>
+<tr>
+<th>SitRep</th>
+<th>Confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft</td>
+<td><em>Delete draft "&lt;title&gt;"?</em> — <em>This removes the draft. It cannot be undone.</em></td>
+</tr>
+<tr>
+<td>Published</td>
+<td><em>Delete published SitRep v&lt;n&gt;?</em> — <em>"&lt;title&gt;" has been broadcast to the room's chat. Deleting removes the record entirely — this can't be undone.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Buttons: <strong>Cancel</strong> and <strong>Delete</strong>. Deletion is recorded as
+<code>deleted sitrep "&lt;title&gt;" (v&lt;n&gt;)</code>. The <code>Published SitRep</code> stream entry
+stays, but its link no longer leads to anything, and case copies are
+kept. After deletion the newest remaining SitRep is selected, or the
+right pane is emptied.</p>
+<h2 id="cadence">Cadence</h2>
+<p>A war room can expect a SitRep at a regular interval.</p>
+<h3 id="rules">Rules</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadence (<code>cadence_minutes</code>)</td>
+<td>Integer from 15 to 10,080 minutes (one week), or none. Otherwise: <code>cadence_minutes must be an integer between 15 and 10080, or null</code>.</td>
+</tr>
+<tr>
+<td>Reminder (<code>reminder_minutes</code>)</td>
+<td>Integer from 0 to the cadence, or none. Otherwise: <code>reminder_minutes must be an integer between 0 and cadence_minutes, or null</code>.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Clearing the cadence also clears the reminder.</li>
+<li>When the API call omits <code>reminder_minutes</code>, the current reminder is
+  kept if it still fits within the new cadence, and cleared otherwise.</li>
+<li>A request without <code>cadence_minutes</code> is refused with <code>Invalid request</code>.</li>
+<li>Changes are recorded in the activity as <code>set the sitrep cadence to &lt;n&gt;
+  minutes</code> or <code>cleared the sitrep cadence</code>.</li>
+</ul>
+<h3 id="next-due-time">Next due time</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>next due = (publication time of the latest published SitRep
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>            or, if none, the war room creation time) + cadence
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>overdue  = next due is in the past
+</code></pre></div>
+<p>Drafts do not count. Deleting the latest published SitRep moves the base
+back to the previous one.</p>
+<h3 id="cadence-card">Cadence card</h3>
+<p>At the bottom of the left column:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Publish</strong> select</td>
+<td><em>No cadence</em>, <em>Every 30 min</em>, <em>Every hour</em>, <em>Every 2 h</em>, <em>Every 4 h</em>, <em>Every 8 h</em>, <em>Every 24 h</em>, <em>Custom…</em>. Choosing a value saves immediately.</td>
+</tr>
+<tr>
+<td><strong>Every (minutes)</strong> + <strong>Set</strong> (with <em>Custom…</em>)</td>
+<td>Number input 15 to 10,080. Saved with <strong>Set</strong> or <code>Enter</code>. Errors shown under it: <em>Enter a whole number of minutes</em>, <em>Between 15 and 10080 minutes</em>.</td>
+</tr>
+<tr>
+<td><strong>Remind</strong> select (only when a cadence is set)</td>
+<td><em>Off</em>, then <em>&lt;n&gt; min before</em> for 5, 15, 30, 60 and 120 that are not longer than the cadence. A stored value outside these presets is listed too. A stored reminder of 0 is shown as <em>Off</em>.</td>
+</tr>
+</tbody>
+</table>
+<p>When the cadence changes from the UI, the current reminder is kept if it
+fits within the new cadence, and cleared otherwise. A failure shows
+<em>Could not update the cadence</em> (or the server message).</p>
+<h3 id="due-banner">Due banner</h3>
+<p>When a cadence is set, a banner sits on top of the right column:</p>
+<ul>
+<li>amber: <em>Next SitRep due in &lt;duration&gt;</em>;</li>
+<li>red: <em>Overdue by &lt;duration&gt;</em>;</li>
+<li>followed by the cadence label (for example <em>Every 4 h</em>, or <em>Every 1 h
+  30 min</em> for a custom 90) and the due date and time;</li>
+<li>an <strong>Auto-draft</strong> button (<em>Drafting…</em>) for write users.</li>
+</ul>
+<p>Durations read like <em>45 min</em>, <em>3 h</em>, <em>2 h 15 min</em> or <em>2 d 4 h</em>. The banner
+updates every 30 seconds and when the cadence or SitReps change.</p>
+<div class="admonition note">
+<p class="admonition-title">The reminder does not notify anyone</p>
+<p>The reminder value is stored and shown in the <strong>Remind</strong> select, but
+nothing uses it: no notification, e-mail or stream message is sent,
+and the banner does not change colour when the reminder time is
+reached. Only the banner switches to red once the SitRep is overdue.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Custom cadence input after a reload</p>
+<p>When the stored cadence is not one of the presets (for example 90
+minutes), the <strong>Publish</strong> select shows <em>Custom…</em> and the <strong>Every
+(minutes)</strong> input is displayed empty instead of showing the current
+value. The due banner still shows the right cadence.</p>
+</div>
+<h2 id="auto-draft">Auto-draft</h2>
+<p><strong>Auto-draft from the war room</strong> asks the server to build a report from
+the current state of the room, then <strong>immediately saves it as a new
+draft</strong> and opens it in edit mode (toast <em>Draft generated from the war
+room</em>). Errors: <em>Could not generate a draft</em> or <em>Could not save draft</em>
+(or the server message). You then review, edit, save and publish it like
+any draft.</p>
+<h3 id="scope">Scope</h3>
+<ul>
+<li><strong>Since</strong>: the publication time of the latest published SitRep, or the
+  war room creation time.</li>
+<li><strong>Cases</strong>: only the attached cases <strong>you</strong> can read (read-only or full
+  access). Data of other attached cases is never included.</li>
+<li><strong>Decisions</strong> and <strong>war room tasks</strong> belong to the room and are always
+  included. See <a href="../decisions/">decisions</a> and <a href="../tasks/">tasks</a>.</li>
+</ul>
+<h3 id="sections">Sections</h3>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Content</th>
+<th>Limit</th>
+<th>Empty text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td><code># SitRep — &lt;war room&gt;</code>, then <em>Generated &lt;date&gt; UTC — changes since &lt;date&gt; UTC.</em></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>## Summary</code></td>
+<td>One line: cases, assets, done, exceptions, open decisions (overdue), open war room tasks</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>## Changes since last SitRep</code></td>
+<td>Asset flag changes, decision events and case attachments since <em>since</em>, newest first</td>
+<td>200 flag changes</td>
+<td><em>No changes.</em></td>
+</tr>
+<tr>
+<td><code>## Per-case status</code></td>
+<td>Table: Case, Customer, State, Assets, Done, Exceptions, Open tasks</td>
+<td></td>
+<td><em>No readable attached case.</em></td>
+</tr>
+<tr>
+<td><code>## Decisions</code></td>
+<td>Open decisions: status proposed or approved and not implemented</td>
+<td></td>
+<td><em>No open decision.</em></td>
+</tr>
+<tr>
+<td><code>## Exceptions</code></td>
+<td>Assets carrying an exception flag</td>
+<td>200</td>
+<td><em>No exception.</em></td>
+</tr>
+<tr>
+<td><code>## Next actions</code></td>
+<td>Open war room tasks (earliest due first, undated last), then open decisions whose target is within the next 24 hours</td>
+<td>25 tasks</td>
+<td><em>No pending action.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Details:</p>
+<ul>
+<li><strong>Flag changes</strong> come from the asset flag history of the readable
+  cases (every flag change, not only those made from the war room). They
+  read <code>flagged &lt;flag&gt;</code>, <code>flag updated: &lt;flag&gt;</code> or <code>flag removed: &lt;flag&gt;</code>,
+  with the reason if any. See <a href="../../asset_flags/">asset flags</a>.</li>
+<li><strong>Decision events</strong>: <code>created</code>, <code>approved</code> / <code>rejected</code> (decision time)
+  and <code>implemented</code>.</li>
+<li><strong>Per-case figures</strong>: <em>Assets</em> is the number of assets of the case,
+  <em>Done</em> the assets carrying a flag of kind <em>done</em>, <em>Exceptions</em> those
+  carrying a flag of kind <em>exception</em>, <em>Open tasks</em> the <strong>case</strong> tasks
+  whose status is not done, closed, canceled or cancelled.</li>
+<li><strong>Decisions</strong> show the reference <code>D-&lt;n&gt;</code>, title, status, target, an
+  <strong>overdue</strong> mark when the target has passed and the owner.</li>
+<li><strong>Exceptions</strong> show the asset, case, flag, reason (or <em>no reason
+  given</em>) and the linked decision reference when the decision belongs to
+  this war room.</li>
+<li>User-provided text (names, titles, reasons) is escaped so it cannot
+  break the markdown.</li>
+</ul>
+<p>Example of a generated body:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gh"># SitRep — Ransomware ACME</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="ge">_Generated 2026-10-23 14:05 UTC — changes since 2026-10-23 10:00 UTC._</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="gu">## Summary</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>2 case(s) · 48 asset(s) · 31 done · 3 exception(s) · 2 open decision(s) (1 overdue) · 4 open war room task(s)
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="gu">## Changes since last SitRep</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">-</span><span class="w"> </span>2026-10-23 13:52 — <span class="gs">**SRV-DB01**</span> (ACME - Paris): flagged Reimaged
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">-</span><span class="w"> </span>2026-10-23 12:10 — Decision <span class="gs">**D-3**</span> approved: Disconnect site VPN
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">-</span><span class="w"> </span>2026-10-23 11:02 — Case <span class="ni">#42</span> ACME - Lyon attached
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="gu">## Per-case status</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>| Case | Customer | State | Assets | Done | Exceptions | Open tasks |
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>|---|---|---|---|---|---|---|
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>| <span class="ni">#41</span> ACME - Paris | ACME | Open | 30 | 22 | 2 | 5 |
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>| <span class="ni">#42</span> ACME - Lyon | ACME | Open | 18 | 9 | 1 | 3 |
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="gu">## Decisions</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="k">-</span><span class="w"> </span><span class="gs">**D-3**</span> Disconnect site VPN — approved · target 2026-10-23 18:00 UTC · owner Alice
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="k">-</span><span class="w"> </span><span class="gs">**D-4**</span> Rotate domain admin passwords — proposed · target 2026-10-23 12:00 UTC · <span class="gs">**overdue**</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="gu">## Exceptions</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="k">-</span><span class="w"> </span><span class="gs">**SRV-LEGACY**</span> (ACME - Paris) — Cannot reimage: vendor appliance (D-3)
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="gu">## Next actions</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="k">- [ ]</span> Collect EDR triage from Lyon — due 2026-10-23 16:00 UTC · Bob
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="k">- [ ]</span> Decision <span class="gs">**D-3**</span> Disconnect site VPN — due 2026-10-23 18:00 UTC
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Open war room task count is capped</p>
+<p>The <em>open war room task(s)</em> figure in the <strong>Summary</strong> line counts the
+tasks listed in <strong>Next actions</strong>, which is capped at 25. A room with
+more than 25 open tasks shows 25.</p>
+</div>
+<h2 id="chat-commands">Chat commands</h2>
+<p>Both commands need write access (posting in the stream does), create a
+<strong>draft</strong>, never publish anything, and take you to the new draft in edit
+mode.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Title</th>
+<th>Body</th>
+<th>Stream entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/sitrep [title]</code></td>
+<td>Your text, or <code>SitRep YYYY-MM-DD HH:MM UTC</code></td>
+<td>Empty</td>
+<td><code>Drafted SitRep: &lt;title&gt;</code></td>
+</tr>
+<tr>
+<td><code>/summary [text]</code></td>
+<td>First 120 characters of your text, or <code>Auto SitRep — YYYY-MM-DD</code></td>
+<td>Template below</td>
+<td><code>Drafted SitRep: &lt;title&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>/summary</code> body:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gu">## Snapshot</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">-</span><span class="w"> </span>Attached cases: <span class="ni">#41</span>, <span class="ni">#42</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">-</span><span class="w"> </span>Open tasks: 4
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">-</span><span class="w"> </span>Closed tasks: 7
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="gu">## Situation</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>&lt;your text, or &quot;<span class="ge">_Describe the current situation._</span>&quot;&gt;
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="gu">## Next steps</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="ge">_What we plan to do next._</span>
+</code></pre></div>
+<p>The stream entries of these commands, like the publication entry, are of
+the SitRep kind (grouped under <em>SitReps</em> in the stream activity filters)
+and link to the SitRep. See <a href="../stream/">stream</a> for the other commands.</p>
+<div class="admonition note">
+<p class="admonition-title">Drafts from the stream do not refresh other open SitReps pages</p>
+<p>Drafts created with <code>/sitrep</code> or <code>/summary</code> are announced to other
+users as a stream change, not as a SitReps change, so a SitReps page
+already open elsewhere only shows them after another SitReps change
+or a reload.</p>
+</div>
+<h2 id="exports">Exports</h2>
+<p>Any SitRep, draft or published, can be downloaded from the <strong>MD</strong>,
+<strong>HTML</strong> and <strong>PDF</strong> links of its header by anyone who can read the war
+room.</p>
+<h3 id="file-names">File names</h3>
+<p>The title with every character other than letters, digits, <code>-</code> and <code>_</code>
+replaced by <code>-</code>, leading and trailing <code>-</code>/<code>_</code> removed, cut to 100
+characters, plus the extension. An empty result becomes <code>sitrep</code>.
+Example: <code>SitRep — ACME — 2026-10-23 14:05 UTC</code> gives
+<code>SitRep---ACME---2026-10-23-14-05-UTC.md</code>.</p>
+<h3 id="markdown">Markdown</h3>
+<p>Layout of the <code>.md</code> file (<code>text/markdown</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gh"># &lt;title&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="ge">_War room #&lt;war room id&gt; — version &lt;n&gt;_</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="gs">**Authored at:**</span> 2026-10-23T14:20:11.123456
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="gs">**Status:**</span> Published
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="gu">## Snapshot at publish</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">-</span><span class="w"> </span>Attached cases: 41, 42
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">-</span><span class="w"> </span>Open tasks: 4
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">-</span><span class="w"> </span>Closed tasks: 7
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="gu">## Report</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>&lt;body, or &quot;<span class="ge">_(no content)_</span>&quot; when empty&gt;
+</code></pre></div>
+<ul>
+<li><em>Authored at</em> is the raw ISO timestamp (UTC, no zone suffix).</li>
+<li><em>Status</em> is <code>Published</code> or <code>Draft</code>.</li>
+<li><em>Snapshot at publish</em> only appears when there is a snapshot (published
+  SitReps); an empty case list is shown as <code>—</code>.</li>
+</ul>
+<h3 id="html">HTML</h3>
+<p>A standalone page (<code>.html</code>) with the SitRep title as page title, a
+centred 800 px wide column, a system sans-serif font, grey code blocks,
+bordered tables and grey-barred quotes. Its content is the Markdown
+export above, converted to HTML (with tables and fenced code support).
+If the server cannot convert markdown, the page shows the Markdown export
+as preformatted text instead.</p>
+<h3 id="pdf">PDF</h3>
+<p>The server renders the HTML page to PDF with WeasyPrint if it is
+installed, otherwise with xhtml2pdf. When neither is available (or both
+fail), the HTML page is downloaded instead, with a <code>.html</code> file name and
+the response header <code>X-Pdf-Backend: unavailable</code>, so it can be printed to
+PDF from the browser.</p>
+<div class="admonition warning">
+<p class="admonition-title">Export dependencies are not installed by default</p>
+<p>The markdown-to-HTML converter (Python-Markdown), WeasyPrint and
+xhtml2pdf are optional imports that are not in the backend
+requirements. On a default installation, the HTML export therefore
+shows the report as preformatted markdown source, and <strong>PDF</strong> downloads
+that same HTML file. Install these packages in the backend image to get
+rendered HTML and real PDFs.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Export links and authentication</p>
+<p>The <strong>MD</strong> / <strong>HTML</strong> / <strong>PDF</strong> links are plain browser links to
+<code>/api/v2/war-rooms/&lt;id&gt;/sitreps/&lt;sitrep_id&gt;/export.&lt;ext&gt;</code>, relative to
+the page origin. Unlike other downloads of the application, they do not
+send the API token, so they only work when the browser also holds an
+authenticated session cookie for the API (and when the API is served
+from the same origin). Otherwise the download fails with an
+authentication error; the API endpoints themselves work with a token.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Raw HTML in exported pages</p>
+<p>When the markdown converter is installed, raw HTML written in a SitRep
+body is passed through as-is into the HTML and PDF exports, and the
+title is inserted unescaped in the page title. Treat exported HTML
+files from untrusted authors with care.</p>
+</div>
+<h2 id="live-updates">Live updates</h2>
+<p>Every successful write to a SitRep or to the cadence pushes a <em>SitReps
+changed</em> signal to everyone who has the war room open. An open SitReps
+page then:</p>
+<ul>
+<li>reloads the list (if the selected SitRep was deleted, the newest one is
+  selected and edit mode is left);</li>
+<li>reloads the cadence and due banner;</li>
+<li>reloads the selected SitRep, unless you are editing it (the body is
+  already live in the shared editor, and your title input is left
+  alone).</li>
+</ul>
+<p>The summary and SitRep bodies are live through the collaborative editor.
+The board of the room also refreshes on SitRep changes. See
+<a href="../board/">board</a>.</p>
+<h2 id="messages-and-toasts">Messages and toasts</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto-draft fails</td>
+<td><em>Could not generate a draft</em> / <em>Could not save draft</em> (or the server message)</td>
+</tr>
+<tr>
+<td>Auto-draft succeeds</td>
+<td><em>Draft generated from the war room</em></td>
+</tr>
+<tr>
+<td>Save fails</td>
+<td><em>Could not save</em></td>
+</tr>
+<tr>
+<td>Publish succeeds</td>
+<td><em>SitRep v&lt;n&gt; published</em> (+ <em>Copied to X of Y cases.</em>)</td>
+</tr>
+<tr>
+<td>Publish fails</td>
+<td>Server message, or <em>Could not publish</em></td>
+</tr>
+<tr>
+<td>Delete fails</td>
+<td><em>Could not delete SitRep</em></td>
+</tr>
+<tr>
+<td>Cadence change fails</td>
+<td>Server message, or <em>Could not update the cadence</em></td>
+</tr>
+<tr>
+<td>Summary save fails</td>
+<td><em>Could not save summary</em> with the error</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Creating a blank draft fails silently</p>
+<p>When <strong>Create draft</strong> is refused (for example for a user without write
+access), no error is shown: the dialog just stays open.</p>
+</div>
+<h2 id="activity-and-hooks">Activity and hooks</h2>
+<p>The war room activity records:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Activity text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft created</td>
+<td><code>drafted sitrep "&lt;title&gt;" (v&lt;n&gt;)</code></td>
+</tr>
+<tr>
+<td>SitRep updated (Save, API or editor write-back)</td>
+<td><code>updated sitrep "&lt;title&gt;" (v&lt;n&gt;)</code></td>
+</tr>
+<tr>
+<td>Published</td>
+<td><code>published sitrep "&lt;title&gt;" (v&lt;n&gt;)</code></td>
+</tr>
+<tr>
+<td>Deleted</td>
+<td><code>deleted sitrep "&lt;title&gt;" (v&lt;n&gt;)</code></td>
+</tr>
+<tr>
+<td>Cadence set / cleared</td>
+<td><code>set the sitrep cadence to &lt;n&gt; minutes</code> / <code>cleared the sitrep cadence</code></td>
+</tr>
+<tr>
+<td>Summary changed</td>
+<td><code>updated war room summary</code></td>
+</tr>
+</tbody>
+</table>
+<p>Module hooks fire after creation, update (REST/MCP), publication and
+deletion: <code>on_postload_war_room_sitrep_create</code>,
+<code>on_postload_war_room_sitrep_update</code>,
+<code>on_postload_war_room_sitrep_publish</code> and
+<code>on_postload_war_room_sitrep_delete</code> (the latter receives
+<code>{war_room_id, sitrep_id}</code>). A summary saved with <strong>Save</strong> fires
+<code>on_postload_war_room_update</code>.</p>
+<h2 id="api">API</h2>
+<p>All paths are under <code>/api/v2/war-rooms/&lt;war_room_id&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Access</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/sitreps</code></td>
+<td>read</td>
+<td>List SitReps, newest version first, without bodies</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/sitreps</code></td>
+<td>write</td>
+<td>Create a draft (<code>title</code>, <code>body_md</code>)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/sitreps/auto-draft</code></td>
+<td>read</td>
+<td>Build an auto-draft; returns <code>title</code>, <code>body_md</code>, <code>since</code>, <code>generated_at</code> and the raw <code>sections</code> (nothing is saved)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/sitreps/cadence</code></td>
+<td>read</td>
+<td><code>cadence_minutes</code>, <code>reminder_minutes</code>, <code>last_published_at</code>, <code>next_due_at</code>, <code>is_overdue</code></td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/sitreps/cadence</code></td>
+<td>write</td>
+<td>Set <code>cadence_minutes</code> (required, may be <code>null</code>) and optionally <code>reminder_minutes</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/sitreps/&lt;sitrep_id&gt;</code></td>
+<td>read</td>
+<td>Get a SitRep with its body</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/sitreps/&lt;sitrep_id&gt;</code></td>
+<td>write</td>
+<td>Update <code>title</code> and / or <code>body_md</code> (also on published SitReps)</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/sitreps/&lt;sitrep_id&gt;</code></td>
+<td>write</td>
+<td>Delete</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/sitreps/&lt;sitrep_id&gt;/publish</code></td>
+<td>write</td>
+<td>Publish; optional <code>share_to_case_ids</code> (<code>"all"</code> or a list of case ids). The response adds a <code>shared</code> list of <code>{case_id, status, note_id?, message?}</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/sitreps/&lt;sitrep_id&gt;/export.md</code></td>
+<td>read</td>
+<td>Markdown export</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/sitreps/&lt;sitrep_id&gt;/export.html</code></td>
+<td>read</td>
+<td>HTML export</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/sitreps/&lt;sitrep_id&gt;/export.pdf</code></td>
+<td>read</td>
+<td>PDF export (HTML fallback)</td>
+</tr>
+</tbody>
+</table>
+<p>The summary is read with <code>GET /api/v2/war-rooms/&lt;war_room_id&gt;</code> and saved
+with <code>PATCH /api/v2/war-rooms/&lt;war_room_id&gt;</code> and a <code>description</code> field.</p>
+<div class="admonition warning">
+<p class="admonition-title">PATCH of a draft body through the API</p>
+<p>Like the summary, a draft body that has been opened in the editor is
+held in a shared document. <code>PATCH .../sitreps/&lt;id&gt;</code> with <code>body_md</code>
+only updates the database: editors do not see the change, and the next
+write-back of the shared document (when the last editor leaves)
+reverts it. The MCP update tool updates both. On a published SitRep
+the API change sticks, but the read-only editor (edit mode) may keep
+showing the older text, and clicking <strong>Save</strong> there sends that older
+text back.</p>
+</div>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    2026-10-23
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2021-2026 - DFIR-IRIS Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/dfir_iris" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/dfir-iris" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:<contact@dfir-iris.org>" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.gg/76tM6QUJza" target="_blank" rel="noopener" title="discord.gg" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.indexes", "navigation.instant", "navigation.tracking", "content.code.annotate", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

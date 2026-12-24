@@ -1,0 +1,5903 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="DFIR-IRIS Documentation - An incident response collaborative platform">
+      
+      
+        <meta name="author" content="DFIR-IRIS Team">
+      
+      
+        <link rel="canonical" href="https://dfir-iris.org/3.0.0/operations/alerts/">
+      
+      
+        <link rel="prev" href="../access_control/users/">
+      
+      
+        <link rel="next" href="../alert_clusters/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../_static/ico_white.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Alerts - Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script defer data-domain="docs.dfir-iris.org" src="https://analytics.dfir-iris.org/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#alerts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Alerts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../access_control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access control
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_control/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_control/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../access_control/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#viewing-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing alerts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Viewing alerts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-three-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three views
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#split-triage-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split triage view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Split triage view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#board-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching alerts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Searching alerts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-search-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The search bar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is: shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-filter-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Filter panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#default-view-and-saved-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default view and saved filters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Default view and saved filters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saved-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alerts-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerts assignment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closing-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closing alerts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alert-comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alert comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge-escalation-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge / escalation operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Merge / escalation operations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-cases-from-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating cases from alerts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#merge-alerts-into-an-existing-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge alerts into an existing case
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unmerge-alerts-from-a-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unmerge alerts from a case
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bulk-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bulk actions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bulk actions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-escalate-and-merge-through-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch escalate and merge through the API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grouped-listing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grouped listing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alert-clusters-and-cluster-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alert clusters and cluster rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#investigation-flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investigation flows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI suggestions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alerts-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerts relationships
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alert_clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alert clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../investigation_flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigation flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/collaborative_editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaborative editing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/case_transfer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export & import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/iocs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cases/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../war_rooms/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    War rooms
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    War rooms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stream & slash commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trackers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/tracker_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/tracker_timeline_sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker timeline sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/sitreps_summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SitReps & summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../war_rooms/datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ai_workflows/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI workflows
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodes reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/templating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/keystore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keystore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/runs_suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runs & suggestions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai_workflows/import_export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import & export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IRIS Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vulnerabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerabilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset_flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../banners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom attributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../error_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_28" id="__nav_3_28_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/mod_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_28_3" id="__nav_3_28_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Natives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_28_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Natives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisMISP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS MISP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisSeika/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Seika.io
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisVT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS VT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/natives/IrisWebHooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../server_settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user_preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_33" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../upgrades/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrades
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_33" id="__nav_3_33_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_33_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_33">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Upgrades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrades/migrate_to_v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating to IRIS v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api_reference/reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api_reference/legacy_endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy endpoint migration map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../python_client/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python client
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../development/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structure overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/code-tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/db-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../development/modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7_2" id="__nav_6_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quick start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/modules/quick_start/processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processor modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/db_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zqa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security-advisories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Advisories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support_us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supporting us
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#viewing-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing alerts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Viewing alerts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-three-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The three views
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        List view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#split-triage-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split triage view
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Split triage view">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#board-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching alerts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Searching alerts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-search-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The search bar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is: shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-filter-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Filter panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#default-view-and-saved-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default view and saved filters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Default view and saved filters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saved-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alerts-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerts assignment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closing-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closing alerts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alert-comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alert comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge-escalation-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge / escalation operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Merge / escalation operations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-cases-from-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating cases from alerts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#merge-alerts-into-an-existing-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge alerts into an existing case
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unmerge-alerts-from-a-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unmerge alerts from a case
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bulk-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bulk actions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bulk actions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-escalate-and-merge-through-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batch escalate and merge through the API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grouped-listing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grouped listing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alert-clusters-and-cluster-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alert clusters and cluster rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#investigation-flows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investigation flows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI suggestions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alerts-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerts relationships
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="alerts">Alerts</h1>
+<div class="admonition info">
+<p class="admonition-title">Introduced in IRIS v2.1.0</p>
+</div>
+<p>Alerts can be fed directly into IRIS using the alerts API (<code>POST /api/v2/alerts</code>). See <a href="../api/">API</a> for authentication and the API reference. <br />
+Any source can inject alerts into IRIS, as long as it can send HTTP requests and respects the alert format.    </p>
+<p>A service account with the <code>alerts_read</code> and <code>alerts_write</code> permission can be used to send alerts to IRIS.  </p>
+<p>Alerts can also be created by hand from the <strong>Alerts</strong> page with the <strong>New alert</strong> button.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This section is only available for users with the <code>alerts_read</code> permission. Changing alerts (assigning, setting a status, escalating, merging, commenting) requires <code>alerts_write</code>, and deleting alerts requires <code>alerts_delete</code>. See <a href="../access_control/">Access control</a>.  </p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Starting from IRIS v2.4.7, users who want to see the alerts must be associated with one or more corresponding customer. This is done in the Access Control section. Users with the <code>server_administrator</code> permission see the alerts of every customer.</p>
+</div>
+<p>The permissions used by the alerts area are summarised below.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alerts_read</code></td>
+<td>List and open alerts, read comments, investigation progress and relationships, use the search bar</td>
+</tr>
+<tr>
+<td><code>alerts_write</code></td>
+<td>Create and update alerts, assign them, set their status, close, escalate, merge and unmerge them, comment, tick investigation-flow steps</td>
+</tr>
+<tr>
+<td><code>alerts_delete</code></td>
+<td>Delete alerts</td>
+</tr>
+</tbody>
+</table>
+<p>Saved alert filters are available to every logged-in user. Alert clusters use their own permissions, described in <a href="../alert_clusters/">Alert clusters</a>.</p>
+<h2 id="viewing-alerts">Viewing alerts</h2>
+<p>Alerts can then be viewed in the <code>Alerts</code> section of IRIS. Analysts can then triage the alerts and create cases from them.   </p>
+<p><img align="center" alt="Alerts" src="../../_static/alerts/alerts_main.png" /></p>
+<p>Each alert can be expanded to show more details.  </p>
+<p>Each alert also has its own page at <code>/alerts/&lt;id&gt;</code>. The page shows the full alert card, its details, its AI suggestions and its relationships. The <strong>Share</strong> entries of the alert menu copy a link to this page, either as a plain link or as a Markdown link.</p>
+<h3 id="the-three-views">The three views</h3>
+<p>IRIS v3 offers three ways to look at the alert queue. Switch between them with the three icons at the right of the toolbar.</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Best for</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>List view</strong></td>
+<td>Reading alerts one by one</td>
+<td>The card list. Each alert is a card that can be expanded to show its details.</td>
+</tr>
+<tr>
+<td><strong>Split triage</strong></td>
+<td>Fast triage with the keyboard</td>
+<td>The queue on the left and the details of the focused alert on the right. This is the default view.</td>
+</tr>
+<tr>
+<td><strong>Board view</strong></td>
+<td>Seeing the shape of the backlog</td>
+<td>A Kanban-style board, with one column per severity or per status.</td>
+</tr>
+</tbody>
+</table>
+<p>The toolbar, the search bar and the <strong>Filter</strong> panel are the same in all three views. A search typed in one view stays applied when you switch to another.</p>
+<p>IRIS remembers your layout in your user preferences, so it follows you across browsers: the view, the board grouping, the number of entries per page, whether list cards open expanded, and the width of the split view's queue. A link that names a view (for example <code>/alerts?view=board</code>) always opens on that view.</p>
+<h3 id="list-view">List view</h3>
+<p>The list view shows one card per alert. The card header shows the owner, the title, the alert ID and UUID, and the actions. The card footer shows the source event time, severity, source, customer, classification, status, resolution status, the case the alert is linked to and the alert clusters it belongs to.</p>
+<p>The toolbar of the list view offers:</p>
+<ul>
+<li><strong>Expand All</strong> / <strong>Collapse All</strong> to open or close every card.</li>
+<li>A newest / oldest toggle that sorts by event time.</li>
+<li>The number of entries per page.</li>
+</ul>
+<p>Finished alerts (closed, merged or escalated) show a green badge with their status and resolution under the title.</p>
+<p>When you hover above a card, these actions appear:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Merge</strong></td>
+<td>Opens the escalation / merge window (see below).</td>
+</tr>
+<tr>
+<td><strong>Assign</strong></td>
+<td><strong>Assign to me</strong>, <strong>Assign</strong> (choose an analyst) or <strong>Unassign</strong>.</td>
+</tr>
+<tr>
+<td><strong>Set status</strong></td>
+<td>Sets any alert status.</td>
+</tr>
+<tr>
+<td><strong>Set In Progress</strong></td>
+<td>Shown on alerts that are not yet in progress.</td>
+</tr>
+<tr>
+<td><strong>Close with note</strong> / <strong>Close</strong></td>
+<td>Shown on alerts in progress. Opens the close window.</td>
+</tr>
+<tr>
+<td><strong>Reopen</strong></td>
+<td>Shown on finished alerts. Sets the alert back to <code>In progress</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The icons on the right of the card open the comments, the edit window, and a menu with <strong>Share</strong>, <strong>Markdown Link</strong>, <strong>History</strong>, the module actions available for alerts, and <strong>Delete alert</strong>.</p>
+<h3 id="split-triage-view">Split triage view</h3>
+<p>The split triage view is built for working through the queue quickly. The queue is on the left and the detail pane of the focused alert is on the right.</p>
+<p>The queue:</p>
+<ul>
+<li>Lists alerts in columns that can be sorted by clicking their header: <strong>Severity</strong>, <strong>Alert</strong> (title), <strong>Customer</strong>, <strong>Status</strong> and <strong>Event time</strong>.</li>
+<li>Folds clustered alerts under their alert cluster, as one queue entry. Expand the cluster to see its alerts. The cluster checkbox selects all of its alerts. See <a href="#grouped-listing">Grouped listing</a> below.</li>
+<li>Has quick-filter tabs above it, each with a count:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Expression written in the search bar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>My queue</strong></td>
+<td><code>is:open owner:me</code></td>
+</tr>
+<tr>
+<td><strong>Unassigned</strong></td>
+<td><code>is:open owner:none</code></td>
+</tr>
+<tr>
+<td><strong>Escalated</strong></td>
+<td><code>status:Escalated</code></td>
+</tr>
+<tr>
+<td><strong>All open</strong></td>
+<td><code>is:open</code></td>
+</tr>
+</tbody>
+</table>
+<p>Switching tabs only replaces the clauses the tabs own. Anything else you typed in the search bar stays applied. For example, picking <strong>Unassigned</strong> while searching for a host keeps searching for that host.</p>
+<p>The width of the queue can be changed by dragging the handle between the two panes. With the handle focused, the left and right arrow keys resize it and <code>Home</code> resets it. Double-clicking the handle also resets it.</p>
+<p>The header of the detail pane shows the alert title and these actions:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Escalate to case</strong></td>
+<td>Opens the escalation window, set to a new case.</td>
+</tr>
+<tr>
+<td>Status menu</td>
+<td>Sets the alert status. Statuses that close the alert ask for a resolution.</td>
+</tr>
+<tr>
+<td><strong>Assign</strong></td>
+<td><strong>Assign to me</strong>, <strong>Assign to…</strong> or <strong>Unassign</strong>.</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>Opens the alert edit window.</td>
+</tr>
+<tr>
+<td>Share</td>
+<td><strong>Copy link</strong> or <strong>Copy Markdown link</strong>.</td>
+</tr>
+<tr>
+<td>More actions</td>
+<td><strong>Merge…</strong>, <strong>Close…</strong>, the module actions available for alerts, and delete (with <code>alerts_delete</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>When the alert belongs to an alert cluster, the header also shows the cluster and a button to open it.</p>
+<p>The detail pane is split into tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview</strong></td>
+<td>Open AI suggestions, description, source link, context, assets and observables.</td>
+</tr>
+<tr>
+<td><strong>Investigation</strong></td>
+<td>The investigation-flow checklist. Only shown when a flow is attached to the alert.</td>
+</tr>
+<tr>
+<td><strong>Assets</strong></td>
+<td>The assets of the alert, with enrichment and edit buttons.</td>
+</tr>
+<tr>
+<td><strong>Cluster</strong></td>
+<td>The other alerts of the alert's cluster ("Why this fired together").</td>
+</tr>
+<tr>
+<td><strong>IOCs</strong></td>
+<td>The IOCs of the alert, with enrichment and edit buttons.</td>
+</tr>
+<tr>
+<td><strong>Raw event</strong></td>
+<td>The raw source event stored with the alert.</td>
+</tr>
+<tr>
+<td><strong>Timeline</strong></td>
+<td>The recorded activity on the alert.</td>
+</tr>
+<tr>
+<td><strong>Notes</strong></td>
+<td>The alert note.</td>
+</tr>
+<tr>
+<td><strong>Comments</strong></td>
+<td>The comment thread of the alert.</td>
+</tr>
+<tr>
+<td><strong>Graph</strong></td>
+<td>The relationships graph (see <a href="#alerts-relationships">Alerts relationships</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>A side column shows the triage facts (status, owner, severity, age and resolution) and a <strong>Seen before</strong> summary of related alerts and cases.</p>
+<h4 id="keyboard-shortcuts">Keyboard shortcuts</h4>
+<p>The split view can be driven from the keyboard. Shortcuts only work when you are not typing in a field, when no window is open, and when no modifier key (<code>Ctrl</code>, <code>Alt</code>, <code>Cmd</code>) is held.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>j</code> or <code>↓</code></td>
+<td>Focus the next alert</td>
+</tr>
+<tr>
+<td><code>k</code> or <code>↑</code></td>
+<td>Focus the previous alert</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Select or unselect the focused alert (turns on selection mode)</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>Escalate the focused alert to a new case</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>Merge the focused alert into an existing case</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>x</code> selects the alert, it does not close it. Use it to build a multi-alert selection without leaving the keyboard, then use the bulk actions described in <a href="#bulk-actions">Bulk actions</a>.</p>
+</div>
+<h3 id="board-view">Board view</h3>
+<p>The board view shows alerts as cards in columns. Two groupings are available, chosen with the buttons next to the view icons:</p>
+<table>
+<thead>
+<tr>
+<th>Grouping</th>
+<th>Alerts shown</th>
+<th>Columns</th>
+<th>Dragging a card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unassigned by severity</strong></td>
+<td>Alerts nobody owns</td>
+<td>One per severity</td>
+<td>Changes the alert severity</td>
+</tr>
+<tr>
+<td><strong>Assigned by status</strong></td>
+<td>Alerts that have an owner</td>
+<td>One per alert status</td>
+<td>Changes the alert status</td>
+</tr>
+</tbody>
+</table>
+<p>In the <strong>Unassigned by severity</strong> grouping, each card has a button to assign the alert to yourself. Clicking a card opens the alert details in a window.</p>
+<p>The board applies the current search and filters, except for the owner: the grouping decides whether unassigned or assigned alerts are shown. In the <strong>Assigned by status</strong> grouping, a filter on a specific owner is still applied, so <code>owner:me</code> with this grouping gives your own queue.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Alerts with the status <code>Closed</code>, <code>Merged</code> or <code>Escalated</code> are never shown on the board. The board loads up to 1,000 alerts. When there are more, it says so and asks you to narrow the filters.</p>
+</div>
+<h2 id="searching-alerts">Searching alerts</h2>
+<h3 id="the-search-bar">The search bar</h3>
+<p>The search bar above the queue filters alerts with a Lucene-style expression. Its placeholder gives an example: <code>is:open owner:me severity:&gt;=High</code>.</p>
+<p>How the bar works:</p>
+<ul>
+<li>Type a clause and press <code>Enter</code> to apply it. Each applied clause becomes a chip. Click the cross of a chip to remove it.</li>
+<li>Press <code>Backspace</code> in the empty input to bring the last chip back as text so you can correct it.</li>
+<li>While typing, the bar suggests field names, and values for fields such as <code>status</code>, <code>severity</code>, <code>customer</code>, <code>owner</code> and <code>is</code>. Use the arrow keys to move in the list and <code>Tab</code> or <code>Enter</code> to accept a suggestion.</li>
+<li>When the input is empty, the bar offers your last eight searches. They are kept in your browser.</li>
+<li>Syntax mistakes are underlined before the search runs. When the server refuses an expression (for example an unknown field or a value that does not exist), the error is shown on the chip that caused it.</li>
+</ul>
+<p>The expression is sent as is to the server, which is the authority on what it means. It is always combined with your customer restriction, so an <code>OR</code> can never show alerts of a customer you cannot access.</p>
+<h3 id="syntax">Syntax</h3>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bare word</td>
+<td><code>phishing</code></td>
+<td>Searches the title, description, source, source reference, tags and note</td>
+</tr>
+<tr>
+<td><code>field:value</code></td>
+<td><code>source:crowdstrike</code></td>
+<td>Matches a field. Text fields match on a substring.</td>
+</tr>
+<tr>
+<td>Quoted phrase</td>
+<td><code>title:"brute force"</code></td>
+<td>Matches the exact phrase, wildcards are not expanded</td>
+</tr>
+<tr>
+<td>Several clauses</td>
+<td><code>is:open severity:High</code></td>
+<td>Clauses side by side are combined with <code>AND</code></td>
+</tr>
+<tr>
+<td><code>AND</code>, <code>&amp;&amp;</code></td>
+<td><code>tag:vpn AND owner:none</code></td>
+<td>Both clauses must match</td>
+</tr>
+<tr>
+<td><code>OR</code>, <code>\|\|</code></td>
+<td><code>source:edr OR source:siem</code></td>
+<td>Either clause matches</td>
+</tr>
+<tr>
+<td><code>NOT</code>, <code>-</code>, <code>!</code></td>
+<td><code>-status:Closed</code></td>
+<td>Excludes matching alerts</td>
+</tr>
+<tr>
+<td>Parentheses</td>
+<td><code>(source:edr OR source:siem) is:open</code></td>
+<td>Groups clauses</td>
+</tr>
+<tr>
+<td>Value group</td>
+<td><code>status:(New "In progress")</code></td>
+<td>Inside parentheses after a field, values are combined with <code>OR</code></td>
+</tr>
+<tr>
+<td>Wildcards</td>
+<td><code>asset:*.corp.local</code>, <code>title:ransom?are</code></td>
+<td><code>*</code> matches any characters, <code>?</code> matches one character</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code>severity:&gt;=High</code>, <code>created:&gt;now-24h</code></td>
+<td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code> on ordered fields</td>
+</tr>
+<tr>
+<td>Range</td>
+<td><code>created:[2026-07-01 TO 2026-07-15]</code></td>
+<td>Inclusive with <code>[ ]</code>, exclusive with <code>{ }</code></td>
+</tr>
+<tr>
+<td>Escape</td>
+<td><code>title:100\%</code></td>
+<td><code>\</code> makes the next character literal</td>
+</tr>
+</tbody>
+</table>
+<p>Operators (<code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>TO</code>) must be written in upper case. In lower case they are ordinary words.</p>
+<p>Text matching rules:</p>
+<ul>
+<li>Without a wildcard, a value matches anywhere in the field: <code>title:ransom</code> finds "Possible ransomware".</li>
+<li>With a wildcard, the pattern must match the whole value: <code>asset:*.corp.local</code> only finds names that end with <code>.corp.local</code>.</li>
+<li>Matching is case-insensitive.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Fuzzy search (<code>~</code>), term boosting (<code>^</code>) and regular expressions (<code>/…/</code>) are not supported. They are rejected with an error rather than ignored. An expression is limited to 4,096 characters.</p>
+</div>
+<h3 id="fields">Fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Synonyms</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td></td>
+<td>Text</td>
+<td>Alert title</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>desc</code></td>
+<td>Text</td>
+<td>Alert description</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td></td>
+<td>Text</td>
+<td>Analyst note on the alert</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td></td>
+<td>Text</td>
+<td>System the alert came from</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td><code>source_ref</code></td>
+<td>Text</td>
+<td>Source reference of the alert</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td></td>
+<td>Text</td>
+<td>Source link of the alert</td>
+</tr>
+<tr>
+<td><code>tag</code></td>
+<td><code>tags</code></td>
+<td>Text</td>
+<td>Alert tags</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td></td>
+<td>Number</td>
+<td>Alert ID. Accepts comparisons and ranges.</td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td></td>
+<td>UUID</td>
+<td>Alert UUID</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td></td>
+<td>Name</td>
+<td>Alert status, for example <code>status:New</code></td>
+</tr>
+<tr>
+<td><code>severity</code></td>
+<td></td>
+<td>Name</td>
+<td>Alert severity. Accepts comparisons, for example <code>severity:&gt;=High</code>.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td></td>
+<td>Name</td>
+<td>Resolution status</td>
+</tr>
+<tr>
+<td><code>classification</code></td>
+<td></td>
+<td>Name</td>
+<td>Alert classification</td>
+</tr>
+<tr>
+<td><code>customer</code></td>
+<td><code>client</code></td>
+<td>Name</td>
+<td>Customer of the alert</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td><code>assignee</code></td>
+<td>User</td>
+<td>A login, display name or email, <code>me</code> or <code>none</code></td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td></td>
+<td>Date</td>
+<td>When the alert was created in IRIS</td>
+</tr>
+<tr>
+<td><code>event_time</code></td>
+<td><code>seen</code></td>
+<td>Date</td>
+<td>When the event behind the alert happened</td>
+</tr>
+<tr>
+<td><code>updated</code></td>
+<td></td>
+<td>Date</td>
+<td>When the alert was last modified</td>
+</tr>
+<tr>
+<td><code>resolved</code></td>
+<td></td>
+<td>Date</td>
+<td>When the alert was resolved</td>
+</tr>
+<tr>
+<td><code>case</code></td>
+<td></td>
+<td>ID</td>
+<td>Case the alert is linked to, or <code>none</code></td>
+</tr>
+<tr>
+<td><code>cluster</code></td>
+<td></td>
+<td>ID</td>
+<td>Alert cluster the alert belongs to, or <code>none</code></td>
+</tr>
+<tr>
+<td><code>asset</code></td>
+<td></td>
+<td>Text</td>
+<td>Name of an asset attached to the alert</td>
+</tr>
+<tr>
+<td><code>asset_ip</code></td>
+<td></td>
+<td>Text</td>
+<td>IP of an asset attached to the alert</td>
+</tr>
+<tr>
+<td><code>asset_domain</code></td>
+<td></td>
+<td>Text</td>
+<td>Domain of an asset attached to the alert</td>
+</tr>
+<tr>
+<td><code>ioc</code></td>
+<td></td>
+<td>Text</td>
+<td>Value of an IOC attached to the alert</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td></td>
+<td>Text</td>
+<td>Text of a comment on the alert</td>
+</tr>
+<tr>
+<td><code>context.&lt;path&gt;</code></td>
+<td></td>
+<td>JSON</td>
+<td>A path into the alert context, for example <code>context.rule_name</code></td>
+</tr>
+<tr>
+<td><code>raw.&lt;path&gt;</code></td>
+<td></td>
+<td>JSON</td>
+<td>A path into the raw source event</td>
+</tr>
+<tr>
+<td><code>is</code></td>
+<td></td>
+<td>State</td>
+<td>A state shortcut (see below)</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on values:</p>
+<ul>
+<li><strong>Names</strong> (<code>status</code>, <code>severity</code>, <code>resolution</code>, <code>classification</code>, <code>customer</code>) are matched by name, without case. An exact match is tried first, then a partial one, so <code>status:progress</code> finds "In progress". <code>none</code> matches alerts without a value, for example <code>resolution:none</code>. When nothing matches, the error suggests the closest value, except for customers.</li>
+<li><strong>Users</strong>: <code>owner:me</code> always means the person running the search, so a saved filter with <code>owner:me</code> works for everyone who uses it. <code>owner:none</code> matches unassigned alerts.</li>
+<li><strong>Dates</strong> accept <code>2026-07-15</code>, <code>2026-07-15T09:00</code> or a relative date such as <code>now</code>, <code>now-24h</code> or <code>now-7d</code>. Units are <code>s</code>, <code>m</code>, <code>h</code>, <code>d</code> and <code>w</code>. A bare date covers the whole day: <code>created:2026-07-15</code> matches the whole of the 15th, and <code>created:&lt;=2026-07-15</code> includes that day.</li>
+<li>Comparisons and ranges only work on ordered fields: <code>id</code>, <code>severity</code>, the dates, and JSON paths. <code>status:&gt;=Closed</code> is refused because statuses have no order.</li>
+<li>Column names of the alert table that start with <code>alert_</code> (for example <code>alert_source_ref</code>) are also accepted as fields.</li>
+</ul>
+<p>The list of fields is served by <code>GET /api/v2/alerts/search-schema</code>. The bar uses it for its suggestions.</p>
+<h3 id="is-shortcuts"><code>is:</code> shortcuts</h3>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Matches alerts that…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is:open</code></td>
+<td>have not reached a final status</td>
+</tr>
+<tr>
+<td><code>is:closed</code></td>
+<td>have a final status: <code>Closed</code>, <code>Merged</code>, <code>Dismissed</code> or <code>Escalated</code></td>
+</tr>
+<tr>
+<td><code>is:assigned</code></td>
+<td>have an owner</td>
+</tr>
+<tr>
+<td><code>is:unassigned</code></td>
+<td>have no owner</td>
+</tr>
+<tr>
+<td><code>is:escalated</code></td>
+<td>have the status <code>Escalated</code></td>
+</tr>
+<tr>
+<td><code>is:merged</code></td>
+<td>have the status <code>Merged</code></td>
+</tr>
+<tr>
+<td><code>is:resolved</code></td>
+<td>have a resolution status</td>
+</tr>
+<tr>
+<td><code>is:unresolved</code></td>
+<td>have no resolution status</td>
+</tr>
+<tr>
+<td><code>is:clustered</code></td>
+<td>belong to at least one alert cluster</td>
+</tr>
+<tr>
+<td><code>is:orphan</code></td>
+<td>belong to no alert cluster</td>
+</tr>
+<tr>
+<td><code>is:in_case</code></td>
+<td>are linked to at least one case</td>
+</tr>
+<tr>
+<td><code>is:no_case</code></td>
+<td>are linked to no case</td>
+</tr>
+</tbody>
+</table>
+<h3 id="examples">Examples</h3>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Finds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is:open owner:me</code></td>
+<td>My open alerts</td>
+</tr>
+<tr>
+<td><code>is:open owner:none severity:&gt;=High</code></td>
+<td>Unassigned open alerts of severity High or above</td>
+</tr>
+<tr>
+<td><code>is:open created:&gt;now-24h</code></td>
+<td>Open alerts created in the last 24 hours</td>
+</tr>
+<tr>
+<td><code>source:(crowdstrike sentinel) -status:Closed</code></td>
+<td>Alerts from either source that are not closed</td>
+</tr>
+<tr>
+<td><code>asset:*.corp.local OR asset_ip:10.0.*</code></td>
+<td>Alerts with an asset in the domain or in the network</td>
+</tr>
+<tr>
+<td><code>ioc:"evil.example.com"</code></td>
+<td>Alerts carrying this IOC</td>
+</tr>
+<tr>
+<td><code>context.rule_name:"brute force"</code></td>
+<td>Alerts whose context has a matching <code>rule_name</code></td>
+</tr>
+<tr>
+<td><code>is:orphan is:open</code></td>
+<td>Open alerts in no cluster</td>
+</tr>
+<tr>
+<td><code>cluster:12</code></td>
+<td>Alerts of alert cluster 12</td>
+</tr>
+<tr>
+<td><code>comment:"false positive"</code></td>
+<td>Alerts with a comment mentioning "false positive"</td>
+</tr>
+<tr>
+<td><code>event_time:[2026-07-01 TO 2026-07-07] customer:acme</code></td>
+<td>Alerts of one customer whose event happened in the first week of July</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-filter-panel">The Filter panel</h3>
+<p>The <strong>Filter</strong> button opens the advanced filter panel. The panel is another way to edit the search expression: each field you fill in writes a clause into the search bar. Its fields are title, description, source, tags, status, severity, classification, resolution status, customer, owner, source start and end dates, creation start and end dates, asset names, IOCs, alert IDs, source reference, case ID and alert cluster ID (<code>-1</code> means "in no cluster").</p>
+<p>Clauses the panel cannot show (<code>OR</code>, negation, wildcards, JSON paths, relative dates, <code>owner:me</code>) are kept as they are. They are listed at the bottom of the panel under "Also applied, from the search bar". Edit them in the bar.</p>
+<p>The panel also has a <strong>Custom conditions</strong> section. It builds a nested <code>AND</code> / <code>OR</code> / <code>NOT</code> condition tree, with a <strong>Builder</strong> tab and a <strong>JSON</strong> tab, and can reach fields the panel does not show, such as <code>alert_note</code>, <code>comments.comment_text</code> or <code>alert_context.*</code>. Custom conditions are applied together with the search expression.</p>
+<p>Click <strong>Apply Filters</strong> to run the search, or <strong>Clear</strong> to remove every filter.</p>
+<h2 id="default-view-and-saved-filters">Default view and saved filters</h2>
+<h3 id="default-view">Default view</h3>
+<p>Opening <code>/alerts</code> without any filter in the link applies your default view. Choose it in <strong>My profile</strong>, under <strong>Default alerts view</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Expression applied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All open alerts</td>
+<td><code>is:open</code></td>
+</tr>
+<tr>
+<td>Open alerts assigned to me</td>
+<td><code>is:open owner:me</code></td>
+</tr>
+<tr>
+<td>Open unassigned alerts</td>
+<td><code>is:open owner:none</code></td>
+</tr>
+<tr>
+<td>All alerts (no filter)</td>
+<td>No filter</td>
+</tr>
+<tr>
+<td>A search expression</td>
+<td>The expression you type, for example <code>is:open owner:me severity:&gt;=High</code></td>
+</tr>
+<tr>
+<td>Preset — <em>name</em></td>
+<td>One of your saved filters</td>
+</tr>
+</tbody>
+</table>
+<p>Without a choice, the page opens on all open alerts. The choice is stored in your user preferences, so it follows you across browsers. A link or bookmark that already carries filters is opened as is.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the saved filter used as default view is deleted, or the expression is empty, the page falls back to all open alerts.</p>
+</div>
+<h3 id="saved-filters">Saved filters</h3>
+<p>A filter, called a preset in the interface, saves the current search expression, the panel filters and the sort order under a name.</p>
+<p>To save a filter:</p>
+<ol>
+<li>Build the search with the search bar or the <strong>Filter</strong> panel.</li>
+<li>Open the <strong>Filter</strong> panel and click <strong>Save as filter</strong>.</li>
+<li>Enter a <strong>Filter Name</strong> and, optionally, a <strong>Filter Description</strong>.</li>
+<li>Tick <strong>Private Filter</strong> to keep the filter to yourself. Otherwise it is shared with every user.</li>
+</ol>
+<p>To use a filter, pick it in the <strong>Select preset filter</strong> list of the toolbar. The list is only shown when at least one filter exists. A trash button next to the list deletes the selected filter. It is only shown for filters you created: only the creator of a filter can update or delete it.</p>
+<p>Saved filters are stored through <code>/api/v2/alerts/filters</code>. Any logged-in user can use this endpoint.</p>
+<h2 id="alerts-assignment">Alerts assignment</h2>
+<p>Alerts can be assigned to analysts. This can be done directly from the alert view.  </p>
+<p>To self-assign an unassigned alert, click on the hand icon on the left. </p>
+<p><img align="center" alt="Alerts" src="../../_static/alerts/alert_assignment.png" /></p>
+<p>Once the alert is assigned, the hand icon is replaced by the owner's avatar. Clicking it prompts with a list of analysts to reassign the alert to.  </p>
+<p>The <code>Assign</code> button, when hovering above an alert, can also be used. It offers <strong>Assign to me</strong>, <strong>Assign</strong> (pick an analyst) and <strong>Unassign</strong>.</p>
+<p>The owner of an alert receives a <a href="../notifications/">notification</a> when the alert is assigned to them, and when an alert they own is escalated.</p>
+<h2 id="closing-alerts">Closing alerts</h2>
+<p><strong>Close</strong> and <strong>Close with note</strong> open the close window. It sets the status of the alert to <code>Closed</code> and lets you set:</p>
+<ul>
+<li>The <strong>Resolution status</strong> (for example false positive or true positive).</li>
+<li>A <strong>Note</strong>, saved as the alert note.</li>
+<li><strong>Tags</strong>. When closing one alert, the box holds its current tags and you can edit them. When closing several alerts, the tags you type are added to each alert's own tags.</li>
+</ul>
+<p>A closed alert can be reopened with <strong>Reopen</strong>, which sets it back to <code>In progress</code>.</p>
+<h2 id="alert-comments">Alert comments</h2>
+<p>Each alert has its own comment thread. Open it with the comments icon of an alert card (a red badge shows the number of comments), or with the <strong>Comments</strong> tab of the split view. The thread opens in a side panel.</p>
+<ul>
+<li>Comments support mentions. A mentioned user receives a <a href="../notifications/">notification</a> if they can read alerts of the alert's customer.</li>
+<li>You can edit and delete only your own comments.</li>
+<li>The text of comments can be searched with <code>comment:&lt;text&gt;</code>.</li>
+</ul>
+<p>Reading comments requires <code>alerts_read</code>. Writing, editing and deleting them requires <code>alerts_write</code>. The API is under <code>/api/v2/alerts/&lt;id&gt;/comments</code>.</p>
+<h2 id="merge-escalation-operations">Merge / escalation operations</h2>
+<h3 id="creating-cases-from-alerts">Creating cases from alerts</h3>
+<p>Alerts can be escalated/merged into a new case. When hovering above an alert, a <code>Merge</code> button will appear. In the split view, use <strong>Escalate to case</strong> or the <code>e</code> key.  </p>
+<p><img align="center" alt="Alerts" src="../../_static/alerts/alert_escalate.png" /></p>
+<p>Once clicked, a new window appears, requesting additional information. <strong>Merge into a new case</strong> is selected. In this window, the analyst can: </p>
+<ul>
+<li>Set the name of the case </li>
+<li>Select the case template</li>
+<li>Select the IOCs to import </li>
+<li>Select the assets to import</li>
+<li>Add an escalation note</li>
+<li>Set the case tags </li>
+<li>Choose if the alert should be imported in the timeline as an event  </li>
+</ul>
+<p>The IOCs and assets of all the alerts being escalated are listed once per value, with <strong>All</strong> and <strong>None</strong> buttons to select or clear them.</p>
+<p>The escalated alert gets the status <code>Escalated</code> and is linked to the new case.</p>
+<h3 id="merge-alerts-into-an-existing-case">Merge alerts into an existing case</h3>
+<p>Alerts can also be escalated/merged into an existing case. When hovering above an alert, a <code>Merge</code> button will appear. In the split view, use <strong>Merge…</strong> in the <strong>More actions</strong> menu or the <code>m</code> key.  </p>
+<p>Once clicked, a new window appears requesting additional information.  The option <code>Merge into existing case</code> needs to be selected. <br />
+A search box appears and allows to select the case to merge the alert into, by name or ID.   </p>
+<p>Similar to the case creation, the analyst can: </p>
+<ul>
+<li>Select the IOCs to import</li>
+<li>Select the assets to import</li>
+<li>Add an escalation note</li>
+<li>Choose if the alert should be imported in the timeline as an event</li>
+</ul>
+<p>The selected IOCs and assets are then added to the selected case. The merged alert gets the status <code>Merged</code>.  </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When an alert is escalated or merged, IRIS checks the <a href="../alert_clusters/">alert clusters</a> it belongs to. A cluster whose alerts are all done is closed automatically.</p>
+</div>
+<h3 id="unmerge-alerts-from-a-case">Unmerge alerts from a case</h3>
+<p>Alerts can be unmerged from a case. </p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>When unmerging an alert, the alert is not deleted. It is only removed from the case. The alert state is not changed.<br />
+The IOCs and assets are not removed from the case.  </p>
+</div>
+<p>When a case is merged, a new link appears on the alert and mentions the case it was merged into.<br />
+Clicking on this link allows to browse the case (<strong>View case</strong>) or to unmerge the alert (<strong>Unlink alert from case</strong>). </p>
+<p><img align="center" alt="Alerts" src="../../_static/alerts/unmerge_alert.png" /></p>
+<h2 id="bulk-actions">Bulk actions</h2>
+<p>Several alerts can be handled at once in the list view and in the split view.</p>
+<ol>
+<li>Click <strong>Select</strong> in the toolbar. Checkboxes appear on the alerts. In the split view, the <code>x</code> key also selects the focused alert, and a cluster checkbox selects every alert of the cluster.</li>
+<li>Tick the alerts, or click <strong>Select All</strong> to select the whole page.</li>
+<li>Use the actions of the selection bar. <strong>Cancel</strong> leaves selection mode.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Escalate</strong></td>
+<td>Opens the escalation window on <strong>Merge into a new case</strong>. All selected alerts go into one new case.</td>
+</tr>
+<tr>
+<td><strong>Merge</strong></td>
+<td>Opens the escalation window on <strong>Merge into existing case</strong>. All selected alerts are merged into the chosen case.</td>
+</tr>
+<tr>
+<td><strong>Assign</strong></td>
+<td><strong>Assign to me</strong>, or <strong>Assign</strong> to pick an analyst for every selected alert.</td>
+</tr>
+<tr>
+<td><strong>Set status</strong></td>
+<td>Sets the same status on every selected alert.</td>
+</tr>
+<tr>
+<td>Module actions</td>
+<td>Runs a module hook available for alerts on every selected alert.</td>
+</tr>
+<tr>
+<td><strong>Close with note</strong></td>
+<td>Closes every selected alert with one resolution status and note. Typed tags are added to each alert.</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Deletes the selected alerts, after confirmation. Requires <code>alerts_delete</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>When escalating several alerts from the interface, the first alert creates the case and is set to <code>Escalated</code>. The other alerts are then merged into that case and set to <code>Merged</code>. If some alerts fail, the others are still processed and the failures are reported.</p>
+<h3 id="batch-escalate-and-merge-through-the-api">Batch escalate and merge through the API</h3>
+<p>The API also offers batch endpoints, which handle every alert in one call:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/v2/alerts/batch/escalate</code></td>
+<td><code>alert_ids</code> (comma-separated), <code>case_title</code>, <code>case_template_id</code>, <code>iocs_import_list</code>, <code>assets_import_list</code>, <code>note</code>, <code>case_tags</code>, <code>import_as_event</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/v2/alerts/batch/merge</code></td>
+<td><code>alert_ids</code>, <code>target_case_id</code>, <code>iocs_import_list</code>, <code>assets_import_list</code>, <code>note</code>, <code>case_tags</code>, <code>import_as_event</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both require <code>alerts_write</code> and access to the customer of every alert. The merge also requires access to the target case. If one alert belongs to a customer you cannot access, nothing is done. The IOC and asset import lists hold UUIDs (<code>ioc_uuid</code>, <code>asset_uuid</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The batch escalate endpoint sets every alert to the status <code>Merged</code>, not <code>Escalated</code>. The escalation note is added once to the case summary. After both calls, alert clusters whose alerts are all done are closed automatically.</p>
+</div>
+<h2 id="grouped-listing">Grouped listing</h2>
+<p><code>GET /api/v2/alerts/grouped</code> lists the queue with clustered alerts collapsed into their <a href="../alert_clusters/">alert cluster</a>. The split view uses it.</p>
+<ul>
+<li>It accepts the same filters, search expression, sorting and paging parameters as <code>GET /api/v2/alerts</code>.</li>
+<li>Each entry is either a cluster (<code>kind: "cluster"</code>) with its matching alerts, or an alert in no cluster (<code>kind: "alert"</code>).</li>
+<li>Paging counts entries, not alerts, so a large cluster takes one slot instead of filling a whole page. <code>total</code> counts entries and <code>total_alerts</code> counts the matching alerts.</li>
+<li>A cluster entry carries at most 50 alerts. <code>alerts_total</code> gives the real number and <code>alerts_truncated</code> says whether some were left out.</li>
+<li>An alert that belongs to several clusters is listed under each of them.</li>
+<li>A cluster is placed where its first matching alert would be in the chosen sort order.</li>
+</ul>
+<p>Both list endpoints accept <code>observables=summary</code>, which returns only the first ten assets and IOCs of each alert along with <code>assets_count</code> and <code>iocs_count</code>. This keeps large queues fast.</p>
+<h2 id="alert-clusters-and-cluster-rules">Alert clusters and cluster rules</h2>
+<p>An <a href="../alert_clusters/">alert cluster</a> groups alerts so they can be triaged, escalated or merged as one unit. Clusters are usually built automatically by <a href="../cluster_rules/">cluster rules</a>, which group alerts that share correlation values. Rules are evaluated when an alert is created or updated.</p>
+<p>In the alerts area:</p>
+<ul>
+<li>An alert card shows a link for each cluster the alert belongs to.</li>
+<li>The split view folds clustered alerts under their cluster, and its <strong>Cluster</strong> tab lists the other alerts of the cluster.</li>
+<li>The search bar understands <code>cluster:&lt;id&gt;</code>, <code>cluster:none</code>, <code>is:clustered</code> and <code>is:orphan</code>.</li>
+</ul>
+<h2 id="investigation-flows">Investigation flows</h2>
+<p>An <a href="../investigation_flows/">investigation flow</a> is a checklist of steps that attaches automatically to alerts that match its conditions. Flows are matched when an alert is created or updated.</p>
+<p>When a flow is attached to an alert:</p>
+<ul>
+<li>In the list view and on the alert page, the card shows an <strong>Investigation flow</strong> button. It opens the investigation-flow pane on the side of the page.</li>
+<li>In the split view, the detail pane shows an <strong>Investigation</strong> tab.</li>
+</ul>
+<p>The pane shows a progress bar with the number of completed steps, and each step with its description. Click the circle next to a step to mark it done, and add a note if needed. Clicking a completed step again marks it as not done and deletes its note.</p>
+<p>Progress on an alert is separate from progress on its cluster. Reading progress requires <code>alerts_read</code> and ticking steps requires <code>alerts_write</code>. The API is under <code>/api/v2/alerts/&lt;id&gt;/investigation-progress</code>.</p>
+<h2 id="ai-suggestions">AI suggestions</h2>
+<p>When <a href="../ai_workflows/">AI workflows</a> are enabled, workflow runs can leave suggestions on an alert. See <a href="../ai_workflows/runs_suggestions/">Runs and suggestions</a>.</p>
+<ul>
+<li>Open suggestions are shown at the top of the alert: in the <strong>Overview</strong> tab of the split view, and under the card on the alert page.</li>
+<li>When an alert has suggestions but none of them is open, a <strong>Suggestions</strong> chip with their number appears in the header of the split view's detail pane and on the alert page. Click it to see the resolved suggestions.</li>
+<li>Nothing is shown when AI workflows are disabled or the alert has no suggestions.</li>
+</ul>
+<h2 id="alerts-relationships">Alerts relationships</h2>
+<p>Each alert have a <code>Relationships</code> section. This section shows the relationships between the alert and other objects in IRIS. In the split view, it is shown in the <strong>Graph</strong> tab. This feature is in preview and might report false relationships.   </p>
+<p>The relationships are computed using the following logic:</p>
+<ul>
+<li>Same IOC, based on the IOC type and value</li>
+<li>Same Asset, based on the asset type and name </li>
+</ul>
+<p>By default the view shows open and closed alerts and cases, limits the relationships to 100 nodes and looks back 180 days. This can be updated directly in the alert view with the <strong>Show open alerts</strong>, <strong>Show closed alerts</strong>, <strong>Show open cases</strong>, <strong>Show closed cases</strong>, nodes limit and days back controls.  </p>
+<p><img align="center" alt="Alerts" src="../../_static/alerts/alerts_relations.png" /></p>
+<h2 id="api">API</h2>
+<p>All endpoints are under <code>/api/v2</code>. See <a href="../api/">API</a> for authentication.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Permission</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts</code></td>
+<td><code>alerts_read</code></td>
+<td>List alerts. Query: <code>query</code> (search expression), the filter parameters, <code>page</code> (1), <code>per_page</code> (10), <code>order_by</code>, <code>sort</code>, <code>observables</code>.</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/grouped</code></td>
+<td><code>alerts_read</code></td>
+<td>List alerts with clustered alerts collapsed into their cluster.</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/search-schema</code></td>
+<td><code>alerts_read</code></td>
+<td>List the fields of the search expression.</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts</code></td>
+<td><code>alerts_write</code></td>
+<td>Create an alert.</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/&lt;id&gt;</code></td>
+<td><code>alerts_read</code></td>
+<td>Read an alert.</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/alerts/&lt;id&gt;</code></td>
+<td><code>alerts_write</code></td>
+<td>Update an alert.</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/alerts/&lt;id&gt;</code></td>
+<td><code>alerts_delete</code></td>
+<td>Delete an alert.</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/&lt;id&gt;/related-alerts</code></td>
+<td><code>alerts_read</code></td>
+<td>Relationships graph. Query: <code>open-alerts</code>, <code>closed-alerts</code>, <code>open-cases</code>, <code>closed-cases</code>, <code>days-back</code> (180), <code>number-of-nodes</code> (100).</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/escalate/&lt;id&gt;</code></td>
+<td><code>alerts_write</code></td>
+<td>Escalate an alert to a new case.</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/merge/&lt;id&gt;</code></td>
+<td><code>alerts_write</code></td>
+<td>Merge an alert into a case. Body requires <code>target_case_id</code>.</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/unmerge/&lt;id&gt;</code></td>
+<td><code>alerts_write</code></td>
+<td>Unmerge an alert from a case. Body requires <code>target_case_id</code>.</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/batch/escalate</code></td>
+<td><code>alerts_write</code></td>
+<td>Escalate several alerts into one new case.</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/alerts/batch/merge</code></td>
+<td><code>alerts_write</code></td>
+<td>Merge several alerts into a case.</td>
+</tr>
+<tr>
+<td><code>GET</code>, <code>POST</code></td>
+<td><code>/alerts/&lt;id&gt;/comments</code></td>
+<td><code>alerts_read</code> / <code>alerts_write</code></td>
+<td>List or add comments.</td>
+</tr>
+<tr>
+<td><code>GET</code>, <code>PUT</code>, <code>DELETE</code></td>
+<td><code>/alerts/&lt;id&gt;/comments/&lt;comment_id&gt;</code></td>
+<td><code>alerts_read</code> / <code>alerts_write</code></td>
+<td>Read, edit or delete a comment.</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/alerts/&lt;id&gt;/investigation-progress</code></td>
+<td><code>alerts_read</code></td>
+<td>Read the investigation-flow progress.</td>
+</tr>
+<tr>
+<td><code>POST</code>, <code>DELETE</code></td>
+<td><code>/alerts/&lt;id&gt;/investigation-progress/&lt;step_id&gt;</code></td>
+<td><code>alerts_write</code></td>
+<td>Tick or untick a step.</td>
+</tr>
+<tr>
+<td><code>GET</code>, <code>POST</code></td>
+<td><code>/alerts/filters</code></td>
+<td>Logged in</td>
+<td>List or create saved filters.</td>
+</tr>
+<tr>
+<td><code>GET</code>, <code>PUT</code>, <code>DELETE</code></td>
+<td><code>/alerts/filters/&lt;id&gt;</code></td>
+<td>Logged in</td>
+<td>Read, update or delete a saved filter. Update and delete are limited to the creator.</td>
+</tr>
+</tbody>
+</table>
+<p><code>order_by</code> accepts <code>event_time</code> (default), <code>creation_time</code>, <code>title</code>, <code>severity</code>, <code>status</code>, <code>customer_name</code> and <code>owner</code>. An invalid search expression returns an error with the character position in <code>data.position</code>.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    2026-10-23
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2021-2026 - DFIR-IRIS Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/dfir_iris" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/dfir-iris" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:<contact@dfir-iris.org>" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.gg/76tM6QUJza" target="_blank" rel="noopener" title="discord.gg" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.indexes", "navigation.instant", "navigation.tracking", "content.code.annotate", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

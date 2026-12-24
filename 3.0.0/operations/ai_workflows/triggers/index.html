@@ -1,0 +1,5879 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="DFIR-IRIS Documentation - An incident response collaborative platform">
+      
+      
+        <meta name="author" content="DFIR-IRIS Team">
+      
+      
+        <link rel="canonical" href="https://dfir-iris.org/3.0.0/operations/ai_workflows/triggers/">
+      
+      
+        <link rel="prev" href="../editor/">
+      
+      
+        <link rel="next" href="../nodes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../_static/ico_white.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Triggers - Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script defer data-domain="docs.dfir-iris.org" src="https://analytics.dfir-iris.org/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#triggers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Triggers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://dfir-iris.org" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+      
+  <img src="../../../_static/logo_blue.png" alt="logo">
+
+    </a>
+    Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dfir-iris/iris-web" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    DFIR-IRIS Web
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../access_control/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Access control
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Access control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../access_control/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../alert_clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alert clusters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cluster_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigation_flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigation flows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/collaborative_editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collaborative editing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/case_transfer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export & import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/iocs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IOCs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cases/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../war_rooms/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    War rooms
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    War rooms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stream & slash commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/trackers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trackers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/tracker_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/tracker_timeline_sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracker timeline sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/sitreps_summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SitReps & summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/timelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../war_rooms/datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI workflows
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triggers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-run-receives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a run receives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-before-a-run-starts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks before a run starts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks before a run starts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-hourly-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The hourly cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Event triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events-available" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events available
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-run-is-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the run is about
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-event-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The event payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trigger-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trigger condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-event-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several event triggers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deduplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deduplication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoiding-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avoiding loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-cron-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule (cron) triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schedule (cron) triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cron-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cron syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-schedules-fire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When schedules fire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-triggers-and-object-menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual triggers and object menus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual triggers and object menus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the editor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-object-menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From object menus
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webhook triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Webhook triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#url-and-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL and token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#body-and-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Body and entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-called-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow (called) triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Workflow (called) triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodes reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keystore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keystore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runs_suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runs & suggestions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import & export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IRIS Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assets_manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vulnerabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vulnerabilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../asset_flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case_objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../banners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../case_templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../custom_attributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom attributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datastore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datastore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../error_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_28" id="__nav_3_28_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/mod_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_28_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_28_3" id="__nav_3_28_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Natives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_28_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_28_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Natives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisMISP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS MISP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisSeika/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Seika.io
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisVT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS VT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/natives/IrisWebHooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module IRIS Webhooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server_settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_33" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../upgrades/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrades
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_33" id="__nav_3_33_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_33_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_33">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Upgrades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrades/migrate_to_v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating to IRIS v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../api_reference/reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../api_reference/legacy_endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy endpoint migration map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../python_client/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python client
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../development/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structure overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/code-tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/db-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../development/modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7_2" id="__nav_6_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quick start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/modules/quick_start/processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processor modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/db_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../resources" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../zqa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-advisories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Advisories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../credits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support_us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supporting us
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-run-receives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a run receives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-before-a-run-starts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks before a run starts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks before a run starts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-hourly-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The hourly cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Event triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events-available" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events available
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-run-is-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the run is about
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-event-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The event payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trigger-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trigger condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-event-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several event triggers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deduplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deduplication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoiding-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avoiding loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-cron-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule (cron) triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schedule (cron) triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cron-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cron syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-schedules-fire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When schedules fire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-triggers-and-object-menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual triggers and object menus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual triggers and object menus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-the-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the editor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-object-menus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From object menus
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webhook triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Webhook triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#url-and-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL and token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#body-and-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Body and entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-called-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflow (called) triggers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Workflow (called) triggers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="triggers">Triggers</h1>
+<p>A workflow starts at a <code>trigger</code> node. A workflow has 1 to 10 trigger nodes. Each one carries one trigger and starts the run its own way. Several triggers can share the rest of the graph or lead to separate paths.</p>
+<table>
+<thead>
+<tr>
+<th><code>trigger_type</code></th>
+<th>Starts a run</th>
+<th>Runs as</th>
+<th>Per workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event</code></td>
+<td>When IRIS fires one of the selected <code>on_postload_*</code> events</td>
+<td>Workflow owner</td>
+<td>Several</td>
+</tr>
+<tr>
+<td><code>cron</code></td>
+<td>On a 5-field schedule (UTC), optionally once per open case or war room</td>
+<td>Workflow owner</td>
+<td>Several</td>
+</tr>
+<tr>
+<td><code>manual</code></td>
+<td>From the editor <strong>Run</strong> button (or the API), and optionally from object menus</td>
+<td>Editor: the owner, or the user who started it. Menu: the user who clicked.</td>
+<td>Several</td>
+</tr>
+<tr>
+<td><code>webhook</code></td>
+<td>When an external system POSTs to the workflow URL</td>
+<td>Workflow owner</td>
+<td>At most one</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td>When another workflow calls it with a <code>run_workflow</code> node</td>
+<td>The calling run's user</td>
+<td>At most one</td>
+</tr>
+</tbody>
+</table>
+<p>A trigger node stores its trigger in its <code>config</code>: <code>trigger_type</code> plus the keys of that type, described in the sections below.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nightly&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trigger&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Every night&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;trigger_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cron&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;cron&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0 2 * * *&quot;</span><span class="p">}}</span>
+</code></pre></div>
+<p>Only <strong>active</strong> workflows react to events, schedules, menus, webhooks and calls. You can still run inactive workflows from the editor. When <code>IRIS_AI_WORKFLOWS_ENABLED</code> is <code>False</code> (see <a href="../../configuration/">Configuration</a>), no trigger starts a run: event listeners and the scheduler do nothing, menu entries are hidden, webhooks answer 401 and editor runs are refused.</p>
+<h2 id="what-a-run-receives">What a run receives</h2>
+<p>Every run has a <code>trigger</code> object in its context (see <a href="../templating/">Templating</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trigger.type</code></td>
+<td><code>event</code>, <code>cron</code>, <code>manual</code>, <code>webhook</code> or <code>workflow</code></td>
+</tr>
+<tr>
+<td><code>trigger.node_id</code></td>
+<td>Id of the trigger node the run started at</td>
+</tr>
+<tr>
+<td><code>trigger.hook</code></td>
+<td>The event name, for example <code>on_postload_ioc_create</code> or <code>on_manual_trigger_ioc</code>. It is taken from the <code>event</code> (or <code>hook</code>) string at the top of the payload, and is <code>null</code> when there is none.</td>
+</tr>
+<tr>
+<td><code>trigger.payload</code></td>
+<td>What started the run (see the table below)</td>
+</tr>
+<tr>
+<td><code>trigger.entity_type</code>, <code>trigger.entity_id</code></td>
+<td>What the run is about: <code>alert</code>, <code>alert_cluster</code>, <code>case</code>, <code>war_room</code>, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>trigger.sub_entity</code></td>
+<td>The object of a case or war room the event was about, for example <code>{"type": "ioc", "id": 42}</code>, or <code>null</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th><code>trigger.payload</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event</code></td>
+<td>The event envelope (see "The event payload" below)</td>
+</tr>
+<tr>
+<td><code>cron</code></td>
+<td><code>{"cron": "&lt;expression&gt;", "fired_at": "&lt;ISO time of the tick, UTC&gt;"}</code></td>
+</tr>
+<tr>
+<td><code>manual</code> from the editor</td>
+<td>The <code>payload</code> of the run request (an object or a list), or <code>null</code></td>
+</tr>
+<tr>
+<td><code>manual</code> from a menu</td>
+<td>The manual-trigger envelope of the clicked object(s)</td>
+</tr>
+<tr>
+<td><code>webhook</code></td>
+<td>The request body: parsed JSON, the raw text, <code>null</code> for an empty body, or a summary for large bodies</td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td><code>{"inputs": {...}, "caller": {...}}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The trigger node runs first. Its output is <code>type</code>, <code>node_id</code>, <code>hook</code>, <code>entity_type</code>, <code>entity_id</code> and <code>sub_entity</code>, and it fills <code>entity</code> with a snapshot of the alert, alert cluster, case or war room the run is about. The snapshot has the extra keys <code>entity_type</code> and <code>entity_id</code>. It is size-capped: strings at 4,000 characters, lists at 50 items and nesting at 6 levels. It is <code>{}</code> when the run is about no entity, or when the entity no longer exists.</p>
+<h2 id="checks-before-a-run-starts">Checks before a run starts</h2>
+<p>Event and schedule triggers go through these checks before a run is created:</p>
+<pre class="mermaid"><code>flowchart TD
+    T[Trigger fires] --&gt; CD{Chain depth&lt;br/&gt;within limit?}
+    CD -- no --&gt; S1[Suppressed&lt;br/&gt;Chain depth limit reached]
+    CD -- yes --&gt; AC{Run-as user can act and access&lt;br/&gt;the entity, and entity in&lt;br/&gt;the customer scope?}
+    AC -- no --&gt; SK[Run recorded as skipped&lt;br/&gt;with the reason]
+    AC -- yes --&gt; CO{Trigger condition&lt;br/&gt;holds?}
+    CO -- no --&gt; N[Nothing happens]
+    CO -- yes --&gt; DD{Same entity within&lt;br/&gt;dedup_minutes?}
+    DD -- yes --&gt; S2[Suppressed&lt;br/&gt;Duplicate within the dedup window]
+    DD -- no --&gt; AR{skip_if_active and a run&lt;br/&gt;is active on the entity?}
+    AR -- yes --&gt; S3[Suppressed&lt;br/&gt;A run is still active on the entity]
+    AR -- no --&gt; HC{Hourly cap reached?}
+    HC -- yes --&gt; S4[Suppressed&lt;br/&gt;Hourly run limit reached]
+    HC -- no --&gt; R[Run created]</code></pre>
+<ul>
+<li>A refused access is recorded as a <code>skipped</code> run whatever the condition says. This way the run list never reveals whether a condition matched an entity the run-as user cannot see. Access is refused when:<ul>
+<li>the run-as user does not exist, is deactivated, or has MCP disabled;</li>
+<li>the user cannot read the entity;</li>
+<li>the entity belongs to a customer outside the workflow's customer scope;</li>
+<li>the workflow has no trigger node.</li>
+</ul>
+</li>
+<li>The other suppressions do not create a run. They are counted on the workflow (skipped count, last skip reason and time), which the workflow list shows.</li>
+<li>Dedup, the active-run check and the hourly cap run under a lock on the workflow, so concurrent events cannot get past them. Under that lock the workflow is read again, and nothing starts if it was deactivated in the meantime.</li>
+</ul>
+<p>Not every trigger goes through every check:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th><code>event</code></th>
+<th><code>cron</code></th>
+<th>Editor run</th>
+<th>Menu</th>
+<th><code>webhook</code></th>
+<th><code>workflow</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chain depth</td>
+<td>Yes</td>
+<td>No (always depth 0)</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Access and customer scope</td>
+<td>Owner</td>
+<td>Owner, per target</td>
+<td>Starter, then run-as user</td>
+<td>Clicking user</td>
+<td>Owner</td>
+<td>Calling run's user</td>
+</tr>
+<tr>
+<td><code>condition</code></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>dedup_minutes</code></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Active run on the entity</td>
+<td><code>skip_if_active</code></td>
+<td>With a target (see "Targets" below)</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Hourly cap (<code>max_runs_per_hour</code>)</td>
+<td>Suppressed</td>
+<td>Suppressed</td>
+<td>No</td>
+<td>Refused</td>
+<td>429</td>
+<td>Node fails</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-hourly-cap">The hourly cap</h3>
+<p><code>max_runs_per_hour</code> is a workflow setting, not a trigger setting: an integer from 1 to 10,000, 60 by default. It counts every run of the workflow that started during the last hour, whatever its trigger, including editor runs and dry runs. It does not count <code>skipped</code> runs or node tests.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Editor runs count toward the cap, but are never refused by it. A busy editing session can therefore use up the hour's budget of the event or schedule triggers.</p>
+</div>
+<h2 id="event-triggers">Event triggers</h2>
+<p>An event trigger listens to IRIS events: the same <code>on_postload_*</code> hooks that modules and <a href="../../webhooks/">webhooks</a> receive (see <a href="../../../development/hooks/">Hooks</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Limits and validation messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hooks</code></td>
+<td>list of strings</td>
+<td>Yes</td>
+<td></td>
+<td>At least one ("Select at least one event"), at most 200 ("At most 200 events"), no duplicates ("Each event can only be selected once"). Each one starts with <code>on_postload_</code> ("... is not a postload event") and exists on the instance ("Unknown event ..."). <code>"*"</code> matches every event (see below). If the list of events cannot be read: "The events could not be verified, retry later".</td>
+</tr>
+<tr>
+<td><code>condition</code></td>
+<td>string</td>
+<td>No</td>
+<td>none</td>
+<td>A Jinja expression. A syntax error is refused at save time with the Jinja message. A value that is not a string gets "Must be a string".</td>
+</tr>
+<tr>
+<td><code>dedup_minutes</code></td>
+<td>integer</td>
+<td>No</td>
+<td><code>0</code></td>
+<td>0 to 10,080 (7 days): "Must be an integer between 0 and 10080"</td>
+</tr>
+<tr>
+<td><code>skip_if_active</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>true</code></td>
+<td>Do not start while a run of this workflow on the same entity is <code>running</code> or <code>waiting</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trigger&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trigger&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;High severity alert&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">&quot;trigger_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;event&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">&quot;hooks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;on_postload_alert_create&quot;</span><span class="p">],</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">&quot;condition&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data.alert_severity_id &gt;= 5&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">&quot;dedup_minutes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">&quot;skip_if_active&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="events-available">Events available</h3>
+<p>The editor offers every postload event of the instance. The list is also in the <code>hooks</code> of <code>GET /api/v2/ai-workflows/catalogue</code>. A standard v3 instance has the following 139 events, all named <code>on_postload_&lt;object&gt;_&lt;action&gt;</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Events (without the <code>on_postload_</code> prefix)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alerts</td>
+<td><code>alert_create</code>, <code>alert_update</code>, <code>alert_delete</code>, <code>alert_escalate</code>, <code>alert_merge</code>, <code>alert_unmerge</code>, <code>alert_status_update</code>, <code>alert_resolution_update</code>, <code>alert_commented</code>, <code>alert_comment_update</code>, <code>alert_comment_delete</code></td>
+</tr>
+<tr>
+<td>Alert clusters</td>
+<td><code>alert_cluster_create</code>, <code>alert_cluster_update</code>, <code>alert_cluster_delete</code>, <code>alert_cluster_merge</code>, <code>alert_cluster_escalate</code>, <code>alert_cluster_alert_add</code>, <code>alert_cluster_alert_remove</code></td>
+</tr>
+<tr>
+<td>Cases</td>
+<td><code>case_create</code>, <code>case_update</code>, <code>case_delete</code></td>
+</tr>
+<tr>
+<td>Case objects</td>
+<td><code>asset_*</code>, <code>ioc_*</code>, <code>note_*</code>, <code>event_*</code> (timeline), <code>evidence_*</code>, <code>task_*</code>, each with <code>create</code>, <code>update</code>, <code>delete</code>, <code>commented</code>, <code>comment_update</code>, <code>comment_delete</code></td>
+</tr>
+<tr>
+<td>Case datastore</td>
+<td><code>datastore_file_create</code>, <code>datastore_file_update</code>, <code>datastore_file_delete</code></td>
+</tr>
+<tr>
+<td>Reports</td>
+<td><code>report_create</code>, <code>activities_report_create</code></td>
+</tr>
+<tr>
+<td>Global tasks</td>
+<td><code>global_task_create</code>, <code>global_task_update</code>, <code>global_task_delete</code></td>
+</tr>
+<tr>
+<td>Vulnerabilities</td>
+<td><code>vulnerability_create</code>, <code>vulnerability_update</code>, <code>vulnerability_delete</code>, <code>vulnerability_merge</code>, <code>vulnerability_finding_create</code>, <code>vulnerability_finding_update</code>, <code>vulnerability_finding_delete</code></td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td><code>notification_create</code></td>
+</tr>
+<tr>
+<td>AI</td>
+<td><code>ai_suggestion_create</code>, <code>ai_suggestion_accept</code>, <code>ai_suggestion_dismiss</code>, <code>ai_workflow_run_complete</code></td>
+</tr>
+<tr>
+<td>War rooms</td>
+<td><code>war_room_create</code>, <code>war_room_update</code>, <code>war_room_delete</code>, <code>war_room_archive</code>, <code>war_room_unarchive</code>, <code>war_room_case_attach</code>, <code>war_room_case_detach</code>, <code>war_room_member_add</code>, <code>war_room_member_remove</code>, <code>war_room_scope_flag_update</code>, <code>war_room_reaction_toggle</code>, <code>war_room_reply_create</code></td>
+</tr>
+<tr>
+<td>War room messages</td>
+<td><code>war_room_message_create</code>, <code>war_room_message_update</code>, <code>war_room_message_delete</code>, <code>war_room_message_pin</code></td>
+</tr>
+<tr>
+<td>War room notes</td>
+<td><code>war_room_note_create</code>, <code>war_room_note_update</code>, <code>war_room_note_delete</code>, <code>war_room_note_share_create</code>, <code>war_room_note_share_update</code>, <code>war_room_note_share_delete</code></td>
+</tr>
+<tr>
+<td>War room tasks</td>
+<td><code>war_room_task_create</code>, <code>war_room_task_update</code>, <code>war_room_task_delete</code>, <code>war_room_task_close</code>, <code>war_room_task_reopen</code>, <code>war_room_task_fan_out_create</code>, <code>war_room_task_fan_out_delete</code></td>
+</tr>
+<tr>
+<td>War room decisions</td>
+<td><code>war_room_decision_create</code>, <code>war_room_decision_update</code>, <code>war_room_decision_delete</code>, <code>war_room_decision_implement</code>, <code>war_room_decision_reopen</code>, <code>war_room_decision_vote</code></td>
+</tr>
+<tr>
+<td>War room sitreps and polls</td>
+<td><code>war_room_sitrep_create</code>, <code>war_room_sitrep_update</code>, <code>war_room_sitrep_delete</code>, <code>war_room_sitrep_publish</code>, <code>war_room_poll_create</code>, <code>war_room_poll_vote</code>, <code>war_room_poll_close</code></td>
+</tr>
+<tr>
+<td>War room timelines</td>
+<td><code>war_room_timeline_create</code>, <code>war_room_timeline_update</code>, <code>war_room_timeline_delete</code>, <code>war_room_timeline_event_create</code>, <code>war_room_timeline_event_update</code>, <code>war_room_timeline_event_delete</code></td>
+</tr>
+<tr>
+<td>War room teams</td>
+<td><code>war_room_team_create</code>, <code>war_room_team_update</code>, <code>war_room_team_delete</code>, <code>war_room_team_member_add</code>, <code>war_room_team_member_remove</code></td>
+</tr>
+<tr>
+<td>War room staging, datastore and vulnerabilities</td>
+<td><code>war_room_staged_object_create</code>, <code>war_room_staged_object_update</code>, <code>war_room_staged_object_delete</code>, <code>war_room_staged_object_push</code>, <code>war_room_datastore_file_create</code>, <code>war_room_datastore_file_delete</code>, <code>war_room_vulnerability_track</code>, <code>war_room_vulnerability_untrack</code>, <code>war_room_vulnerability_update</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pre-load hooks (<code>on_preload_*</code>) and manual hooks (<code>on_manual_trigger_*</code>) cannot be selected. Manual hooks are what the object menus use (see below).</p>
+<div class="admonition warning">
+<p class="admonition-title">The wildcard</p>
+<p><code>["*"]</code> matches every postload event except these: <code>on_postload_ai_workflow_run_complete</code>, <code>on_postload_notification_create</code> and every <code>on_postload_ai_suggestion_*</code> event. This keeps a catch-all workflow from triggering on its own runs, suggestions and notifications. You can still select these events explicitly. Events that the wildcard matches but that are not about a supported entity (see below) start nothing.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each process caches the list of active event workflows for 10 seconds. A workflow you just activated may miss the events of its first seconds.</p>
+</div>
+<h3 id="what-the-run-is-about">What the run is about</h3>
+<p>The event decides the entity of the run:</p>
+<table>
+<thead>
+<tr>
+<th>Event about</th>
+<th><code>entity_type</code> / <code>entity_id</code></th>
+<th><code>trigger.sub_entity</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An alert, an alert cluster or a case (comments included)</td>
+<td>That object</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>A war room itself (<code>create</code>, <code>update</code>, <code>delete</code>, <code>archive</code>, <code>unarchive</code>)</td>
+<td>The war room</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>Anything else in a war room (message, task, decision, member, case attach...)</td>
+<td>The war room</td>
+<td><code>{"type": "war_room_&lt;object&gt;", "id": N}</code>, for example <code>war_room_task</code> or <code>war_room_note_share</code>. The id is the <code>&lt;object&gt;_id</code> of the event data, or its <code>id</code>.</td>
+</tr>
+<tr>
+<td>An AI suggestion or AI workflow run about an entity</td>
+<td>That entity</td>
+<td><code>{"type": "ai_suggestion"</code> or <code>"ai_workflow_run", "id": N}</code></td>
+</tr>
+<tr>
+<td>Any other object that belongs to a case (IOC, asset, note, event, evidence, task, their comments, datastore file, report...)</td>
+<td>The case</td>
+<td><code>{"type": "ioc", "id": 42}</code></td>
+</tr>
+</tbody>
+</table>
+<p>An event is linked to a case when the hook was fired with one, or when its data carries a <code>case_id</code> (or <code>task_case_id</code>, <code>note_case_id</code>, <code>event_case_id</code>, <code>ioc_case_id</code>, <code>file_case_id</code>, or a nested <code>case</code>). Events that are about none of these, such as a global task or a catalogue vulnerability without a case, start nothing.</p>
+<p>Comment events are about the parent object: <code>on_postload_ioc_commented</code> runs on the case with the IOC in <code>sub_entity</code>, and the comment is in <code>trigger.payload.data.comment</code>.</p>
+<p>Datastore files:</p>
+<ul>
+<li><code>on_postload_datastore_file_create</code> runs on the case. <code>sub_entity</code> has type <code>datastore_file</code>, the file name is in <code>data.file_original_name</code> and the hash is in <code>data.file_sha256</code>.</li>
+<li><code>on_postload_war_room_datastore_file_create</code> runs on the war room. <code>sub_entity</code> has type <code>war_room_datastore_file</code>, with <code>data.filename</code> and <code>data.sha256</code>.</li>
+<li>A case file flagged as evidence also fires <code>on_postload_evidence_create</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Delete events on the entity itself</p>
+<p>For <code>alert_delete</code>, <code>alert_cluster_delete</code>, <code>case_delete</code> and <code>war_room_delete</code>, the run is about an object that no longer exists. For alerts and alert clusters, the access check requires the object to exist, so these events give a <code>skipped</code> run ("The run-as user cannot access ..."). For cases and war rooms, the result depends on what is left of the access records. Whatever the type, the trigger node's <code>entity</code> snapshot is <code>{}</code>, so read the deleted object from <code>trigger.payload.data</code>. Delete events of case objects run on the case, which still exists.</p>
+</div>
+<h3 id="the-event-payload">The event payload</h3>
+<p>The event is available to every node as <code>trigger.payload</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;on_postload_ioc_create&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">&quot;event_label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IOC created&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">&quot;object_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ioc&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;create&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">&quot;object_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-10-23T08:12:03.512000+00:00&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IOC created: 44d88612fea8a8f36de82e1278abb02f&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;John Doe created ioc 44d88612fea8a8f36de82e1278abb02f in case #12 ...&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://iris.example.com/case/12/iocs?...&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="nt">&quot;case&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#12 - Phishing campaign&quot;</span><span class="p">},</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="nt">&quot;actor&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;login&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jdoe&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;John Doe&quot;</span><span class="p">},</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;ioc_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;ioc_value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;44d88612fea8a8f36de82e1278abb02f&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;ioc_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;type_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;md5&quot;</span><span class="p">}},</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="nt">&quot;iris&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://iris.example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;v3.0.0&quot;</span><span class="p">}</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>data</code> is the serialised object of the event. Private vulnerability catalogue entries are masked, as for webhooks.</li>
+<li><code>actor</code> is the user whose action fired the event. It is <code>null</code> for events fired by background tasks.</li>
+<li><code>case</code> is <code>null</code> when the event is not linked to a case.</li>
+</ul>
+<h3 id="trigger-condition">Trigger condition</h3>
+<p>The condition is a Jinja expression. Surrounding <code>{{ }}</code> are optional and removed. It is evaluated with:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td>The serialised object (<code>payload.data</code>)</td>
+</tr>
+<tr>
+<td><code>event</code>, <code>payload</code></td>
+<td>The whole event envelope</td>
+</tr>
+<tr>
+<td><code>hook</code></td>
+<td>The event name</td>
+</tr>
+<tr>
+<td><code>entity_type</code>, <code>entity_id</code></td>
+<td>What the run would be about</td>
+</tr>
+</tbody>
+</table>
+<p><code>trigger</code>, <code>entity</code>, <code>nodes</code> and <code>vars</code> do not exist yet at this point. An undefined variable or attribute evaluates to <code>None</code>.</p>
+<p>Examples:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>data.alert_severity_id &gt;= 4
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>data.alert_source != &quot;IRIS workflow&quot;
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>&#39;restricted&#39; in (data.tags | map(attribute=&#39;tag_title&#39;) | list)
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>hook == &quot;on_postload_ioc_create&quot; or data.ioc_tlp_id == 3
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>data.state and data.state.state_name == &#39;Closed&#39; and (data.close_date or &#39;&#39;)[:10] == (event.timestamp or &#39;&#39;)[:10]
+</code></pre></div>
+<p>Only the syntax is checked when the workflow is saved. A condition that fails at run time counts as false, and a warning is logged.</p>
+<h3 id="several-event-triggers">Several event triggers</h3>
+<p>An event starts <strong>at most one run per workflow</strong>: at the first event trigger, in node order, whose <code>hooks</code> match and whose condition holds. Each event trigger node keeps its own dedup window.</p>
+<h3 id="deduplication">Deduplication</h3>
+<p>With <code>dedup_minutes</code> above 0, the trigger is suppressed when a run of the workflow, started from the same trigger node on the same entity and the same <code>sub_entity</code> (type and id), started within that many minutes. <code>skipped</code> runs do not count. Different IOCs of one case are therefore not duplicates of each other, but two updates of the same IOC are.</p>
+<h3 id="avoiding-loops">Avoiding loops</h3>
+<p>Changes made by a run (through <code>action</code> nodes, accepted tools...) fire events too. Those events are <strong>chained</strong>: they carry the depth of the run that caused them, plus one. A run is not started past <code>IRIS_AI_WORKFLOWS_MAX_CHAIN_DEPTH</code> (2 by default), and the trigger is counted as suppressed with "Chain depth limit reached". <code>0</code> means changes made by workflows never trigger workflows. <code>on_postload_ai_workflow_run_complete</code> is fired inside the chain of the run that completed, so a workflow listening to it runs one level deeper.</p>
+<p>Still:</p>
+<ul>
+<li>set <code>dedup_minutes</code> when a workflow writes to the object that triggers it (for example, an IOC update workflow that updates the IOC);</li>
+<li>add a condition that skips the objects the workflow created itself (for example, on <code>alert_source</code> for a workflow that creates alerts from alerts);</li>
+<li>keep <code>max_runs_per_hour</code> close to the expected volume.</li>
+</ul>
+<h2 id="schedule-cron-triggers">Schedule (cron) triggers</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Limits and validation messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cron</code></td>
+<td>string</td>
+<td>Yes</td>
+<td></td>
+<td>A 5-field expression, evaluated in UTC. "A cron expression is required", or the parse error (see below).</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>none</code></td>
+<td><code>none</code>: one run about nothing. <code>war_rooms</code>: one run per open war room. <code>cases</code>: one run per open case. Anything else: "Must be one of none, war_rooms, cases".</td>
+</tr>
+<tr>
+<td><code>max_targets</code></td>
+<td>integer</td>
+<td>No</td>
+<td><code>50</code></td>
+<td>With a target, at most this many runs per fire: 1 to 500, "Must be an integer between 1 and 500"</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nightly&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trigger&quot;</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;trigger_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cron&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;cron&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0 7,19 * * *&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;target&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;war_rooms&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;max_targets&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">}</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="cron-syntax">Cron syntax</h3>
+<p>An expression has exactly 5 fields separated by spaces: minute, hour, day of month, month and day of week.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+<th>Names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minute</td>
+<td>0-59</td>
+<td></td>
+</tr>
+<tr>
+<td>Hour</td>
+<td>0-23</td>
+<td></td>
+</tr>
+<tr>
+<td>Day of month</td>
+<td>1-31</td>
+<td></td>
+</tr>
+<tr>
+<td>Month</td>
+<td>1-12</td>
+<td><code>jan</code> ... <code>dec</code></td>
+</tr>
+<tr>
+<td>Day of week</td>
+<td>0-7 (0 and 7 are Sunday)</td>
+<td><code>sun</code> ... <code>sat</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each field is one of the following, or a comma-separated list of them:</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td><code>* * * * *</code></td>
+<td>Every minute</td>
+</tr>
+<tr>
+<td>Number</td>
+<td><code>30 6 * * *</code></td>
+<td>06:30 every day</td>
+</tr>
+<tr>
+<td>Range <code>a-b</code></td>
+<td><code>0 8-18 * * *</code></td>
+<td>On the hour, 08:00 to 18:00</td>
+</tr>
+<tr>
+<td>Step <code>*/n</code></td>
+<td><code>*/15 * * * *</code></td>
+<td>Every 15 minutes</td>
+</tr>
+<tr>
+<td>Step on a range <code>a-b/n</code></td>
+<td><code>0 8-18/2 * * *</code></td>
+<td>08:00, 10:00 ... 18:00</td>
+</tr>
+<tr>
+<td>Step from a value <code>a/n</code></td>
+<td><code>5/20 * * * *</code></td>
+<td>From <code>a</code> to the end of the field: minutes 5, 25 and 45</td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>0 7,19 * * *</code></td>
+<td>07:00 and 19:00</td>
+</tr>
+<tr>
+<td>Names</td>
+<td><code>0 8 * * mon-fri</code></td>
+<td>Weekdays at 08:00. Names are three letters, case-insensitive, and work in ranges and lists.</td>
+</tr>
+</tbody>
+</table>
+<p>When both the day of month and the day of week are restricted, a day matches when <strong>either</strong> matches: <code>0 9 1 * mon</code> runs on the 1st of the month and on every Monday. When only one of them is restricted, that one decides.</p>
+<p>Not supported: macros such as <code>@daily</code> or <code>@hourly</code>, seconds or years fields, and the <code>?</code>, <code>L</code>, <code>W</code> and <code>#</code> characters. A range must go upwards, so <code>sat-sun</code> is refused (Sunday is 0): write <code>sat,sun</code> or <code>6-7</code>.</p>
+<p>Validation messages (shown on the <code>cron</code> field at save time):</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A cron expression is required</code></td>
+<td>Empty or missing</td>
+</tr>
+<tr>
+<td><code>A cron expression has 5 fields (minute hour day month weekday), got N</code></td>
+<td>Wrong number of fields (for example <code>@daily</code>, or 6 fields)</td>
+</tr>
+<tr>
+<td><code>Empty item in &lt;field&gt; field</code></td>
+<td><code>1,,2</code> or a trailing comma</td>
+</tr>
+<tr>
+<td><code>Invalid step "x" in &lt;field&gt; field</code></td>
+<td>Step not a positive integer</td>
+</tr>
+<tr>
+<td><code>Invalid &lt;field&gt; value "x"</code></td>
+<td>Not a number or a known name</td>
+</tr>
+<tr>
+<td><code>&lt;Field&gt; value N is out of range a-b</code></td>
+<td>Number outside the field range</td>
+</tr>
+<tr>
+<td><code>Invalid range "a-b" in &lt;field&gt; field</code></td>
+<td>Range going downwards</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Steps on the day fields</p>
+<p>A day field written with <code>*/n</code> counts as restricted. In classic (Vixie) cron, a field that starts with <code>*</code> does not. So <code>0 0 */2 * mon</code> runs on every odd day of the month <strong>and</strong> on every Monday, where classic cron would run only on Mondays that fall on an odd day. To run every day of the week, use a plain <code>*</code> in the day-of-week field.</p>
+</div>
+<h3 id="when-schedules-fire">When schedules fire</h3>
+<ul>
+<li>The Celery beat runs the <code>iris.ai_workflows.tick</code> task every minute. The scheduler (Celery beat) must be running for schedules to fire.</li>
+<li>Times are UTC, truncated to the minute, taken from the database clock. There is no time zone setting: convert local times to UTC yourself, and note that daylight saving time changes shift the local time of a run.</li>
+<li>Each trigger node keeps its own last fire time. On a tick, a schedule is due when one of its minutes falls after its last fire and at most 60 minutes before the tick.</li>
+<li><strong>Missed runs:</strong> after a scheduler or worker outage, a schedule that should have fired during the last 60 minutes fires <strong>once</strong> on the next tick, even if several of its minutes were missed. Older misses are dropped. <code>fired_at</code> is then the time of the catch-up tick, not the missed minute.</li>
+<li>A schedule that has never fired only fires when the current minute matches. Activating a workflow does not catch up earlier minutes.</li>
+<li>The fire is recorded before the runs are created. Concurrent ticks cannot fire a schedule twice, and a fire that fails is not retried.</li>
+<li>There is no minimum interval beyond one minute (<code>* * * * *</code>). <code>max_runs_per_hour</code> bounds the volume.</li>
+</ul>
+<h3 id="targets">Targets</h3>
+<ul>
+<li><code>war_rooms</code>: the war rooms that are not archived and not closed, oldest first.</li>
+<li><code>cases</code>: the open cases (no close date), newest first, restricted to the workflow's customer scope.</li>
+</ul>
+<p>Only the targets that the owner can access and that belong to the customer scope are kept, up to <code>max_targets</code>. At most 5 pages of 100 entities are examined, so at most 500 candidates. Each target gets its own run and goes through the usual checks. The active-run check applies per target: no run starts on a war room or case while an earlier scheduled run on it is still <code>running</code> or <code>waiting</code>. This check reads <code>skip_if_active</code> from the trigger config (default <code>true</code>), although the editor does not show that key for schedules.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>A schedule with <code>target</code> fires one run per target, and all of them count toward <code>max_runs_per_hour</code>. With 50 targets and the default cap of 60, a second fire within the hour is mostly suppressed. Raise the cap accordingly.</p>
+</div>
+<p>With <code>target: none</code>, the run is about nothing: <code>entity</code> is empty. Nodes that need an entity (<code>find_related</code> and <code>find_war_room_tasks</code>, unless their <code>source</code> is <code>search</code>) are refused at save time with "Needs an entity, but a schedule without target leads here" when this schedule leads to them.</p>
+<h2 id="manual-triggers-and-object-menus">Manual triggers and object menus</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Limits and validation messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity_types</code></td>
+<td>list</td>
+<td>No</td>
+<td>any</td>
+<td>Values <code>alert</code>, <code>alert_cluster</code>, <code>case</code>, <code>war_room</code> ("Entity types are alert, alert_cluster, case, war_room"). When set, a run from the editor must be about one of these types.</td>
+</tr>
+<tr>
+<td><code>menus</code></td>
+<td>list</td>
+<td>No</td>
+<td>none</td>
+<td>Object menus the workflow appears in: <code>alert</code>, <code>case</code>, <code>asset</code>, <code>ioc</code>, <code>note</code>, <code>event</code>, <code>evidence</code>, <code>datastore_file</code>, <code>task</code>, <code>war_room</code>. "Menus are ...", "A menu is listed twice", "The trigger must accept case for these menus".</td>
+</tr>
+<tr>
+<td><code>menu_label</code></td>
+<td>string</td>
+<td>No</td>
+<td>workflow name</td>
+<td>Text of the menu entry, at most 64 characters: "Must be a string of at most 64 characters"</td>
+</tr>
+<tr>
+<td><code>batch</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>false</code></td>
+<td>One run for all the selected objects. Case objects only: "One run for the whole selection is for objects of a case, not the alert menu". "Must be true or false".</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;menu&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trigger&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">&quot;trigger_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;manual&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">&quot;entity_types&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;case&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">&quot;menus&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ioc&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nt">&quot;menu_label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hunt this IOC in the SIEM&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">&quot;batch&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="from-the-editor">From the editor</h3>
+<p><strong>Run</strong> in the editor, or <code>POST /api/v2/ai-workflows/&lt;id&gt;/run</code>, starts a run at a chosen trigger node. By default it is the first manual trigger, otherwise the first trigger.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">&quot;trigger_node_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;menu&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">&quot;entity_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;case&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">&quot;entity_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">&quot;payload&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;note&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;anything, available as trigger.payload&quot;</span><span class="p">},</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="nt">&quot;dry_run&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trigger_node_id</code></td>
+<td>A trigger node of the workflow: "Not a trigger node of the workflow" otherwise</td>
+</tr>
+<tr>
+<td><code>entity_type</code>, <code>entity_id</code></td>
+<td>Optional, unless the chosen trigger is manual with <code>entity_types</code> set ("This workflow runs on an entity"). The type must be allowed ("This workflow cannot run on this entity type") and the id an integer ("Invalid entity id").</td>
+</tr>
+<tr>
+<td><code>payload</code></td>
+<td>An object or a list ("Must be an object or a list"), available as <code>trigger.payload</code></td>
+</tr>
+<tr>
+<td><code>dry_run</code></td>
+<td>Boolean, <code>false</code> by default ("Must be a boolean")</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>It needs the <code>ai_workflows_write</code> permission and a workflow you can see: you own it, you are an administrator, or it is shared with one of your groups.</li>
+<li>The workflow does not need to be active.</li>
+<li>You must be able to see the entity, otherwise the answer is 404. The entity must also be in the workflow's customer scope ("The entity belongs to a customer outside the workflow scope").</li>
+<li>The run acts as the owner when you are the owner or an administrator, and as you otherwise. If the run-as user cannot act or access the entity, the run is recorded as <code>skipped</code>.</li>
+<li>There is no dedup, active-run or hourly-cap check. The run is written to the activity log.</li>
+<li><code>entity_types</code> is only checked when the chosen trigger node is a manual trigger. Starting at an event trigger node with an event envelope as <code>payload</code> is a way to test an event workflow: <code>trigger.hook</code> is then taken from the payload's <code>event</code>.</li>
+</ul>
+<p>A <strong>re-run</strong> (<code>POST /api/v2/ai-workflows/runs/&lt;uuid&gt;/rerun</code>) starts a new run with the same trigger type, trigger node, entity, <code>sub_entity</code>, payload and dry-run flag, and the same chain depth.</p>
+<h3 id="from-object-menus">From object menus</h3>
+<p>A manual trigger with <code>menus</code> adds an entry to the action menus of those objects, under the module name <strong>IRIS workflows</strong>, next to the module and webhook entries. Each manual trigger with menus is its own entry, labelled <code>menu_label</code> or the workflow name. Only active workflows are listed.</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Selection</th>
+<th>Run is about</th>
+<th><code>trigger.sub_entity</code></th>
+<th><code>batch</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alert</code></td>
+<td>One or more alerts</td>
+<td>Each alert</td>
+<td><code>null</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>case</code></td>
+<td>The case</td>
+<td>The case</td>
+<td><code>null</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>asset</code>, <code>ioc</code>, <code>note</code>, <code>event</code>, <code>evidence</code>, <code>datastore_file</code>, <code>task</code></td>
+<td>One or more objects of a case</td>
+<td>Their case</td>
+<td><code>{"type": "&lt;menu&gt;", "id": N}</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>war_room</code></td>
+<td>The war room</td>
+<td>The war room</td>
+<td><code>null</code></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>The trigger's <code>entity_types</code> must accept the entity type of each menu: <code>alert</code> for the alert menu, <code>war_room</code> for the war room menu, and <code>case</code> for the case menu and the case object menus.</p>
+<p><strong>Who sees and runs the entries.</strong></p>
+<ul>
+<li>The list of entries (<code>GET /api/v2/dim-hooks?target=&lt;type&gt;</code>) is returned to any signed-in user, whatever their AI workflow permissions, the workflow's sharing or its customer scope.</li>
+<li>Starting an entry needs write access to the object:<ul>
+<li>full access to the case for the case and case object menus;</li>
+<li>the <code>alerts_write</code> permission and access to each alert for the alert menu;</li>
+<li>write access to the war room for the war room menu.</li>
+</ul>
+</li>
+<li>A click runs the workflow <strong>as the user who clicked</strong>: their permissions, their case access, their personal keystore entries (plus the shared ones) and their daily AI budget, within the scope of their API key. A click never lets an analyst do more than they could do themselves.</li>
+<li>A user who may not access the entity, or an entity outside the workflow's customer scope, gives a <code>skipped</code> run.</li>
+<li>Only the hourly cap applies. There is no dedup or active-run check, because the analyst asked for the run. When the cap is reached, no run starts and the response logs "Hourly run limit reached".</li>
+<li>Every start is written to the activity log ("started from the ... menu"). The response gives the number of runs started (<code>queued</code>) and one log line per object that did not start.</li>
+</ul>
+<p><strong>The payload</strong> is the manual-trigger envelope of the object. It has the same shape as an event payload, with <code>"event": "on_manual_trigger_&lt;menu&gt;"</code>, <code>"action": "manual_trigger"</code> and <code>object_ids</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;on_manual_trigger_ioc&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">&quot;event_label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IOC manual trigger&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">&quot;object_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ioc&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;manual_trigger&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="nt">&quot;object_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="nt">&quot;object_ids&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">42</span><span class="p">],</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="nt">&quot;case&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#12 - Phishing campaign&quot;</span><span class="p">},</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">  </span><span class="nt">&quot;actor&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;login&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jdoe&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;John Doe&quot;</span><span class="p">},</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">  </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;ioc_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;ioc_value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evil.example.com&quot;</span><span class="p">}</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>Several objects.</strong> Selecting several objects starts one run per object. With <code>batch: true</code> (case object menus only), one run is started on their case, with:</p>
+<ul>
+<li>the list of the selected objects in <code>trigger.payload.data</code> (a list even for a single object), with <code>object_id</code> set to <code>null</code>;</li>
+<li>their ids in <code>trigger.payload.object_ids</code> and in <code>trigger.sub_entity.ids</code>.</li>
+</ul>
+<p>Menus have no input form: the run gets the selected object(s) and nothing else. To ask the analyst for values, follow the trigger with an <code>ask_analyst</code> node (see <a href="../nodes/">Nodes</a>).</p>
+<h2 id="webhook-triggers">Webhook triggers</h2>
+<p>A webhook trigger gives the workflow an inbound HTTP endpoint that external systems (SOAR, SIEM, ticketing, scripts) call to start a run.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Limits and validation messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>require_signature</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>false</code></td>
+<td>Refuse requests without a valid HMAC signature. "Must be a boolean".</td>
+</tr>
+<tr>
+<td><code>entity_type</code></td>
+<td>string</td>
+<td>No</td>
+<td>none</td>
+<td><code>alert</code>, <code>alert_cluster</code>, <code>case</code> or <code>war_room</code>: the run is about an entity of that type. "Entity types are ...". "Required with an entity id path".</td>
+</tr>
+<tr>
+<td><code>entity_id_path</code></td>
+<td>string</td>
+<td>No</td>
+<td>none</td>
+<td>Dotted path to the entity id in the JSON body. Requires <code>entity_type</code>. "Must be a dotted path".</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inbound&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trigger&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">&quot;config&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="nt">&quot;trigger_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;webhook&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="nt">&quot;require_signature&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nt">&quot;entity_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;alert&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="nt">&quot;entity_id_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;event.iris_alert_id&quot;</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With <code>entity_type</code> set but no <code>entity_id_path</code>, the run is about nothing: the entity type alone is ignored.</p>
+</div>
+<h3 id="url-and-token">URL and token</h3>
+<p>The endpoint is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>POST &lt;base URL&gt;/api/v2/ai-workflows/hooks/&lt;workflow uuid&gt;
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Authorization: Bearer &lt;inbound token&gt;
+</code></pre></div>
+<p>The base URL is <code>IRIS_AI_WORKFLOWS_CALLBACK_BASE_URL</code>, or else the first entry of <code>IRIS_ALLOW_ORIGIN</code> (see <a href="../../configuration/">Configuration</a>). Only <code>POST</code> is accepted. The endpoint takes no IRIS session or API key: the bearer token is the workflow's inbound token.</p>
+<p>The owner or an administrator generates the token and the signing secret from the trigger configuration. This needs the <code>ai_workflows_write</code> permission.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Effect</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/v2/ai-workflows/&lt;id&gt;/inbound-token</code></td>
+<td>New token <strong>and</strong> new signing secret</td>
+<td><code>{"token", "signing_secret", "url"}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/v2/ai-workflows/&lt;id&gt;/signing-secret</code></td>
+<td>New signing secret, the token is kept</td>
+<td><code>{"signing_secret"}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both are random 32-byte URL-safe strings, <strong>shown once</strong>. IRIS stores only a SHA-256 hash of the token, and stores the signing secret encrypted. A workflow without a webhook trigger is refused: "Only webhook-triggered workflows have an inbound token". Every rotation is written to the activity log.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An imported workflow has no token: generate one after the import. Saving a workflow without its webhook trigger deletes its token and signing secret.</p>
+</div>
+<h3 id="signature">Signature</h3>
+<p>When a signing secret exists, a request may carry a signature. With <code>require_signature</code>, it must.</p>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X-IRIS-Timestamp</code></td>
+<td>Current Unix time in seconds (at most 32 characters). It must be within 300 seconds of the server time.</td>
+</tr>
+<tr>
+<td><code>X-IRIS-Signature</code></td>
+<td><code>sha256=</code> followed by the hex HMAC-SHA256 of <code>&lt;timestamp&gt;.&lt;raw body&gt;</code>, keyed with the signing secret. The timestamp is signed exactly as sent in the header.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Both headers or neither: only one of them is refused.</li>
+<li>A signed request on a workflow without a signing secret is refused.</li>
+<li>The key is the signing secret, never the bearer token.</li>
+<li>A signature is accepted once: the same signature sent again within 600 seconds is refused as a replay.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span><span class="o">,</span><span class="w"> </span><span class="nn">hmac</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">requests</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">body</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">&quot;event&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;iris_alert_id&quot;</span><span class="p">:</span> <span class="mi">1234</span><span class="p">,</span> <span class="s2">&quot;rule&quot;</span><span class="p">:</span> <span class="s2">&quot;Brute force&quot;</span><span class="p">}})</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">ts</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()))</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">sig</span> <span class="o">=</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">SIGNING_SECRET</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">ts</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="o">+</span> <span class="sa">b</span><span class="s2">&quot;.&quot;</span> <span class="o">+</span> <span class="n">body</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="s2">&quot;https://iris.example.com/api/v2/ai-workflows/hooks/7f0c2d1e-...&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="n">data</span><span class="o">=</span><span class="n">body</span><span class="p">,</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">TOKEN</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>        <span class="s2">&quot;Content-Type&quot;</span><span class="p">:</span> <span class="s2">&quot;application/json&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>        <span class="s2">&quot;X-IRIS-Timestamp&quot;</span><span class="p">:</span> <span class="n">ts</span><span class="p">,</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>        <span class="s2">&quot;X-IRIS-Signature&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;sha256=</span><span class="si">{</span><span class="n">sig</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="p">},</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="body-and-entity">Body and entity</h3>
+<ul>
+<li>The <code>Content-Type</code> header is not checked. The body is decoded as UTF-8 and parsed as strict JSON: no <code>NaN</code> or <code>Infinity</code>, integers within 64 bits, nesting depth at most 32. JSON that breaks these rules is refused with 400. A body that is not JSON at all is kept as text, and an empty body gives a <code>null</code> payload.</li>
+<li>The body becomes <code>trigger.payload</code>.</li>
+<li>With <code>entity_id_path</code>, the id is read from the body, and list indexes are allowed (for example <code>alerts.0.id</code>). A missing id, a boolean, or a value that is not an integer is refused with 400. A numeric string such as <code>"1234"</code> is accepted.</li>
+<li>Bodies above <code>IRIS_AI_WORKFLOWS_MAX_INBOUND_BYTES</code> (1 MiB by default) are refused with 413. The bundled nginx also caps this path at 1 MiB and rate limits it to 10 requests per second per client address (burst 20, then 429), so raise both limits together.</li>
+<li>Bodies above 256 KB are accepted, but the run stores only a summary: <code>{"truncated": true, "bytes": N, "sha256": "...", "preview": "&lt;first 16 KB&gt;"}</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title"><code>trigger.hook</code> and webhook bodies</p>
+<p><code>trigger.hook</code> is taken from a top-level <code>event</code> or <code>hook</code> <strong>string</strong> of the payload. A webhook body such as <code>{"event": "detection.created", ...}</code> therefore sets <code>trigger.hook</code> to <code>detection.created</code>. Do not rely on <code>trigger.hook</code> to tell a webhook run from an event run. Use <code>trigger.type</code>.</p>
+</div>
+<h3 id="responses">Responses</h3>
+<p>The call is asynchronous: IRIS answers once the run is created and queued, and does not wait for its result.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Body</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>202</td>
+<td><code>{"run_uuid": "...", "status": "accepted"}</code></td>
+<td>The run was created. This is also the answer when the owner may not access the entity: the run is then recorded as <code>skipped</code>.</td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>{"message": "Bad request"}</code></td>
+<td>Unsafe JSON, or a missing or invalid entity id</td>
+</tr>
+<tr>
+<td>401</td>
+<td><code>{"message": "Unauthorized"}</code></td>
+<td>Bad or missing token, bad, missing, stale or replayed signature, unknown workflow, workflow inactive, no webhook trigger, or feature disabled. The answer is the same in all cases, to reveal nothing.</td>
+</tr>
+<tr>
+<td>413</td>
+<td><code>{"message": "Payload too large"}</code></td>
+<td>Body over the limit</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>{"message": "Too many requests"}</code></td>
+<td>The workflow <code>max_runs_per_hour</code> is reached (counted on the workflow as "webhook rate limit"), or the nginx rate limit is hit</td>
+</tr>
+<tr>
+<td>500</td>
+<td><code>{"message": "Internal error"}</code></td>
+<td>The run could not be created</td>
+</tr>
+</tbody>
+</table>
+<p>The checks run in this order: size, token, webhook trigger, active workflow, feature enabled, signature, JSON, entity id, access, then replay and hourly cap under the workflow lock.</p>
+<p>Every request on a known workflow is recorded as an <strong>inbound event</strong>: accepted, rejected or error, with the reason, the source IP, the size and the SHA-256 of the body. For a refused run, the reason starts with "run refused:". <code>GET /api/v2/ai-workflows/inbound-events</code> (optionally <code>?workflow_id=</code> and <code>?limit=</code>, 100 by default, at most 500) lists them for administrators (all workflows) and owners (their own workflows). Requests on unknown or malformed ids only go to the application log.</p>
+<p>The run acts as the workflow owner. There is no dedup or active-run check.</p>
+<div class="admonition warning">
+<p class="admonition-title">Body size checked before the token</p>
+<p>The size check comes before the token check, and only for workflows that exist. Without the nginx cap in front, or with <code>IRIS_AI_WORKFLOWS_MAX_INBOUND_BYTES</code> set below the nginx cap, an oversized request without a token answers 413 for an existing workflow UUID and 401 for an unknown one.</p>
+</div>
+<h2 id="workflow-called-triggers">Workflow (called) triggers</h2>
+<p>A <code>workflow</code> trigger has no settings ("A workflow trigger has no settings" if the config holds any other key). It lets other workflows call this one with a <code>run_workflow</code> node (see <a href="../nodes/">Nodes</a>).</p>
+<ul>
+<li>The called workflow must be active and have a <code>workflow</code> trigger. The run starts at that trigger node.</li>
+<li>A workflow can call the workflows of its own owner. A workflow whose owner is a server administrator can call any workflow. Otherwise the call fails with "The workflow does not exist, is not active, has no "Called by a workflow" trigger or belongs to another user".</li>
+<li>The called run is about the same entity and <code>sub_entity</code>. It acts as the same user, with the same API-key scope, so calling a workflow never gives more access than the caller has. If that user cannot access the entity in the called workflow's customer scope, the called run is <code>skipped</code> and the <code>run_workflow</code> node fails with the reason.</li>
+<li>The called run is one level deeper in the chain. Past <code>IRIS_AI_WORKFLOWS_MAX_CHAIN_DEPTH</code>, the node fails with "Chain depth limit reached (AI_WORKFLOWS_MAX_CHAIN_DEPTH is N)".</li>
+<li>Only the hourly cap of the called workflow applies. When it is reached, the node fails with "Hourly run limit reached".</li>
+<li>A dry run starts nothing: the <code>run_workflow</code> node only outputs what it would have called.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>With <code>IRIS_AI_WORKFLOWS_MAX_CHAIN_DEPTH</code> set to <code>0</code>, every <code>run_workflow</code> call fails, because the called run would be at depth 1. With the default of 2, a run started by an event, a schedule, a menu or a webhook can call a workflow, and that one can call a third. A workflow that calls itself stops after the same number of levels.</p>
+</div>
+<h3 id="inputs">Inputs</h3>
+<p>The <code>inputs</code> of the <code>run_workflow</code> node are a list of <code>{name, value}</code>. Each name is letters, digits and underscores and does not start with a digit, and must be unique. Each value is a template or a <code>$path</code> object, rendered in the caller's run. The called run receives them as <code>trigger.payload.inputs</code>. There is no declared input schema on the called side: read the keys you expect, and handle missing ones.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;ioc_value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;evil.example.com&quot;</span><span class="p">},</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">&quot;caller&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="nt">&quot;run_uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2b8d...&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nt">&quot;workflow_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">&quot;workflow_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Alert triage&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">&quot;node_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;enrich&quot;</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="return-value">Return value</h3>
+<p>In <code>wait</code> mode (the default), the caller waits up to <code>timeout_minutes</code> (1 to 43,200, 60 by default). When the called run ends, the caller continues:</p>
+<ul>
+<li>through <code>out</code> if the called run succeeded;</li>
+<li>through <code>error</code> otherwise, or fails when no edge leaves <code>error</code>;</li>
+<li>through <code>timeout</code> if the wait expired first.</li>
+</ul>
+<p>The output is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">&quot;run_uuid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;5c1e...&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="nt">&quot;workflow_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="nt">&quot;workflow_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IOC enrichment&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;succeeded&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span><span class="nt">&quot;stop_reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">  </span><span class="nt">&quot;vars&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;verdict&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;malicious&quot;</span><span class="p">},</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">  </span><span class="nt">&quot;output&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;...&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output of the last node the called run executed&quot;</span><span class="p">}</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="p">}</span>
+</code></pre></div>
+<p>Set <code>vars</code> in the called workflow (with <code>set_variables</code>) to return named values. In <code>async</code> mode the caller continues at once, with <code>{run_uuid, workflow_id, workflow_name, status}</code>.</p>
+<p>A workflow that calls itself (<code>"workflow_id": "self"</code>) needs its own <code>workflow</code> trigger: "Calls this workflow, which needs a "Called by a workflow" trigger".</p>
+<h2 id="validation-rules">Validation rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At least one trigger node</td>
+<td>A workflow needs a trigger node</td>
+</tr>
+<tr>
+<td>At most 10 trigger nodes</td>
+<td>A workflow has at most 10 trigger nodes</td>
+</tr>
+<tr>
+<td>Every trigger node has a type</td>
+<td>Select what starts the run</td>
+</tr>
+<tr>
+<td>Known trigger type</td>
+<td>Trigger types are event, cron, manual, webhook, workflow</td>
+</tr>
+<tr>
+<td>Trigger config is an object</td>
+<td>Must be an object</td>
+</tr>
+<tr>
+<td>At most one <code>webhook</code> and one <code>workflow</code> trigger</td>
+<td>A workflow has at most one webhook trigger (or workflow trigger)</td>
+</tr>
+<tr>
+<td>No edge leads to a trigger</td>
+<td>Nothing can lead to a trigger</td>
+</tr>
+<tr>
+<td>Every node except <code>note</code> nodes is reachable from a trigger</td>
+<td>Not reachable from a trigger</td>
+</tr>
+<tr>
+<td>A block (saved fragment) has no trigger</td>
+<td>A block cannot hold a trigger node</td>
+</tr>
+</tbody>
+</table>
+<p>The error is reported on the trigger node, with the config key as the field, for example <code>hooks</code> or <code>cron</code>. Keys that a trigger type does not use are ignored, except on <code>workflow</code> triggers.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    2026-10-23
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2021-2026 - DFIR-IRIS Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/dfir_iris" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/dfir-iris" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:<contact@dfir-iris.org>" target="_blank" rel="noopener" title="" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.gg/76tM6QUJza" target="_blank" rel="noopener" title="discord.gg" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.indexes", "navigation.instant", "navigation.tracking", "content.code.annotate", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
